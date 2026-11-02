@@ -60,8 +60,14 @@ export const ORG_ID = `${site.url}/#organization`;
 export const WEBSITE_ID = `${site.url}/#website`;
 export const founderId = (name: string) => `${site.url}/#${name.toLowerCase().replace(/[^a-z]+/g, "-")}`;
 
-/** Short reference to the one full Organization node, for pages that only need a publisher/provider/creator. */
-export const orgRef = { "@id": ORG_ID };
+/**
+ * Short reference to the one full Organization node, for pages that only need a publisher/provider/creator.
+ * It carries name and url as well as the @id, because each page's markup is read on its own.
+ */
+export const orgRef = { "@type": "Organization", "@id": ORG_ID, name: site.name, url: `${site.url}/` };
+
+/** E.164 form of the phone number, as schema.org telephone values prefer. */
+const phoneE164 = site.phone.replace(/\s/g, "");
 
 const address = {
   "@type": "PostalAddress",
@@ -88,9 +94,9 @@ export const organizationNode = {
   foundingLocation: { "@type": "Place", name: site.location.line },
   founder: site.founders.map((f) => ({ "@id": founderId(f.name) })),
   address,
-  telephone: site.phone,
+  telephone: phoneE164,
   email: site.email,
-  contactPoint: [{ "@type": "ContactPoint", contactType: "customer support", telephone: site.phone, email: site.email, areaServed: "IN", availableLanguage: ["English"] }],
+  contactPoint: [{ "@type": "ContactPoint", contactType: "customer support", telephone: phoneE164, email: site.email, areaServed: "IN", availableLanguage: ["English"] }],
   areaServed: { "@type": "Country", name: "India" },
   knowsAbout: ["Website development", "E-commerce development", "Custom software", "CRM and ERP systems", "NFC and QR solutions", "WhatsApp bots", "Telegram bots", "AI agents", "Business automation"],
   brand: products.map((p) => ({ "@type": "Brand", name: p.name, ...(p.liveUrl ? { url: p.liveUrl } : {}) })),
@@ -104,6 +110,7 @@ export const founderNodes = site.founders.map((f) => ({
   jobTitle: f.role,
   worksFor: orgRef,
   url: abs("/about"),
+  ...(f.photo ? { image: abs(f.photo) } : {}),
 }));
 
 export const websiteNode = {

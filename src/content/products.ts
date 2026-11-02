@@ -98,7 +98,7 @@ export const products: Product[] = [
     seo: {
       title: "VentaDot | QR Table Ordering, Kitchen Display & GST Invoices",
       description:
-        "Guests scan the table QR or tap NFC, order from their phone and pay. Orders land live on your kitchen display with GST-ready invoices. ₹0 Starter plan, 0% commission.",
+        "Guests scan the table QR or tap NFC, order from their phone and pay. Orders reach your kitchen display live, with GST-ready invoices. ₹0 Starter plan.",
       keywords: "QR table ordering, restaurant ordering system India, kitchen display system, GST invoice restaurant, NFC menu",
     },
     h1: "VentaDot: scan, order, pay, with zero commission",
@@ -183,7 +183,7 @@ export const products: Product[] = [
     seo: {
       title: "Xerox Buddy | QR Printing Software for Xerox & Print Shops",
       description:
-        "Customers scan your shop's QR and upload a PDF or photo. Xerox Buddy routes each job to the right printer, makes passport photo sheets and tracks sales. 7-day free trial.",
+        "Customers scan your shop's QR and upload a PDF or photo. Xerox Buddy sends each job to the right printer, makes passport photo sheets and tracks sales.",
       keywords: "xerox shop software, QR printing, print shop management, passport photo sheet, smart printer routing",
     },
     h1: "Xerox Buddy: your xerox shop, now smarter",
@@ -264,7 +264,7 @@ export const products: Product[] = [
     seo: {
       title: "Salonly | Salon Discovery & Online Appointment Booking",
       description:
-        "Guests find a salon, pick a stylist and book a live slot with no sign-up. Salon owners get a shop page, team schedules, real reviews and a calm booking dashboard.",
+        "Guests find a salon, pick a stylist and book a live slot with no sign-up. Salon owners get a shop page, team schedules, real reviews and a booking dashboard.",
       keywords: "salon booking app, salon appointment booking, barber booking, salon management software, salon listing",
     },
     h1: "Salonly: where every chair is booked beautifully",
@@ -344,7 +344,7 @@ export const products: Product[] = [
     seo: {
       title: "Priinteve Printing | Custom On-Demand Printing (Coming Soon)",
       description:
-        "Upload your design, order custom print online and get it delivered. Priinteve Printing is coming soon, with vetted local printers and order tracking. Join the waitlist.",
+        "Upload a design, order custom print online and get it delivered. Priinteve Printing is coming soon, with local printers and order tracking. Join the waitlist.",
       keywords: "custom printing online India, on-demand printing, bulk printing for business, printing delivered",
     },
     h1: "Priinteve Printing: print any thing, anywhere, on demand",

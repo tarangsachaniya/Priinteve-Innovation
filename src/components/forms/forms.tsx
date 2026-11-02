@@ -70,9 +70,14 @@ function Turnstile({ onToken, resetKey }: { onToken: (token: string) => void; re
     (process.env.NODE_ENV === "development" ? TURNSTILE_TEST_SITE_KEY : undefined);
 
   useEffect(() => {
-    if (!siteKey) return;
+    const host = container.current;
+    if (!siteKey || !host) return;
     let active = true;
-    void loadTurnstile()
+    let started = false;
+    const start = () => {
+      if (started) return;
+      started = true;
+      void loadTurnstile()
       .then(() => {
         if (!active || !container.current || !window.turnstile) return;
         widgetId.current = window.turnstile.render(container.current, {
@@ -95,9 +100,18 @@ function Turnstile({ onToken, resetKey }: { onToken: (token: string) => void; re
       .catch(() => {
         if (active) setMessage("Spam protection could not load. Please refresh and try again.");
       });
+    };
+
+    // the check script (Cloudflare, ~100 KB) is fetched once the form is close to the viewport, or on first interaction with it
+    const near = new IntersectionObserver((entries) => entries.some((e) => e.isIntersecting) && start(), { rootMargin: "400px" });
+    near.observe(host);
+    const form = host.closest("form");
+    form?.addEventListener("focusin", start, { once: true });
 
     return () => {
       active = false;
+      near.disconnect();
+      form?.removeEventListener("focusin", start);
       if (widgetId.current && window.turnstile) window.turnstile.remove(widgetId.current);
       widgetId.current = null;
       onToken("");
@@ -129,15 +143,28 @@ function Turnstile({ onToken, resetKey }: { onToken: (token: string) => void; re
 }
 
 const FIELD =
-  "w-full border-0 border-b border-fg/25 bg-transparent px-0 py-3 text-lg text-fg placeholder:text-muted/60 transition-colors duration-300 focus:border-accent focus:outline-none focus:ring-0 focus-visible:outline-none";
+  "w-full border-0 border-b border-fg/25 bg-transparent px-0 py-3 text-lg text-fg placeholder:text-muted/60 transition-colors duration-300 focus:border-accent focus:shadow-[0_1px_0_0_var(--accent)] focus:outline-none focus:ring-0 focus-visible:outline-none";
 
-function Field({ label, children, id, className }: { label: string; children: ReactNode; id: string; className?: string }) {
+function Field({ label, children, id, className, required }: { label: string; children: ReactNode; id: string; className?: string; required?: boolean }) {
   return (
     <div className={`grid gap-1 ${className ?? ""}`}>
       <label htmlFor={id} className="label text-muted">
         {label}
+        {required && <span aria-hidden="true"> *</span>}
       </label>
       {children}
+    </div>
+  );
+}
+
+/** Visually hidden trap for bots; real visitors never reach it. */
+function Honeypot() {
+  return (
+    <div aria-hidden="true" className="absolute -left-[9999px] h-0 w-0 overflow-hidden">
+      <label>
+        Company website
+        <input name="company_url" tabIndex={-1} autoComplete="off" />
+      </label>
     </div>
   );
 }
@@ -159,8 +186,14 @@ function useFormState(kind: FormKind, fieldNames: Record<string, string>) {
       setStatus("error");
       return;
     }
-    submitting.current = true;
     const fd = new FormData(e.currentTarget);
+    if (fd.get("company_url")) {
+      // honeypot filled: a bot. Look successful, send nothing.
+      setStatus("success");
+      setResult({ ok: true });
+      return;
+    }
+    submitting.current = true;
     const fields = Object.entries(fieldNames).map<[string, string]>(([name, label]) => [label, String(fd.get(name) ?? "").trim()]);
     setStatus("loading");
     setError("");
@@ -207,8 +240,12 @@ function useFormState(kind: FormKind, fieldNames: Record<string, string>) {
 }
 
 function Feedback({ status, error, result, onReset }: { status: Status; error: string; result: ReturnType<typeof useFormState>["result"]; onReset: () => void }) {
+  const box = useRef<HTMLDivElement>(null);
+  useEffect(() => {
+    if (status === "success" || status === "error") box.current?.focus();
+  }, [status]);
   return (
-    <div aria-live="polite">
+    <div ref={box} tabIndex={-1} aria-live="polite" className="outline-none">
       {status === "error" && (
         <p role="alert" className="flex items-start gap-3 rounded-2xl bg-accent/10 px-5 py-4 text-base text-accent">
           <AlertCircle aria-hidden="true" className="mt-0.5 size-5 shrink-0" />
@@ -235,12 +272,12 @@ function Feedback({ status, error, result, onReset }: { status: Status; error: s
   );
 }
 
-function Submit({ status, disabled, children }: { status: Status; disabled?: boolean; children: ReactNode }) {
+function Submit({ status, children }: { status: Status; children: ReactNode }) {
   const loading = status === "loading";
   return (
     <button
       type="submit"
-      disabled={loading || disabled}
+      disabled={loading}
       aria-busy={loading}
       className="inline-flex w-fit items-center justify-center gap-3 rounded-full bg-accent-strong px-8 py-4 font-semibold text-on-accent transition-all duration-300 hover:-translate-y-0.5 hover:shadow-[0_0_36px_-6px_rgb(107_142_61/0.8)] disabled:pointer-events-none disabled:opacity-60"
     >
@@ -279,13 +316,14 @@ export function EnquiryForm() {
   const done = s.status === "success";
 
   return (
-    <form onSubmit={s.onSubmit} noValidate className="grid gap-x-7 gap-y-7 sm:grid-cols-2">
+    <form onSubmit={s.onSubmit} className="grid gap-x-7 gap-y-7 sm:grid-cols-2">
       {!done && (
         <>
-          <Field label="Name" id={`${uid}-name`}>
+          <Honeypot />
+          <Field label="Name" id={`${uid}-name`} required>
             <input id={`${uid}-name`} name="name" autoComplete="name" required className={FIELD} />
           </Field>
-          <Field label="Email" id={`${uid}-email`}>
+          <Field label="Email" id={`${uid}-email`} required>
             <input id={`${uid}-email`} name="email" type="email" autoComplete="email" required className={FIELD} />
           </Field>
           <Field label="Phone (optional)" id={`${uid}-phone`}>
@@ -301,11 +339,11 @@ export function EnquiryForm() {
               ))}
             </select>
           </Field>
-          <Field label="Your message" id={`${uid}-message`} className="sm:col-span-2">
+          <Field label="Your message" id={`${uid}-message`} className="sm:col-span-2" required>
             <textarea id={`${uid}-message`} name="message" rows={4} required className={`${FIELD} resize-y`} />
           </Field>
           <Turnstile onToken={s.setCaptchaToken} resetKey={s.captchaReset} />
-          <div className="sm:col-span-2"><Submit status={s.status} disabled={!s.captchaToken}>Send enquiry</Submit></div>
+          <div className="sm:col-span-2"><Submit status={s.status}>Send enquiry</Submit></div>
           <p className="-mt-3 text-sm text-muted sm:col-span-2">Your enquiry will be sent securely to our team by email.</p>
         </>
       )}
@@ -321,18 +359,19 @@ export function WaitlistForm({ fields }: { fields: string[] }) {
   const s = useFormState("waitlist", Object.fromEntries(fields.map((f) => [WAITLIST_NAMES[f]?.name ?? f, f])));
   const done = s.status === "success";
   return (
-    <form onSubmit={s.onSubmit} noValidate className="grid gap-8">
+    <form onSubmit={s.onSubmit} className="grid gap-8">
+      {!done && <Honeypot />}
       {fields.map((f) => {
         const m = WAITLIST_NAMES[f] ?? { name: f };
         const id = `${uid}-${m.name}`;
         return (
-          <Field key={f} label={f} id={id}>
+          <Field key={f} label={f} id={id} required={m.required}>
             <input id={id} name={m.name} type={m.type} autoComplete={m.auto} required={m.required} className={FIELD} />
           </Field>
         );
       })}
       {!done && <Turnstile onToken={s.setCaptchaToken} resetKey={s.captchaReset} />}
-      {!done && <Submit status={s.status} disabled={!s.captchaToken}>Join the waitlist</Submit>}
+      {!done && <Submit status={s.status}>Join the waitlist</Submit>}
       {!done && <p className="-mt-4 text-sm text-muted">Your details will be sent securely to our team by email.</p>}
       <Feedback status={s.status} error={s.error} result={s.result} onReset={s.reset} />
     </form>

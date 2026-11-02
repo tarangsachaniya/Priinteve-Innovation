@@ -22,7 +22,7 @@ export const projects: Project[] = [
     domain: "quantivodigitals.com",
     seo: {
       title: "Quantivo Website | Digital Studio Case Study | Priinteve",
-      description: "A scroll-driven website for Quantivo Digitals presenting its digital growth, branding, website and 3D visualisation services, portfolio and approach, built by Priinteve.",
+      description: "A scroll-driven website for Quantivo Digitals presenting its digital growth, branding, website and 3D visualisation services and approach, built by Priinteve.",
     },
     overview: [
       "Quantivo Digitals is a studio that brings digital growth, branding and packaging, website development and 3D visualisation under one roof. Its website needed to explain a wide offer clearly and show the quality of the studio's visual work.",
@@ -59,9 +59,9 @@ export const projects: Project[] = [
     liveUrl: "https://www.royaltimber.co.in/",
     domain: "royaltimber.co.in",
     seo: {
-      title: "Royal Timber Website | Timber Supplier Case Study | Priinteve",
+      title: "Royal Timber Website | Timber Supplier Case Study",
       description:
-        "A trilingual website and material library for Royal Timber, a timber, plywood, MDF, veneer and laminate supplier in Lati Bazar, Ahmedabad, designed and built by Priinteve.",
+        "A trilingual website and material library for Royal Timber, a timber, plywood, MDF, veneer and laminate supplier in Ahmedabad, built by Priinteve.",
     },
     overview: [
       "Royal Timber is a timber, plywood and wood-products supplier based in Lati Bazar, Ahmedabad's traditional timber market. It stocks Burma and African teak, plywood and blockboard, MDF, veneers, laminates, edge bands, adhesives and hardware for homes, interiors, furniture and architecture.",
@@ -101,9 +101,9 @@ export const projects: Project[] = [
     liveUrl: "https://earthorafood.com/",
     domain: "earthorafood.com",
     seo: {
-      title: "EarthOra Cashew E-commerce | D2C Store Case Study | Priinteve",
+      title: "EarthOra Cashew E-commerce | D2C Store Case Study",
       description:
-        "EarthOra, a premium D2C cashew store: product storytelling, flavours, pack sizes, gifting and a mobile-first shopping experience, designed and built by Priinteve.",
+        "EarthOra, a premium D2C cashew store: product storytelling, flavours, pack sizes, gifting and a mobile-first shopping experience, built by Priinteve.",
     },
     overview: [
       "EarthOra sells handpicked, single-estate cashews: raw, roasted, salted and spiced, with no oil and no preservatives. For a premium food brand, the store has to feel as considered as the product.",

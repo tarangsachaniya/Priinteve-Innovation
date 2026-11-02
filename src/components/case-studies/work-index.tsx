@@ -1,6 +1,6 @@
 "use client";
 
-import { AnimatePresence, motion, useMotionValue, useReducedMotion, useSpring } from "framer-motion";
+import { m, useMotionValue, useSpring } from "framer-motion";
 import { ArrowUpRight, Plus } from "lucide-react";
 import Image from "next/image";
 import Link from "next/link";
@@ -19,7 +19,6 @@ const num = (i: number) => String(i + 1).padStart(2, "0");
  * opens into a drawer with the summary, a scrolling gallery of the project's imagery and its links.
  */
 export function WorkIndex({ projects }: { projects: Project[] }) {
-  const reduce = useReducedMotion();
   const list = useRef<HTMLDivElement>(null);
   const [hover, setHover] = useState<number | null>(null);
   const [open, setOpen] = useState<number | null>(0);
@@ -38,29 +37,18 @@ export function WorkIndex({ projects }: { projects: Project[] }) {
   return (
     <div ref={list} onPointerMove={onMove} onPointerLeave={() => setHover(null)} className="relative border-t border-line">
       {/* cursor preview (desktop, fine pointer) */}
-      {!reduce && (
-        <motion.div aria-hidden="true" style={{ x, y }} className="pointer-events-none absolute left-0 top-0 z-30 hidden [@media(hover:hover)_and_(min-width:1024px)]:block">
-          <AnimatePresence>
-            {hover !== null && open !== hover && projects[hover].media?.desktop && (
-              <motion.div
-                key={hover}
-                initial={{ opacity: 0, scale: 0.85, rotate: -6 }}
-                animate={{ opacity: 1, scale: 1, rotate: -3 }}
-                exit={{ opacity: 0, scale: 0.9, rotate: 0 }}
-                transition={{ duration: 0.45, ease: [0.16, 1, 0.3, 1] }}
-                className="absolute w-[22rem] -translate-x-1/2 -translate-y-[115%]"
-              >
-                <BrowserFrame media={projects[hover].media!.desktop!} url={projects[hover].domain} sizes="352px" />
-              </motion.div>
-            )}
-          </AnimatePresence>
-        </motion.div>
-      )}
+      <m.div aria-hidden="true" style={{ x, y }} className="pointer-events-none absolute left-0 top-0 z-30 hidden motion-reduce:hidden [@media(hover:hover)_and_(min-width:1024px)]:block">
+        {hover !== null && open !== hover && projects[hover].media?.desktop && (
+          <div key={hover} className="wi-pop absolute w-[22rem] -translate-x-1/2 -translate-y-[115%]">
+            <BrowserFrame media={projects[hover].media!.desktop!} url={projects[hover].domain} sizes="352px" />
+          </div>
+        )}
+      </m.div>
 
       {projects.map((p, i) => {
         const service = serviceBySlug(p.service);
         const isOpen = open === i;
-        const gallery = p.media ? [p.media.cover, ...p.media.gallery].filter((m, k, a) => a.findIndex((n) => n.src === m.src) === k) : [];
+        const gallery = p.media ? [p.media.cover, ...p.media.gallery].filter((g, k, a) => a.findIndex((n) => n.src === g.src) === k) : [];
         return (
           <article key={p.slug} aria-labelledby={`wi-${p.slug}`} className="border-b border-line">
             <h3 className="m-0">
@@ -89,16 +77,12 @@ export function WorkIndex({ projects }: { projects: Project[] }) {
             </button>
             </h3>
 
-            <AnimatePresence initial={false}>
-              {isOpen && (
-                <motion.div
-                  id={`wi-panel-${p.slug}`}
-                  initial={reduce ? { opacity: 0 } : { height: 0, opacity: 0 }}
-                  animate={reduce ? { opacity: 1 } : { height: "auto", opacity: 1 }}
-                  exit={reduce ? { opacity: 0 } : { height: 0, opacity: 0 }}
-                  transition={{ duration: 0.7, ease: [0.16, 1, 0.3, 1] }}
-                  className="overflow-hidden"
-                >
+            {/* always in the HTML (crawlable); a closed panel is hidden from sight, focus and screen readers */}
+            <div
+              id={`wi-panel-${p.slug}`}
+              className={cn("grid transition-[grid-template-rows,opacity,visibility] duration-700 ease-out-expo", isOpen ? "visible grid-rows-[1fr] opacity-100" : "invisible grid-rows-[0fr] opacity-0")}
+            >
+              <div className="overflow-hidden">
                   <div className="grid gap-10 pb-12 md:grid-cols-[7rem_1fr] md:gap-x-8">
                     <span aria-hidden="true" className="hidden md:block" />
                     <div className="min-w-0">
@@ -117,25 +101,24 @@ export function WorkIndex({ projects }: { projects: Project[] }) {
                       </div>
 
                       {/* gallery: the live site first, then the project's own imagery */}
-                      <ul className="no-scrollbar -mx-4 mt-10 flex snap-x snap-mandatory gap-4 overflow-x-auto px-4 pb-2 md:mx-0 md:px-0">
+                      <ul className="no-scrollbar -mx-4 mt-10 flex snap-x snap-mandatory gap-4 overflow-x-auto px-4 pb-2 sm:-mx-6 sm:px-6 md:mx-0 md:px-0">
                         {p.media?.desktop && (
                           <li className="w-[85%] shrink-0 snap-start sm:w-[30rem]">
                             <BrowserFrame media={p.media.desktop} url={p.domain} sizes="480px" />
                           </li>
                         )}
                         {gallery
-                          .filter((m) => m.src !== p.media?.desktop?.src)
-                          .map((m) => (
-                            <li key={m.src} className="relative aspect-[4/3] w-[70%] shrink-0 snap-start overflow-hidden rounded-[1.25rem] border border-line sm:w-[22rem]">
-                              <Image src={m.src} alt={m.alt} fill sizes="352px" className="object-cover transition-transform duration-[1200ms] ease-out-expo hover:scale-105" />
+                          .filter((g) => g.src !== p.media?.desktop?.src)
+                          .map((g) => (
+                            <li key={g.src} className="relative aspect-[4/3] w-[70%] shrink-0 snap-start overflow-hidden rounded-[1.25rem] border border-line sm:w-[22rem]">
+                              <Image src={g.src} alt={g.alt} fill sizes="352px" className="object-cover transition-transform duration-[1200ms] ease-out-expo hover:scale-105" />
                             </li>
                           ))}
                       </ul>
                     </div>
                   </div>
-                </motion.div>
-              )}
-            </AnimatePresence>
+              </div>
+            </div>
           </article>
         );
       })}

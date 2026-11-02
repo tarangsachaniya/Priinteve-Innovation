@@ -1,6 +1,6 @@
 "use client";
 
-import Lenis from "lenis";
+import type Lenis from "lenis";
 import { usePathname } from "next/navigation";
 import { useEffect, useLayoutEffect, useRef, useState } from "react";
 import "@/lib/scroll";
@@ -41,18 +41,30 @@ export function SmoothScroll() {
 
   useEffect(() => {
     if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
-    const lenis = new Lenis({ duration: 1.15, easing: (t) => Math.min(1, 1.001 - Math.pow(2, -10 * t)), anchors: true });
-    lenisRef.current = lenis;
-    window.__lenis = lenis;
     let raf = 0;
-    const loop = (time: number) => {
-      lenis.raf(time);
+    let cancelled = false;
+    // the library is fetched and started once the page is idle, so it never competes with hydration
+    const boot = async () => {
+      const { default: LenisCtor } = await import("lenis");
+      if (cancelled) return;
+      const lenis = new LenisCtor({ duration: 0.9, easing: (t) => Math.min(1, 1.001 - Math.pow(2, -10 * t)), anchors: true });
+      lenisRef.current = lenis;
+      window.__lenis = lenis;
+      const loop = (time: number) => {
+        lenis.raf(time);
+        raf = requestAnimationFrame(loop);
+      };
       raf = requestAnimationFrame(loop);
     };
-    raf = requestAnimationFrame(loop);
+    // Safari has no requestIdleCallback
+    const hasIdle = "requestIdleCallback" in window;
+    const idle = hasIdle ? window.requestIdleCallback(() => void boot(), { timeout: 1500 }) : window.setTimeout(() => void boot(), 300);
     return () => {
+      cancelled = true;
+      if (hasIdle) window.cancelIdleCallback(idle);
+      else window.clearTimeout(idle);
       cancelAnimationFrame(raf);
-      lenis.destroy();
+      lenisRef.current?.destroy();
       lenisRef.current = null;
       window.__lenis = null;
     };

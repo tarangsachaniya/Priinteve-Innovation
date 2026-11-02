@@ -38,7 +38,7 @@ type Props = {
   trail?: Crumb[];
   badge?: ReactNode;
   actions?: ReactNode;
-  /** right-hand visual, normally an <Arch> */
+  /** right-hand visual */
   visual?: ReactNode;
   em?: string;
 };
@@ -54,22 +54,21 @@ export function PageHero({ h1, lead, trail, badge, actions, visual, em }: Props)
           <div>
             {trail && <Breadcrumbs trail={trail} />}
             {badge && (
-              <Reveal className="mb-7" y={10}>
+              <Reveal eager className="mb-7" y={10}>
                 {badge}
               </Reveal>
             )}
-            <Heading as="h1" em={em} className="max-w-5xl text-[clamp(2.5rem,6vw,5rem)] leading-[1.0] tracking-[-0.045em]">
+            <Heading as="h1" eager em={em} className="max-w-5xl text-[clamp(2.5rem,6vw,5rem)] leading-[1.0] tracking-[-0.045em]">
               {h1}
             </Heading>
+            {/* the lead is usually the page's largest text, so it is not animated: a fade-in would hold back LCP */}
             {lead && (
-              <Reveal delay={0.25}>
-                <p className="mt-7 max-w-2xl text-lg text-muted md:text-xl md:leading-relaxed">
-                  <Text>{lead}</Text>
-                </p>
-              </Reveal>
+              <p className="mt-7 max-w-2xl text-lg text-muted md:text-xl md:leading-relaxed">
+                <Text>{lead}</Text>
+              </p>
             )}
             {actions && (
-              <Reveal delay={0.35}>
+              <Reveal eager delay={0.35}>
                 <div className="mt-9 flex flex-wrap gap-3">{actions}</div>
               </Reveal>
             )}

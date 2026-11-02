@@ -1,9 +1,9 @@
 import type { FaqItem } from "./types";
 
 export const faqSeo = {
-  title: "FAQ | Priinteve Innovations: Products, Services, AI & Automation",
+  title: "FAQ | Priinteve: Products, Services, AI & Automation",
   description:
-    "Answers about Priinteve's products (Nectcard, VentaDot, Xerox Buddy, Salonly), websites, e-commerce, custom software, CRM/ERP, NFC & QR, WhatsApp and Telegram bots, AI agents and how we work.",
+    "Answers about Priinteve's products (Nectcard, VentaDot, Xerox Buddy, Salonly), websites, e-commerce, software, CRM/ERP, NFC & QR, bots, AI and how we work.",
   keywords: "Priinteve FAQ, website development FAQ, WhatsApp bot FAQ, AI agent FAQ, NFC business card FAQ",
 };
 

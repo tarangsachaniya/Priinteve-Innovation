@@ -21,22 +21,24 @@ export function ServiceGroups() {
     const root = wrap.current;
     if (!root) return;
     const mq = window.matchMedia("(min-width: 1024px) and (prefers-reduced-motion: no-preference)");
+    const slots = Array.from(root.querySelectorAll<HTMLElement>("[data-slot]"));
+    const panels = slots.map((s) => s.querySelector<HTMLElement>("[data-panel]"));
+    const dims = panels.map((p) => p?.querySelector<HTMLElement>("[data-dim]") ?? null);
     let raf = 0;
     const update = () => {
-      const slots = Array.from(root.querySelectorAll<HTMLElement>("[data-slot]"));
-      slots.forEach((slot, i) => {
-        const panel = slot.querySelector<HTMLElement>("[data-panel]");
+      const vh = window.innerHeight;
+      // all layout reads first, then all style writes, so a frame never forces more than one layout
+      const q = slots.map((_, i) => {
         const next = slots[i + 1];
+        return mq.matches && next ? Math.min(1, Math.max(0, (vh - next.getBoundingClientRect().top) / (vh - 120))) : null;
+      });
+      panels.forEach((panel, i) => {
         if (!panel) return;
-        if (!mq.matches || !next) {
-          panel.style.transform = "";
-          panel.style.filter = "";
-          return;
-        }
-        const vh = window.innerHeight;
-        const q = Math.min(1, Math.max(0, (vh - next.getBoundingClientRect().top) / (vh - 120)));
-        panel.style.transform = `scale(${(1 - 0.06 * q).toFixed(4)})`;
-        panel.style.filter = `brightness(${(1 - 0.4 * q).toFixed(3)})`;
+        const t = q[i];
+        // the covered panel recedes: it scales down and a black veil fades in (opacity is cheap; filter: brightness() is not)
+        panel.style.transform = t === null ? "" : `scale(${(1 - 0.06 * t).toFixed(4)})`;
+        const dim = dims[i];
+        if (dim) dim.style.opacity = t === null ? "" : (t * 0.4).toFixed(3);
       });
     };
     const on = () => {
@@ -112,6 +114,7 @@ export function ServiceGroups() {
                   ))}
                 </ul>
               </div>
+              <span data-dim aria-hidden="true" className="pointer-events-none absolute inset-0 z-20 bg-black opacity-0" />
             </article>
           </div>
         );

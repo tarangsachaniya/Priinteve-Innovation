@@ -9,13 +9,23 @@ import { useRef, type ReactNode } from "react";
  */
 export function PointerParallax({ children, className }: { children: ReactNode; className?: string }) {
   const ref = useRef<HTMLDivElement>(null);
+  const raf = useRef(0);
+  // at most one style write per frame, however fast the pointer moves
   const move = (e: React.PointerEvent) => {
-    if (e.pointerType !== "mouse" || !ref.current) return;
-    const r = ref.current.getBoundingClientRect();
-    ref.current.style.setProperty("--px", (((e.clientX - r.left) / r.width) * 2 - 1).toFixed(3));
-    ref.current.style.setProperty("--py", (((e.clientY - r.top) / r.height) * 2 - 1).toFixed(3));
+    if (e.pointerType !== "mouse" || !ref.current || raf.current) return;
+    const { clientX, clientY } = e;
+    raf.current = requestAnimationFrame(() => {
+      raf.current = 0;
+      const el = ref.current;
+      if (!el) return;
+      const r = el.getBoundingClientRect();
+      el.style.setProperty("--px", (((clientX - r.left) / r.width) * 2 - 1).toFixed(3));
+      el.style.setProperty("--py", (((clientY - r.top) / r.height) * 2 - 1).toFixed(3));
+    });
   };
   const leave = () => {
+    cancelAnimationFrame(raf.current);
+    raf.current = 0;
     ref.current?.style.setProperty("--px", "0");
     ref.current?.style.setProperty("--py", "0");
   };

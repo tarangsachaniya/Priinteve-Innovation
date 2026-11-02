@@ -1,6 +1,6 @@
 "use client";
 
-import { motion, useReducedMotion, useScroll, useTransform } from "framer-motion";
+import { m, useReducedMotion, useScroll, useTransform } from "framer-motion";
 import { ArrowUpRight, ChevronRight } from "lucide-react";
 import Link from "next/link";
 import { useRef } from "react";
@@ -49,14 +49,9 @@ export function CaseHero({ project, service, index, total }: { project: Project;
         </nav>
 
         <p className="label text-accent">{project.category}</p>
-        <motion.h1
-          initial={reduce ? false : { opacity: 0, y: 40 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 1, ease: [0.16, 1, 0.3, 1] }}
-          className="mt-4 text-[clamp(3.2rem,12vw,11rem)] uppercase leading-[0.85] tracking-[-0.06em]"
-        >
+        <h1 data-reveal="rise" style={{ "--ry": "40px" } as React.CSSProperties} className="mt-4 text-[clamp(3.2rem,12vw,11rem)] uppercase leading-[0.85] tracking-[-0.06em]">
           {project.name}
-        </motion.h1>
+        </h1>
         <p className="mt-8 max-w-2xl text-lg leading-relaxed text-muted md:text-xl">{project.summary}</p>
 
         <dl className="mt-12 grid grid-cols-2 border-y border-line md:grid-cols-4">
@@ -84,17 +79,17 @@ export function CaseHero({ project, service, index, total }: { project: Project;
 
         {/* the stage */}
         <div ref={stage} className="relative mx-auto mt-16 max-w-6xl [perspective:1600px] md:mt-24">
-          <motion.div style={reduce ? undefined : { rotateX, scale }} className="origin-bottom">
+          <m.div style={reduce ? undefined : { rotateX, scale }} className="origin-bottom">
             {media?.desktop ? (
               <BrowserFrame media={media.desktop} url={project.domain} priority sizes="(min-width: 1280px) 72rem, 95vw" className="shadow-[0_80px_160px_-60px_rgb(0_0_0/0.95)]" />
             ) : (
               <ProjectArt project={project} priority className="aspect-[16/9] w-full" />
             )}
-          </motion.div>
+          </m.div>
           {media?.mobile && (
-            <motion.div style={reduce ? undefined : { y: phoneY }} className="absolute -bottom-10 -right-2 hidden w-[17%] min-w-[8rem] max-w-[12rem] md:block lg:-right-10">
+            <m.div style={reduce ? undefined : { y: phoneY }} className="absolute -bottom-10 -right-2 hidden w-[17%] min-w-[8rem] max-w-[12rem] md:block lg:-right-10">
               <PhoneFrame media={media.mobile} />
-            </motion.div>
+            </m.div>
           )}
         </div>
       </div>

@@ -12,7 +12,7 @@ type FooterLink = { label: string; href: string; note?: string };
 function Col({ title, links, label }: { title: string; links: FooterLink[]; label?: string }) {
   return (
     <nav aria-label={label ?? title}>
-      <h2 className="label mb-5 font-sans text-muted">{title}</h2>
+      <p className="label mb-5 font-sans text-muted">{title}</p>
       <ul className="space-y-3">
         {links.map((l) => (
           <li key={l.href}>
@@ -40,7 +40,7 @@ export function Footer() {
             <p className="max-w-xs text-[0.92rem] leading-relaxed text-muted">
               {site.positioning}, founded in {site.founded}.
             </p>
-            <h2 className="label mb-4 mt-8 font-sans text-muted">Contact</h2>
+            <p className="label mb-4 mt-8 font-sans text-muted">Contact</p>
             <address className="space-y-3 text-[0.92rem] not-italic leading-snug">
               <p className="font-semibold">{site.name}</p>
               <p className="flex gap-2.5 text-muted">
@@ -61,8 +61,8 @@ export function Footer() {
               <ArrowUpRight aria-hidden="true" className="size-3.5" />
             </a>
           </div>
-          <Col title="Products" links={nav.products} />
-          <Col title="Services" links={nav.footerServices} />
+          <Col title="Products" links={[{ label: "All products", href: "/products" }, ...nav.products]} />
+          <Col title="Services" links={[{ label: "All services", href: "/services" }, ...nav.footerServices]} />
           <Col title="Company" links={nav.company} />
           <Col title="Legal" links={nav.footerLegal} />
         </div>

@@ -279,7 +279,7 @@ const CTA_ICON = { arrow: ArrowUpRight, phone: Phone, mail: Mail };
 export function CtaBand({ heading, sub, em, eyebrow = "Let's work together", actions }: { heading: string; sub?: string; em?: string; eyebrow?: string; actions: CtaAction[] }) {
   return (
     <section data-tone="brand" data-dock-stop className="grain relative isolate overflow-hidden bg-bg py-24 text-fg md:py-32">
-      <div aria-hidden="true" className="drift pointer-events-none absolute -right-40 -top-48 -z-10 size-[42rem] rounded-full bg-[#6b8e3d]/40 blur-[130px]" />
+      <div aria-hidden="true" className="pointer-events-none absolute -right-40 -top-48 -z-10 size-[42rem] rounded-full bg-[#6b8e3d]/40 blur-[130px]" />
       <div aria-hidden="true" className="pointer-events-none absolute -bottom-56 -left-40 -z-10 size-[34rem] rounded-full bg-[#eed89e]/10 blur-[120px]" />
       <div aria-hidden="true" className="bg-grid pointer-events-none absolute inset-0 -z-10 opacity-40" />
       <p aria-hidden="true" className="pointer-events-none absolute -bottom-[0.2em] right-0 select-none whitespace-nowrap font-display text-[clamp(6rem,20vw,19rem)] font-bold leading-none tracking-[-0.05em] text-transparent [-webkit-text-stroke:1px_rgb(250_248_242/0.09)]">

@@ -1,6 +1,6 @@
 "use client";
 
-import { motion, useMotionValueEvent, useReducedMotion, useScroll, useSpring } from "framer-motion";
+import { m, useMotionValueEvent, useReducedMotion, useScroll, useSpring } from "framer-motion";
 import { LayoutDashboard, MousePointerClick, ScanLine, type LucideIcon } from "lucide-react";
 import { useRef, useState } from "react";
 import { cn } from "@/lib/utils";
@@ -41,7 +41,7 @@ export function Timeline({ eyebrow, title, lead, steps, index }: { eyebrow: stri
       <ol ref={wrap} className="relative grid gap-10 lg:grid-cols-3 lg:gap-8">
         {/* lg connector: first node centre to last node centre, filled with scroll */}
         <span aria-hidden="true" className="absolute left-[calc(100%/6)] right-[calc(100%/6)] top-6 hidden h-px bg-line lg:block">
-          <motion.span className="absolute inset-0 origin-left bg-accent" style={{ scaleX: reduce ? 1 : fill }} />
+          <m.span className="absolute inset-0 origin-left bg-accent" style={{ scaleX: reduce ? 1 : fill }} />
         </span>
 
         {steps.map((s, i) => {
@@ -64,7 +64,7 @@ export function Timeline({ eyebrow, title, lead, steps, index }: { eyebrow: stri
               >
                 <I className="size-5" />
               </span>
-              <div className={cn("transition-opacity duration-[var(--dur-slow)] lg:mt-7", on ? "opacity-100" : "opacity-60")}>
+              <div className="lg:mt-7">
                 <p className="numeral text-sm text-accent">{String(i + 1).padStart(2, "0")}</p>
                 <h3 className="mt-2 text-[clamp(1.6rem,2.4vw,2.1rem)]">{s.title}</h3>
                 <p className="mt-3 max-w-sm text-[1.02rem] text-muted lg:mx-auto">

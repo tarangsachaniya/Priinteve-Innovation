@@ -1,19 +1,19 @@
 "use client";
 
-import { motion, useReducedMotion, useScroll, useTransform, type MotionValue } from "framer-motion";
+import { m, useReducedMotion, useScroll, useTransform, type MotionValue } from "framer-motion";
 import { useRef } from "react";
 import { cn } from "@/lib/utils";
 import { Eyebrow } from "../ui/primitives";
 
-const DIM = 0.3;
+const DIM = 0.55;
 
 /** One word whose emphasis follows the reader: muted until the scroll reaches it, then full strength. */
 function Word({ word, progress, range, accent }: { word: string; progress: MotionValue<number>; range: [number, number]; accent: boolean }) {
   const opacity = useTransform(progress, range, [DIM, 1]);
   return (
-    <motion.span style={{ opacity }} className={cn(accent && "em")}>
+    <m.span style={{ opacity }} className={cn(accent && "em")}>
       {word}{" "}
-    </motion.span>
+    </m.span>
   );
 }
 
@@ -50,11 +50,12 @@ export function MissionStatement({ eyebrow = "Our mission", index, mission, visi
     <section ref={ref} data-tone="dark" aria-label={eyebrow} className="grain relative isolate overflow-hidden bg-bg py-28 text-fg md:py-40">
       <div aria-hidden="true" className="bg-grid pointer-events-none absolute inset-0 -z-10 opacity-60" />
       <div aria-hidden="true" className="pointer-events-none absolute left-1/4 top-1/3 -z-10 size-[44rem] rounded-full bg-[radial-gradient(closest-side,rgb(107_142_61/0.22),transparent)]" />
-      <motion.p aria-hidden="true" style={reduce ? undefined : { x: wordX }} className="pointer-events-none absolute left-0 top-1/2 -z-10 -translate-y-1/2 select-none whitespace-nowrap font-display text-[clamp(8rem,26vw,24rem)] font-bold uppercase leading-none tracking-[-0.06em] text-transparent [-webkit-text-stroke:1px_rgb(250_248_242/0.07)]">
+      <m.p aria-hidden="true" style={reduce ? undefined : { x: wordX }} className="pointer-events-none absolute left-0 top-1/2 -z-10 -translate-y-1/2 select-none whitespace-nowrap font-display text-[clamp(8rem,26vw,24rem)] font-bold uppercase leading-none tracking-[-0.06em] text-transparent [-webkit-text-stroke:1px_rgb(250_248_242/0.07)]">
         Mission
-      </motion.p>
+      </m.p>
 
       <div className="container-x relative z-10">
+        <h2 className="sr-only">{eyebrow}</h2>
         <div className="mb-10 flex flex-wrap items-end justify-between gap-6 md:mb-14">
           <Eyebrow index={index}>{eyebrow}</Eyebrow>
           <p className="label text-muted">Written in Ahmedabad</p>
@@ -96,7 +97,7 @@ export function MissionStatement({ eyebrow = "Our mission", index, mission, visi
           <div aria-hidden="true" className="flex items-center gap-4 border-t border-line px-5 py-3 font-mono text-[0.68rem] text-muted">
             <span>Reading</span>
             <span className="relative h-px flex-1 bg-line">
-              <motion.span className="absolute inset-0 origin-left bg-accent" style={{ scaleX: reduce ? 1 : read }} />
+              <m.span className="absolute inset-0 origin-left bg-accent" style={{ scaleX: reduce ? 1 : read }} />
             </span>
             <span className="hidden sm:inline">UTF-8 · Ahmedabad, IN</span>
           </div>

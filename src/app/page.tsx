@@ -1,16 +1,14 @@
-import { WorkStory } from "@/components/case-studies/work-story";
+import dynamic from "next/dynamic";
 import { Marquee } from "@/components/motion/marquee";
-import { MissionStatement } from "@/components/motion/mission-statement";
 import { Magnetic } from "@/components/motion/pointer";
 import { Reveal } from "@/components/motion/reveal";
-import { Timeline } from "@/components/motion/timeline";
 import { ProductStory } from "@/components/products/product-story";
-import { Ecosystem, type EcoNode } from "@/components/sections/ecosystem";
+import type { EcoNode } from "@/components/sections/ecosystem";
 import { HomeHero } from "@/components/sections/home-hero";
 import { IndexList } from "@/components/sections/index-list";
 import { ContactCta, ProcessSection, WhyGrid } from "@/components/sections/shared";
 import { ServiceCard } from "@/components/services/service-card";
-import { SolutionsScroller, type Solution } from "@/components/services/solutions-scroller";
+import type { Solution } from "@/components/services/solutions-scroller";
 import { JsonLd } from "@/components/ui/json-ld";
 import { Button, Eyebrow, Faq, Section, SectionHead } from "@/components/ui/primitives";
 import { Heading } from "@/components/motion/heading";
@@ -23,6 +21,13 @@ import { projects } from "@/content/work";
 import { buildMetadata, faqLd, founderNodes, graph, organizationNode, pageNode, websiteNode } from "@/lib/seo";
 
 export const metadata = buildMetadata("/", home.seo);
+
+// Heavy sections below the first screen: split out of the main bundle (still server-rendered, so the HTML is unchanged).
+const Ecosystem = dynamic(() => import("@/components/sections/ecosystem").then((m) => m.Ecosystem));
+const Timeline = dynamic(() => import("@/components/motion/timeline").then((m) => m.Timeline));
+const SolutionsScroller = dynamic(() => import("@/components/services/solutions-scroller").then((m) => m.SolutionsScroller));
+const WorkStory = dynamic(() => import("@/components/case-studies/work-story").then((m) => m.WorkStory));
+const MissionStatement = dynamic(() => import("@/components/motion/mission-statement").then((m) => m.MissionStatement));
 
 const aiServices = servicesIn("ai");
 

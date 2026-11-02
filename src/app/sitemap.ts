@@ -6,7 +6,7 @@ import { site } from "@/content/site";
 import { projects } from "@/content/work";
 
 /** Bump when page content changes materially. Legal pages carry their own date (LEGAL_UPDATED). */
-const CONTENT_UPDATED = "2026-10-14";
+const CONTENT_UPDATED = "2026-11-02";
 
 /** Every public page. Google ignores priority and changefreq, so only `lastModified` is set. */
 export default function sitemap(): MetadataRoute.Sitemap {

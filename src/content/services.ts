@@ -58,7 +58,7 @@ export const services: Service[] = [
     short: "Web Development",
     icon: "monitor",
     seo: {
-      title: "Website Design & Development Company in Ahmedabad | Priinteve",
+      title: "Website Design & Development Company in Ahmedabad",
       description:
         "Business websites, corporate sites, landing pages and redesigns built on Next.js and React: fast, mobile-ready and built to be found on Google.",
       keywords: "website development company Ahmedabad, business website design, Next.js website, website redesign India",
@@ -222,7 +222,7 @@ export const services: Service[] = [
     seo: {
       title: "CRM & ERP Development for Growing Businesses | Priinteve",
       description:
-        "Custom CRM and ERP systems: leads, customers, quotes, orders, inventory and reports in one place, with integrations to WhatsApp, payments and your existing tools.",
+        "Custom CRM and ERP systems: leads, customers, quotes, orders, inventory and reports in one place, connected to WhatsApp, payments and your existing tools.",
       keywords: "custom CRM development, ERP software development India, lead management system, small business ERP",
     },
     h1: "CRM and ERP systems that match your business",
@@ -436,9 +436,9 @@ export const services: Service[] = [
     short: "SEO",
     icon: "search",
     seo: {
-      title: "SEO & Google Business Profile Services in Ahmedabad | Priinteve",
+      title: "SEO & Google Business Profile Services, Ahmedabad",
       description:
-        "Google Business Profile setup, local SEO, on-page and technical SEO, structured data and Search Console, so customers in Ahmedabad and beyond find you when they search.",
+        "Google Business Profile setup, local SEO, on-page and technical SEO, structured data and Search Console, so customers in Ahmedabad and beyond can find you.",
       keywords: "SEO company Ahmedabad, Google Business Profile setup, local SEO India, technical SEO, schema markup",
     },
     h1: "SEO and Google Business that help customers find you",
@@ -468,7 +468,7 @@ export const services: Service[] = [
     seo: {
       title: "Branding & Logo Design Agency in Ahmedabad | Priinteve",
       description:
-        "Logo design, brand identity, colour and type systems, brand guidelines, packaging and social media kits for small and growing businesses, by Priinteve in Ahmedabad.",
+        "Logo design, brand identity, colour and type systems, brand guidelines, packaging and social media kits for small and growing businesses in Ahmedabad.",
       keywords: "branding agency Ahmedabad, logo design India, brand identity design, packaging design, brand guidelines",
     },
     h1: "Branding that makes a small business look established",

@@ -50,22 +50,36 @@ export function ComingSoonDock() {
 
   useEffect(() => {
     // shown once the hero is behind you, hidden again where the page has its own call to action
+    let stops: Element[] = [];
+    let pins: Element[] = [];
+    let raf = 0;
     const on = () => {
+      raf = 0;
       const vh = window.innerHeight;
-      const stop = Array.from(document.querySelectorAll("[data-dock-stop]")).some((el) => el.getBoundingClientRect().top < vh - 40);
+      const stop = stops.some((el) => el.getBoundingClientRect().top < vh - 40);
       // and while a pinned, full-screen story is on stage (its visual runs to the bottom-right corner)
-      const pinned = Array.from(document.querySelectorAll("[data-dock-hide]")).some((el) => {
+      const pinned = pins.some((el) => {
         const r = el.getBoundingClientRect();
         return r.height > 0 && r.top <= 1 && r.bottom >= vh - 1;
       });
       setPast(window.scrollY > 700 && !stop && !pinned);
     };
-    on();
-    window.addEventListener("scroll", on, { passive: true });
-    window.addEventListener("resize", on);
+    const schedule = () => {
+      if (!raf) raf = requestAnimationFrame(on);
+    };
+    // the page's markers are looked up once per route (after it has rendered), not on every scroll event
+    const start = window.setTimeout(() => {
+      stops = Array.from(document.querySelectorAll("[data-dock-stop]"));
+      pins = Array.from(document.querySelectorAll("[data-dock-hide]"));
+      on();
+    }, 0);
+    window.addEventListener("scroll", schedule, { passive: true });
+    window.addEventListener("resize", schedule);
     return () => {
-      window.removeEventListener("scroll", on);
-      window.removeEventListener("resize", on);
+      window.clearTimeout(start);
+      cancelAnimationFrame(raf);
+      window.removeEventListener("scroll", schedule);
+      window.removeEventListener("resize", schedule);
     };
   }, [pathname]);
 

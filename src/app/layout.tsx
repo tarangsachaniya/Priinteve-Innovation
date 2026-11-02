@@ -13,7 +13,7 @@ import "./globals.css";
 
 const grotesk = Space_Grotesk({ subsets: ["latin"], variable: "--font-grotesk", display: "swap" });
 const inter = Inter({ subsets: ["latin"], variable: "--font-inter", display: "swap" });
-const instrument = Instrument_Serif({ subsets: ["latin"], weight: "400", style: ["normal", "italic"], variable: "--font-instrument", display: "swap" });
+const instrument = Instrument_Serif({ subsets: ["latin"], weight: "400", style: ["normal", "italic"], variable: "--font-instrument", display: "swap", preload: false });
 
 export const metadata: Metadata = {
   metadataBase: new URL(site.url),
@@ -21,6 +21,8 @@ export const metadata: Metadata = {
   description: site.description,
   applicationName: site.name,
   openGraph: { siteName: site.name, locale: site.locale, type: "website" },
+  twitter: { card: "summary_large_image" },
+  robots: { index: true, follow: true },
 };
 
 export const viewport: Viewport = {
@@ -52,9 +54,9 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
       </head>
       <body>
         <GtmNoscript />
-        {/* Reveals start hidden and the intro covers the page; without JS keep everything visible. */}
+        {/* Below-the-fold entrances start held back and the intro covers the page; without JS show everything. */}
         <noscript>
-          <style>{`[style*="opacity: 0"]{opacity:1!important;transform:none!important;filter:none!important}#preloader{display:none!important}[data-line]>span{transform:none!important}`}</style>
+          <style>{`#preloader{display:none!important}[data-pending]{opacity:1!important;transform:none!important;filter:none!important;clip-path:none!important}[data-pending] .rv-word{transform:none!important}`}</style>
         </noscript>
         <a href="#main" className="fixed left-4 top-4 z-[100] -translate-y-24 rounded-full bg-accent px-5 py-2.5 font-semibold text-on-accent transition-transform focus:translate-y-0">
           Skip to content
@@ -62,7 +64,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         <Preloader />
         <SmoothScroll />
         <Header />
-        <main id="main">{children}</main>
+        <main id="main" tabIndex={-1} className="outline-none">{children}</main>
         <Footer />
         <ComingSoonDock />
         <CookieConsent />

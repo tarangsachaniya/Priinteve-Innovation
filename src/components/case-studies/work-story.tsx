@@ -24,23 +24,24 @@ export function WorkStory({ projects }: { projects: Project[] }) {
     const root = wrap.current;
     if (!root) return;
     const mq = window.matchMedia("(min-width: 1024px) and (prefers-reduced-motion: no-preference)");
+    const slots = Array.from(root.querySelectorAll<HTMLElement>("[data-slot]"));
+    const panels = slots.map((s) => s.querySelector<HTMLElement>("[data-panel]"));
+    const dims = panels.map((p) => p?.querySelector<HTMLElement>("[data-dim]") ?? null);
     let raf = 0;
     const update = () => {
-      const slots = Array.from(root.querySelectorAll<HTMLElement>("[data-slot]"));
-      const panels = slots.map((s) => s.querySelector<HTMLElement>("[data-panel]"));
-      slots.forEach((_, i) => {
-        const panel = panels[i];
-        if (!panel) return;
+      const vh = window.innerHeight;
+      // all layout reads first, then all style writes, so a frame never forces more than one layout
+      const q = slots.map((_, i) => {
         const next = slots[i + 1];
-        if (!mq.matches || !next) {
-          panel.style.transform = "";
-          panel.style.filter = "";
-          return;
-        }
-        const vh = window.innerHeight;
-        const q = Math.min(1, Math.max(0, (vh - next.getBoundingClientRect().top) / (vh - 96)));
-        panel.style.transform = `scale(${(1 - 0.07 * q).toFixed(4)})`;
-        panel.style.filter = `brightness(${(1 - 0.45 * q).toFixed(3)})`;
+        return mq.matches && next ? Math.min(1, Math.max(0, (vh - next.getBoundingClientRect().top) / (vh - 96))) : null;
+      });
+      panels.forEach((panel, i) => {
+        if (!panel) return;
+        const t = q[i];
+        // the covered panel recedes: it scales down and a black veil fades in (opacity is cheap; filter: brightness() is not)
+        panel.style.transform = t === null ? "" : `scale(${(1 - 0.07 * t).toFixed(4)})`;
+        const dim = dims[i];
+        if (dim) dim.style.opacity = t === null ? "" : (t * 0.45).toFixed(3);
       });
     };
     const on = () => {
@@ -65,7 +66,7 @@ export function WorkStory({ projects }: { projects: Project[] }) {
         const service = serviceBySlug(p.service);
         return (
           <div key={p.slug} data-slot className="lg:motion-safe:sticky lg:motion-safe:top-24 lg:motion-safe:h-[min(33rem,calc(100svh-7rem))] lg:motion-safe:pb-6" style={{ zIndex: i + 1 }}>
-            <article data-panel aria-labelledby={`work-${p.slug}`} className="card grid h-full origin-top overflow-hidden rounded-3xl lg:grid-cols-[minmax(0,0.9fr)_minmax(0,1.1fr)] lg:motion-reduce:mb-6">
+            <article data-panel aria-labelledby={`work-${p.slug}`} className="card relative grid h-full origin-top overflow-hidden rounded-3xl lg:grid-cols-[minmax(0,0.9fr)_minmax(0,1.1fr)] lg:motion-reduce:mb-6">
               {/* info */}
               <div className="flex flex-col p-6 sm:p-8 lg:p-9">
                 <div className="flex items-center justify-between gap-4">
@@ -118,6 +119,7 @@ export function WorkStory({ projects }: { projects: Project[] }) {
                 </Link>
                 {p.media?.mobile && <PhoneFrame media={p.media.mobile} className="pointer-events-none absolute bottom-5 right-5 hidden w-[19%] min-w-[6.5rem] max-w-[8.5rem] sm:block" />}
               </Reveal>
+              <span data-dim aria-hidden="true" className="pointer-events-none absolute inset-0 z-20 bg-black opacity-0" />
             </article>
           </div>
         );

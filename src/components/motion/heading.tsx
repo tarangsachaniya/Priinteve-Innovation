@@ -1,8 +1,8 @@
 "use client";
 
-import { motion, useReducedMotion } from "framer-motion";
+import type { CSSProperties } from "react";
 import { cn } from "@/lib/utils";
-import { useRevealed } from "@/lib/use-revealed";
+import { useReveal } from "@/lib/use-revealed";
 
 type Props = {
   as?: "h1" | "h2" | "h3";
@@ -11,16 +11,17 @@ type Props = {
   /** phrase inside `children` set in italic clay */
   em?: string;
   delay?: number;
+  /** above the fold (the page H1): animate straight from the server HTML */
+  eager?: boolean;
 };
 
 /**
- * Masked word-by-word headline reveal: each word rises out of its own clipping box.
- * Plain text for reduced-motion users and for strings that contain "[to confirm]" markers.
+ * Masked word-by-word headline reveal: each word rises out of its own clipping box (CSS in globals.css,
+ * so an `eager` headline is on screen from the server HTML). Plain text for strings that contain "[to confirm]" markers.
  */
-export function Heading({ as: Tag = "h2", children, className, em, delay = 0 }: Props) {
-  const reduce = useReducedMotion();
-  const [ref, shown] = useRevealed<HTMLHeadingElement>(0.06);
-  if (reduce || children.includes("[")) {
+export function Heading({ as: Tag = "h2", children, className, em, delay = 0, eager = false }: Props) {
+  const ref = useReveal<HTMLHeadingElement>(eager);
+  if (children.includes("[")) {
     return <Tag className={className}>{children.replace(/\[([^\]]+)\]/g, "$1")}</Tag>;
   }
 
@@ -35,7 +36,7 @@ export function Heading({ as: Tag = "h2", children, className, em, delay = 0 }: 
 
   let i = 0;
   return (
-    <Tag ref={ref} className={className} aria-label={children}>
+    <Tag ref={ref} className={className} aria-label={children} data-pending={eager ? undefined : ""} style={{ "--d": `${delay}s` } as CSSProperties}>
       {runs.flatMap(([text, isEm]) =>
         text
           .split(/\s+/)
@@ -44,15 +45,10 @@ export function Heading({ as: Tag = "h2", children, className, em, delay = 0 }: 
             const n = i++;
             return (
               <span key={n} data-line aria-hidden="true" className="inline-block overflow-hidden pb-[0.14em] align-bottom [margin-bottom:-0.14em]">
-                <motion.span
-                  className={cn("inline-block", isEm && "em")}
-                  initial={{ y: "112%" }}
-                  animate={{ y: shown ? "0%" : "112%" }}
-                  transition={{ duration: 0.9, delay: delay + n * 0.045, ease: [0.16, 1, 0.3, 1] }}
-                >
+                <span className={cn("rv-word inline-block", isEm && "em")} style={{ "--i": n } as CSSProperties}>
                   {w}
                   {" "}
-                </motion.span>
+                </span>
               </span>
             );
           }),

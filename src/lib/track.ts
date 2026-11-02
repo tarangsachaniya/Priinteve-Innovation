@@ -26,7 +26,7 @@ const PRODUCT_HOSTS: Record<string, string> = {
  */
 export function eventForLink(a: HTMLAnchorElement): { event: string; params: Params } | null {
   const href = a.getAttribute("href") ?? "";
-  const location = a.dataset.trackLocation ?? (a.closest("header") ? "header" : a.closest("footer") ? "footer" : "page");
+  const location = a.dataset.trackLocation ?? (a.closest("[data-site-header]") ? "header" : a.closest("footer") ? "footer" : "page");
   if (a.dataset.track) return { event: a.dataset.track, params: { link_location: location, cta_label: a.textContent?.trim().slice(0, 60) ?? "" } };
   if (href.startsWith("tel:")) return { event: "click_phone", params: { link_location: location } };
   if (href.startsWith("mailto:")) return { event: "click_email", params: { link_location: location } };

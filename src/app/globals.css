@@ -49,7 +49,7 @@
   --fg: #faf8f2;
   --muted: #a9b0a4;
   --accent: #9dbd6a;
-  --accent-strong: #6b8e3d;
+  --accent-strong: #56752f;
   --accent-soft: rgb(157 189 106 / 0.14);
   --on-accent: #ffffff;
   --ring: #9dbd6a;
@@ -82,7 +82,7 @@ html[data-theme="dark"] [data-tone="light"] {
   --fg: #f4f1ea;
   --muted: #a9b0a4;
   --accent: #9dbd6a;
-  --accent-strong: #6b8e3d;
+  --accent-strong: #56752f;
   --accent-soft: rgb(157 189 106 / 0.14);
   --on-accent: #ffffff;
   --ring: #9dbd6a;
@@ -97,7 +97,7 @@ html[data-theme="dark"] [data-tone="sand"] {
   --fg: #f4f1ea;
   --muted: #a9b0a4;
   --accent: #9dbd6a;
-  --accent-strong: #6b8e3d;
+  --accent-strong: #56752f;
   --accent-soft: rgb(157 189 106 / 0.14);
   --on-accent: #ffffff;
   --ring: #9dbd6a;
@@ -151,6 +151,8 @@ html[data-theme="light"] {
 @layer base {
   html {
     -webkit-text-size-adjust: 100%;
+    scroll-padding-top: 6rem;
+    scrollbar-gutter: stable;
   }
   html.lenis,
   html.lenis body {
@@ -367,6 +369,32 @@ html[data-theme="light"] {
   100% { transform: translateX(100%); }
 }
 
+/* ---- entrances (components/motion/reveal.tsx, heading.tsx) ----
+   Hero elements (`eager`) animate from the server HTML, so the first screen never waits for JavaScript. Everything
+   else is server-rendered `data-pending` (held at its start state, no animation running) and lib/use-revealed.ts
+   clears the flag as it scrolls into view. Fill mode is `backwards`: after the animation ends the element returns
+   to its natural styles, so hover states still work. Reduced motion and no-JS (layout.tsx) show everything. */
+@keyframes rv-fade { from { opacity: 0; } }
+@keyframes rv-rise { from { opacity: 0; transform: translate(var(--rx, 0), var(--ry, 24px)); filter: blur(var(--rb, 0px)); } }
+@keyframes rv-scale { from { opacity: 0; transform: scale(0.96); filter: blur(6px); } }
+@keyframes rv-mask { from { clip-path: inset(100% 0 0 0); } }
+@keyframes rv-word { from { transform: translateY(112%); } }
+[data-reveal] { animation: rv-fade 0.9s var(--ease) var(--d, 0s) backwards; }
+[data-reveal="rise"] { animation-name: rv-rise; animation-duration: 0.8s; }
+[data-reveal="scale"] { animation-name: rv-scale; animation-duration: 0.8s; }
+[data-reveal="mask"] { animation-name: rv-mask; animation-duration: 1.1s; }
+.rv-word { animation: rv-word 0.9s var(--ease) calc(var(--d, 0s) + var(--i, 0) * 45ms) backwards; }
+[data-reveal][data-pending] { animation: none; opacity: 0; }
+[data-reveal="mask"][data-pending] { opacity: 1; clip-path: inset(100% 0 0 0); }
+[data-reveal="scale"][data-pending] { transform: scale(0.96); filter: blur(6px); }
+[data-reveal="rise"][data-pending] { transform: translate(var(--rx, 0), var(--ry, 24px)); filter: blur(var(--rb, 0px)); }
+[data-pending] .rv-word { animation: none; transform: translateY(112%); }
+@media (prefers-reduced-motion: reduce) {
+  [data-reveal], .rv-word { animation: none !important; }
+  [data-reveal][data-pending] { opacity: 1; transform: none; filter: none; clip-path: none; }
+  [data-pending] .rv-word { transform: none; }
+}
+
 /* ---- endless marquee (see components/motion/marquee.tsx) ---- */
 @keyframes marquee {
   from { transform: translate3d(0, 0, 0); }
@@ -388,7 +416,8 @@ html[data-theme="light"] {
   will-change: transform;
 }
 .marquee-reverse .marquee-track { animation-direction: reverse; }
-.marquee:hover .marquee-track { animation-play-state: paused; }
+.marquee:hover .marquee-track,
+.marquee-paused .marquee-track { animation-play-state: paused; }
 .marquee-group {
   display: flex;
   flex-shrink: 0;
@@ -427,7 +456,7 @@ html[data-theme="light"] {
 /* full-bleed rail whose first item lines up with .container-x content */
 .bleed-pad { padding-inline: 1.5rem; }
 @media (min-width: 768px) {
-  .bleed-pad { padding-inline: max(3rem, calc((100vw - 86rem) / 2 + 3rem)); }
+  .bleed-pad { padding-inline: max(3rem, calc((100% - 86rem) / 2 + 3rem)); }
 }
 
 /* grid children shrink to their track instead of stretching it (prevents narrow-screen overflow) */
@@ -518,6 +547,32 @@ html[data-theme="light"] {
   mask-image: radial-gradient(260px circle at var(--sx, 50%) var(--sy, 50%), #000, transparent 75%);
 }
 html[data-theme="dark"] .spotlight-glow { background: radial-gradient(520px circle at var(--sx, 50%) var(--sy, 50%), rgb(157 189 106 / 0.14), transparent 65%); }
+
+/* ---- intro (components/layout/preloader.tsx): ring and bird fill for 0.55 s, then the overlay fades out ---- */
+@keyframes pl-ring { to { stroke-dashoffset: 0; } }
+@keyframes pl-fill { from { clip-path: inset(100% 0 0 0); } to { clip-path: inset(0 0 0 0); } }
+@keyframes pl-out { to { opacity: 0; visibility: hidden; } }
+@keyframes pl-fly { to { transform: translate3d(5vw, -6vh, 0) scale(0.9); opacity: 0; } }
+.pl { animation: pl-out 0.3s ease-in 0.55s forwards; }
+.pl-ring { animation: pl-ring 0.55s cubic-bezier(0.33, 1, 0.68, 1) forwards; }
+.pl-fill { animation: pl-fill 0.55s cubic-bezier(0.33, 1, 0.68, 1) forwards; }
+.pl-bird { animation: pl-fly 0.3s ease-in 0.55s forwards; }
+
+/* work index cursor preview (components/case-studies/work-index.tsx) */
+@keyframes wi-pop { from { opacity: 0; transform: scale(0.85) rotate(-6deg); } to { opacity: 1; transform: scale(1) rotate(-3deg); } }
+.wi-pop { animation: wi-pop 0.45s var(--ease) both; }
+
+/* header mega panel and mobile sheet (components/layout/header.tsx) */
+@keyframes mega-in { from { opacity: 0; transform: translateY(-12px); } }
+@keyframes sheet-in { from { transform: translateX(100%); } }
+@keyframes sheet-li { from { opacity: 0; transform: translateY(24px); } }
+.mega-in { animation: mega-in 0.3s var(--ease) backwards; }
+.sheet-in { animation: sheet-in 0.5s cubic-bezier(0.76, 0, 0.24, 1) backwards; }
+.sheet-li { animation: sheet-li 0.6s var(--ease) var(--d, 0s) backwards; }
+
+/* cookie panel entrance (components/layout/cookie-consent.tsx) */
+@keyframes cc-in { from { opacity: 0; transform: translateY(24px); } }
+.cc-in { animation: cc-in 0.5s var(--ease) backwards; }
 
 /* intro already played this session (set before first paint in layout.tsx): never paint it */
 html.intro-seen #preloader { display: none !important; }

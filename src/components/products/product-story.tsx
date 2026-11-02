@@ -30,15 +30,15 @@ function Ctas({ p, tabbable = true, className }: { p: Product; tabbable?: boolea
         </Button>
       )}
       <Button href={`/products/${p.slug}`} variant="ghost" tabIndex={t}>
-        Product details
+        Product details<span className="sr-only"> for {p.name}</span>
       </Button>
     </div>
   );
 }
 
 /** The product's visual: real website screens for live products; an illustrated stage for the one that isn't live. */
-function Visual({ p, priority }: { p: Product; priority?: boolean }) {
-  if (p.media) return <DeviceDuo desktop={p.media.desktop} mobile={p.media.mobile} url={hostOf(p.liveUrl)} priority={priority} />;
+function Visual({ p }: { p: Product }) {
+  if (p.media) return <DeviceDuo desktop={p.media.desktop} mobile={p.media.mobile} url={hostOf(p.liveUrl)} />;
   return (
     <div className="relative pb-10 pr-6 sm:pb-14 sm:pr-10">
       <div data-tone="dark" className="relative grid aspect-[16/10.6] place-items-center overflow-hidden rounded-[1.25rem] border border-line bg-[radial-gradient(80%_70%_at_50%_40%,#1f3a14,#0d120d_75%)] shadow-[0_40px_90px_-40px_rgb(0_0_0/0.6)]">
@@ -124,11 +124,11 @@ export function ProductStory({ products, eyebrow, title }: { products: Product[]
               <span aria-hidden="true" className="absolute bottom-[calc(var(--row)/2)] left-[calc(0.575rem-0.5px)] top-[calc(var(--row)/2)] w-px bg-line">
                 <span className="absolute inset-0 origin-top bg-accent" style={{ transform: "scaleY(var(--progress, 0))" }} />
               </span>
-              <ol>
+              <ol role="presentation">
                 {products.map((p, i) => {
                   const on = i === active;
                   return (
-                    <li key={p.slug} className="h-[var(--row)]">
+                    <li key={p.slug} role="presentation" className="h-[var(--row)]">
                       <button
                         type="button"
                         role="tab"
@@ -181,7 +181,7 @@ export function ProductStory({ products, eyebrow, title }: { products: Product[]
             <div className="relative grid">
               {products.map((p, i) => (
                 <div key={p.slug} ref={(el) => void (art.current[i] = el)} aria-hidden={i !== active} data-state={state(i)} style={i === 0 ? undefined : { opacity: 0, visibility: "hidden" }} className={cn("story-step mx-auto w-full max-w-[min(100%,calc((100svh-19rem)*1.5))] self-center will-change-[transform,opacity] [grid-area:1/1]", i !== active && "pointer-events-none")}>
-                  <Visual p={p} priority={i === 0} />
+                  <Visual p={p} />
                 </div>
               ))}
             </div>

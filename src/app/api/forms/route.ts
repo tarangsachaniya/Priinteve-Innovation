@@ -1,8 +1,33 @@
 import nodemailer from "nodemailer";
 import type { FormKind } from "@/lib/forms";
 
-const RECIPIENTS = ["tarangsachaniya8@gmail.com", "naitikhkhaniya@gmail.com"];
-const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+// No quotes, brackets, commas or whitespace: the address ends up in Reply-To, so keep it to one plain mailbox.
+const EMAIL_RE = /^[^\s@<>,;:"()[\]\\]+@[^\s@<>,;:"()[\]\\]+\.[^\s@<>,;:"()[\]\\]+$/;
+
+/** Where enquiries go: FORM_RECIPIENTS (comma-separated), or the sending Gmail account itself until it is set. */
+function recipients(sender: string) {
+  const list = (process.env.FORM_RECIPIENTS ?? "").split(",").map((v) => v.trim()).filter(Boolean);
+  if (list.length) return list;
+  console.warn("FORM_RECIPIENTS is not set; form submissions are being sent to the sending account.");
+  return [sender];
+}
+
+// Best-effort limit per client IP (memory is per server instance, so it only slows down bursts; Turnstile is the real gate).
+const WINDOW_MS = 10 * 60 * 1000;
+const MAX_PER_WINDOW = 6;
+const hits = new Map<string, { n: number; reset: number }>();
+
+function limited(request: Request) {
+  const ip = request.headers.get("cf-connecting-ip") ?? request.headers.get("x-forwarded-for")?.split(",")[0]?.trim() ?? "unknown";
+  const now = Date.now();
+  const entry = hits.get(ip);
+  if (!entry || entry.reset < now) {
+    if (hits.size > 5000) hits.clear();
+    hits.set(ip, { n: 1, reset: now + WINDOW_MS });
+    return false;
+  }
+  return ++entry.n > MAX_PER_WINDOW;
+}
 const TURNSTILE_TEST_SECRET_KEY = "1x0000000000000000000000000000000AA";
 
 type FormFields = [string, string][];
@@ -84,6 +109,9 @@ async function verifyCaptcha(token: unknown, request: Request): Promise<boolean>
 }
 
 export async function POST(request: Request) {
+  if (limited(request)) {
+    return Response.json({ ok: false, error: "Too many messages from your connection. Please try again in a few minutes." }, { status: 429 });
+  }
   let payload: unknown;
   try {
     payload = await request.json();
@@ -104,7 +132,7 @@ export async function POST(request: Request) {
   const name = get("name").trim();
   const email = get("email").trim();
   if (!name) return Response.json({ ok: false, error: "Please enter your name." }, { status: 400 });
-  if (!EMAIL_RE.test(email)) {
+  if (email.length > 254 || !EMAIL_RE.test(email)) {
     return Response.json({ ok: false, error: "Please enter a valid email address so we can reply." }, { status: 400 });
   }
   if (kind === "enquiry" && !get("message").trim()) {
@@ -150,7 +178,7 @@ export async function POST(request: Request) {
   try {
     await transporter.sendMail({
       from: { name: "Priinteve Website", address: gmailUser },
-      to: RECIPIENTS,
+      to: recipients(gmailUser),
       replyTo: email,
       subject,
       text,

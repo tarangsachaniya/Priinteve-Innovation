@@ -46,13 +46,12 @@ export function HomeHero() {
       {/* the copy column stretches to the visual's height and pushes its CTAs to the visual's lower edge */}
       <div className="container-x relative grid flex-1 content-center gap-12 lg:grid-cols-12 lg:gap-10">
         <div className="flex flex-col lg:col-span-7 lg:justify-end lg:pb-6">
-          <Heading as="h1" em={TAIL} className="text-[clamp(2.6rem,min(6vw,8.4svh),5.2rem)] leading-[1.0] tracking-[-0.045em]">
+          <Heading as="h1" eager em={TAIL} className="text-[clamp(2.6rem,min(6vw,8.4svh),5.2rem)] leading-[1.0] tracking-[-0.045em]">
             {home.h1}
           </Heading>
-          <Reveal delay={0.3}>
-            <p className="mt-6 max-w-xl text-lg text-muted xl:text-xl xl:leading-relaxed">{home.heroLead}</p>
-          </Reveal>
-          <Reveal delay={0.4}>
+          {/* the largest text on the page, so it is not animated: a fade-in would hold back LCP */}
+          <p className="mt-6 max-w-xl text-lg text-muted xl:text-xl xl:leading-relaxed">{home.heroLead}</p>
+          <Reveal eager delay={0.4}>
             <div className="mt-9 flex flex-wrap gap-3 lg:mt-10">
               <Magnetic>
                 <Button href="/products">Explore Products</Button>
@@ -67,7 +66,7 @@ export function HomeHero() {
         </div>
 
         <PointerParallax className="relative mx-auto w-full max-w-md lg:col-span-5 lg:max-w-[min(100%,calc(100svh-12rem))] lg:self-end">
-          <Reveal delay={0.2} variant="scale" className="relative">
+          <Reveal eager delay={0.2} variant="scale" className="relative">
             <LogoStage />
             <Float icon={<Nfc className="size-4" />} title="Tap to connect" line="Nectcard" className="-left-4 top-8 lg:-left-12" depth={-18} />
             <Float icon={<UtensilsCrossed className="size-4" />} title="Table 14 · New order" line="VentaDot" className="-right-2 top-1/2 lg:-right-8" depth={26} />

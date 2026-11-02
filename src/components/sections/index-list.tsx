@@ -1,6 +1,6 @@
 "use client";
 
-import { motion, useMotionValue, useReducedMotion, useSpring } from "framer-motion";
+import { m, useMotionValue, useSpring } from "framer-motion";
 import { ArrowUpRight } from "lucide-react";
 import Link from "next/link";
 import { useRef, useState } from "react";
@@ -15,7 +15,6 @@ export type IndexItem = { label: string; icon: IconName; text: string; href: str
  * the cursor (fine pointers only). Each row is a plain link, so touch and keyboard users lose nothing.
  */
 export function IndexList({ items }: { items: IndexItem[] }) {
-  const reduce = useReducedMotion();
   const box = useRef<HTMLUListElement>(null);
   const [hover, setHover] = useState<number | null>(null);
   const x = useSpring(useMotionValue(0), { stiffness: 220, damping: 26, mass: 0.5 });
@@ -51,17 +50,13 @@ export function IndexList({ items }: { items: IndexItem[] }) {
         </li>
       ))}
 
-      {!reduce && (
-        <motion.div
-          aria-hidden="true"
-          style={{ x, y }}
-          animate={{ opacity: cur ? 1 : 0, scale: cur ? 1 : 0.85 }}
-          transition={{ duration: 0.3 }}
-          className="card pointer-events-none absolute left-0 top-0 z-10 hidden h-40 w-40 place-items-center overflow-hidden rounded-3xl text-accent md:grid"
-        >
-          {cur && <Icon name={cur.icon} className="size-14" strokeWidth={1.1} />}
-        </motion.div>
-      )}
+      <m.div
+        aria-hidden="true"
+        style={{ x, y }}
+        className={cn("card pointer-events-none absolute left-0 top-0 z-10 hidden h-40 w-40 place-items-center overflow-hidden rounded-3xl text-accent transition-[opacity,scale] duration-300 motion-reduce:hidden md:grid", cur ? "scale-100 opacity-100" : "scale-[0.85] opacity-0")}
+      >
+        {cur && <Icon name={cur.icon} className="size-14" strokeWidth={1.1} />}
+      </m.div>
     </ul>
   );
 }

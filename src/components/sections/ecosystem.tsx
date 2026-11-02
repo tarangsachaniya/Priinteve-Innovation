@@ -148,7 +148,7 @@ export function Ecosystem({ products, solutions }: { products: EcoNode[]; soluti
             <span aria-hidden="true" className="eco-ring absolute inset-0 rounded-full border border-dashed border-accent/35" />
             <span aria-hidden="true" className="absolute inset-4 rounded-full border border-line" />
             <span aria-hidden="true" className="absolute inset-8 rounded-full bg-[radial-gradient(circle,rgb(107_142_61/0.35),transparent_70%)]" />
-            <div className="card relative grid size-[10.5rem] place-items-center rounded-full p-5 text-center xl:size-[11.5rem]" aria-live="polite">
+            <div className="card relative grid size-[10.5rem] place-items-center rounded-full p-5 text-center xl:size-[11.5rem]">
               {current ? (
                 <div key={current.key}>
                   <span className="mx-auto grid size-9 place-items-center rounded-full bg-accent-strong text-on-accent">

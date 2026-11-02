@@ -2,17 +2,17 @@ import type { Feature, IconName } from "./types";
 
 export const home = {
   seo: {
-    title: "Priinteve Innovations | Software & Digital Solutions",
+    title: "Priinteve Innovations LLP | Software Company, Ahmedabad",
     description:
-      "Ahmedabad tech company. Priinteve builds Nectcard, VentaDot, Xerox Buddy and Salonly, plus websites, CRM/ERP, NFC & QR, bots and AI automation.",
+      "Priinteve, an Ahmedabad software company, builds Nectcard, VentaDot, Xerox Buddy and Salonly, plus websites, CRM/ERP, NFC & QR, bots and AI automation.",
     keywords: "Priinteve Innovations, technology company Ahmedabad, digital solutions company India, website development, AI automation, NFC QR",
   },
   h1: "Products and digital solutions that help businesses operate, sell and grow",
   lead: "Priinteve Innovations is an India-based technology and digital solutions company. We build our own products for print shops, restaurants, salons and professionals, and we build websites, e-commerce, custom software, NFC and QR, bots and AI automation for businesses like yours.",
-  heroLead: "We build our own products for print shops, restaurants, salons and professionals, plus websites, e-commerce, custom software, NFC and QR, and AI automation for businesses like yours.",
-  productsHeading: "Five products. One problem solved well by each.",
+  heroLead: "Priinteve Innovations is an Ahmedabad-based software company. We build our own products for print shops, restaurants, salons and professionals, plus websites, e-commerce, custom software, NFC and QR, and AI automation for businesses like yours.",
+  productsHeading: "Four products live today. One more on the way.",
   howHeading: "Scan or tap. Use it. Manage it from one dashboard.",
-  howLead: "Every Priinteve product works the same way, so your customers need nothing new and you need nothing extra.",
+  howLead: "Our products follow one simple pattern, so your customers need nothing new and you need nothing extra.",
   how: [
     { title: "Scan or tap", text: "A customer scans a QR code or taps an NFC card or stand. A website opens immediately, with no app to install.", examples: ["QR code", "NFC card", "Table stand"] },
     { title: "Use it", text: "Depending on the product, they print a file, order a meal, book an appointment or save a contact.", examples: ["Print a file", "Order a meal", "Book a slot", "Save a contact"] },
@@ -76,13 +76,13 @@ export const about = {
 
 export const productsPage = {
   seo: {
-    title: "Products | Nectcard, VentaDot, Xerox Buddy, Salonly | Priinteve",
+    title: "Products | Nectcard, VentaDot, Xerox Buddy, Salonly",
     description:
-      "Priinteve's own products: Nectcard NFC business cards, VentaDot for restaurants, Xerox Buddy for print shops, Salonly for salons, and Priinteve Printing (coming soon).",
+      "Priinteve's own products: Nectcard NFC business cards, VentaDot for restaurants, Xerox Buddy for print shops, Salonly for salons and Priinteve Printing (soon).",
     keywords: "Priinteve products, QR printing software, QR ordering, salon booking, NFC business card",
   },
   h1: "Products we build and run",
-  intro: "Every Priinteve product solves one problem well, and most of them work with a simple scan or tap. Each one is live on its own website, where you can start using it.",
+  intro: "Every Priinteve product solves one problem well, and most of them work with a simple scan or tap. Four are live on their own websites, where you can start using them, and Priinteve Printing is coming soon.",
   help: [
     { label: "I need a digital business card", href: "/products/nectcard" },
     { label: "I run a restaurant or café", href: "/products/ventadot" },
@@ -95,7 +95,7 @@ export const productsPage = {
 
 export const servicesPage = {
   seo: {
-    title: "Services | Web, E-commerce, CRM/ERP, NFC & QR, AI | Priinteve",
+    title: "Services | Web, E-commerce, CRM/ERP, NFC & QR, AI",
     description:
       "Website and web development, e-commerce, custom software, CRM and ERP, NFC and QR solutions, WhatsApp and Telegram bots, AI agents and business automation.",
     keywords: "web development company India, ecommerce development, CRM ERP development, NFC QR solutions, WhatsApp bot, AI agents, business automation",

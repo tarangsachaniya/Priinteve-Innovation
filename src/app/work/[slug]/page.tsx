@@ -51,7 +51,9 @@ export default async function CaseStudyPage({ params }: { params: Promise<Params
             description: project.seo.description,
             url: abs(path),
             creator: orgRef,
-            ...(project.liveUrl ? { sameAs: project.liveUrl } : {}),
+            ...(media?.cover ? { image: abs(media.cover.src) } : {}),
+            // the client's site is what the work is about, not another name for this page
+            ...(project.liveUrl ? { about: { "@type": "WebSite", name: project.domain ?? project.name, url: project.liveUrl } } : {}),
           },
           breadcrumbLd([{ name: "Our Work", href: "/work" }, { name: project.name, href: path }]),
         ]}

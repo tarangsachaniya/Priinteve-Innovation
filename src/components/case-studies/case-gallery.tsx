@@ -1,6 +1,6 @@
 "use client";
 
-import { motion, useMotionValueEvent, useScroll, useSpring, useTransform } from "framer-motion";
+import { m, useMotionValueEvent, useScroll, useSpring, useTransform } from "framer-motion";
 import Image from "next/image";
 import { useLayoutEffect, useRef, useState } from "react";
 import type { Media } from "@/content/types";
@@ -33,15 +33,15 @@ export function CaseGallery({ items, head }: { items: Media[]; head: React.React
 
   const frames = (
     <>
-      {items.map((m, i) => (
-        <li key={m.src} className="shrink-0">
+      {items.map((item, i) => (
+        <li key={item.src} className="shrink-0">
           <figure>
-            <div className="relative h-[52svh] overflow-hidden rounded-[1.5rem] border border-line" style={{ aspectRatio: `${m.width} / ${m.height}` }}>
-              <Image src={m.src} alt={m.alt} fill sizes="(min-width: 1024px) 60vw, 85vw" className="object-cover" />
+            <div className="relative h-[52svh] overflow-hidden rounded-[1.5rem] border border-line" style={{ aspectRatio: `${item.width} / ${item.height}` }}>
+              <Image src={item.src} alt={item.alt} fill sizes="(min-width: 1024px) 60vw, 85vw" className="object-cover" />
             </div>
             <figcaption className="mt-4 flex max-w-[28rem] gap-3 text-[0.88rem] text-muted">
               <span className="font-serif text-lg italic leading-none text-accent">{String(i + 1).padStart(2, "0")}</span>
-              {m.alt}
+              {item.alt}
             </figcaption>
           </figure>
         </li>
@@ -59,12 +59,12 @@ export function CaseGallery({ items, head }: { items: Media[]; head: React.React
               <span className="text-fg">{String(active + 1).padStart(2, "0")}</span> / {String(items.length).padStart(2, "0")}
             </p>
           </div>
-          <motion.ul ref={track} style={{ x }} className="bleed-pad flex w-max gap-6">
+          <m.ul ref={track} style={{ x }} className="bleed-pad flex w-max gap-6">
             {frames}
-          </motion.ul>
+          </m.ul>
           <div className="container-x">
             <div className="relative h-px bg-line">
-              <motion.span className="absolute inset-y-0 left-0 bg-accent" style={{ width: bar, height: 2, top: -0.5 }} />
+              <m.span className="absolute inset-y-0 left-0 bg-accent" style={{ width: bar, height: 2, top: -0.5 }} />
             </div>
           </div>
         </div>

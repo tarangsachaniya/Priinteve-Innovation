@@ -1,6 +1,6 @@
 "use client";
 
-import { motion, useMotionValueEvent, useScroll, useSpring, useTransform } from "framer-motion";
+import { m, useMotionValueEvent, useScroll, useSpring, useTransform } from "framer-motion";
 import { useId, useRef, useState, type ReactNode } from "react";
 import { cn } from "@/lib/utils";
 
@@ -65,12 +65,12 @@ export function ProcessWave({ steps, head }: { steps: readonly Step[]; head: Rea
           </div>
 
           <div className="relative h-[24rem]">
-            <motion.div className="absolute inset-y-0 left-0" style={{ x, width: `${(width / STEP) * 34}vw` }}>
+            <m.div className="absolute inset-y-0 left-0" style={{ x, width: `${(width / STEP) * 34}vw` }}>
               <svg aria-hidden="true" viewBox={`0 0 ${width} 200`} preserveAspectRatio="none" className="absolute inset-x-0 top-0 h-[12rem] w-full overflow-visible">
                 <path d={d} fill="none" stroke="var(--line)" strokeWidth="1.25" vectorEffect="non-scaling-stroke" />
                 <defs>
                   <clipPath id={clip}>
-                    <motion.rect x="0" y="-20" height="240" style={{ width: drawn }} />
+                    <m.rect x="0" y="-20" height="240" style={{ width: drawn }} />
                   </clipPath>
                 </defs>
                 <path d={d} fill="none" stroke="var(--accent)" strokeWidth="2.25" vectorEffect="non-scaling-stroke" clipPath={`url(#${clip})`} />
@@ -82,7 +82,7 @@ export function ProcessWave({ steps, head }: { steps: readonly Step[]; head: Rea
                   return (
                     <li key={s.title} className="absolute top-0 w-[26vw] max-w-[24rem]" style={{ left: `${((LEAD + i * STEP) / STEP) * 34}vw` }} aria-current={on ? "step" : undefined}>
                       <Diamond active={on || i < active} className={cn("-translate-x-1/2 -translate-y-1/2", up ? "top-[1.8rem]" : "top-[10.2rem]")} />
-                      <div className={cn("absolute left-0 w-full transition-all duration-700 ease-out-expo", up ? "top-[4rem]" : "top-[11.8rem]", on ? "opacity-100" : "opacity-30 blur-[0.5px]")}>
+                      <div className={cn("absolute left-0 w-full transition-all duration-700 ease-out-expo", up ? "top-[4rem]" : "top-[11.8rem]", on ? "opacity-100" : "opacity-55")}>
                         <span className={cn("numeral text-sm", on ? "text-accent" : "text-muted")}>{num(i)}</span>
                         <h3 className={cn("mt-3 font-display text-[clamp(2rem,3.4vw,3.2rem)] uppercase leading-[0.92] tracking-[-0.03em] transition-transform duration-700 ease-out-expo", on && "-translate-y-1")}>{s.title}</h3>
                         <p className="mt-4 max-w-[20rem] text-[0.98rem] leading-relaxed text-muted">{s.text}</p>
@@ -91,7 +91,7 @@ export function ProcessWave({ steps, head }: { steps: readonly Step[]; head: Rea
                   );
                 })}
               </ol>
-            </motion.div>
+            </m.div>
           </div>
 
           <div className="container-x flex items-center justify-between gap-6">
