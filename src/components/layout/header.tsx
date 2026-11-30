@@ -1,6 +1,6 @@
 "use client";
 
-import { ArrowRight, ArrowUpRight, ChevronDown, Menu as MenuIcon, X } from "lucide-react";
+import { ArrowUpRight, ChevronDown, Menu as MenuIcon, X } from "lucide-react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useCallback, useEffect, useRef, useState, type CSSProperties } from "react";
@@ -141,23 +141,28 @@ export function Header() {
   }, [sheet]);
 
   const is = (p: string) => pathname === p || pathname.startsWith(`${p}/`);
+  // Contact is reached from "Talk to Us" on the right, so the centre keeps five quiet links.
   const items: { key: string; label: string; href?: string; menu?: Menu }[] = [
     { key: "products", label: "Products", menu: "products" },
-    { key: "services", label: "Services", menu: "services" },
-    ...nav.main.map((l) => ({ key: l.href, label: l.label, href: l.href })),
+    { key: "services", label: "Solutions", menu: "services" },
+    ...nav.main.filter((l) => l.href !== "/contact").map((l) => ({ key: l.href, label: l.label, href: l.href })),
   ];
+  // Over the home hero the bar dissolves into the page: no pill, border or shadow until the visitor scrolls.
+  const bare = pathname === "/" && !solid && !menu;
 
   const panelTone = menu ? "light" : tone;
   const productItems = products.map((p) => ({ href: `/products/${p.slug}`, name: p.name, text: p.card, note: p.status === "Live" ? null : p.status }));
 
   return (
     <>
-      <header data-site-header className={cn("pointer-events-none fixed inset-x-0 top-0 z-[60] px-3 pt-[max(0.75rem,env(safe-area-inset-top))] text-fg transition-transform duration-500 ease-out-expo has-[:focus-visible]:translate-y-0 md:px-6", hidden && !menu && !sheet && "-translate-y-[130%]")}>
-        <div ref={barRef} data-tone={menu ? "light" : tone} onMouseLeave={() => setMenu(null)} className="pointer-events-auto mx-auto max-w-6xl">
+      <header data-site-header className={cn("pointer-events-none fixed inset-x-0 top-0 z-[60] pt-[max(0.75rem,env(safe-area-inset-top))] text-fg transition-[transform,padding] duration-500 ease-out-expo has-[:focus-visible]:translate-y-0", bare ? "px-0 lg:pt-5" : "px-3 md:px-6", hidden && !menu && !sheet && "-translate-y-[130%]")}>
+        <div ref={barRef} data-tone={menu ? "light" : tone} onMouseLeave={() => setMenu(null)} className={cn("pointer-events-auto mx-auto transition-[max-width,padding] duration-500 ease-out-expo", bare ? "max-w-[86rem] px-4 sm:px-6 md:px-12" : "max-w-6xl")}>
           <div
             className={cn(
-              "flex h-[3.75rem] items-center justify-between rounded-full border bg-bg/90 pl-5 pr-2 transition-[border-color,box-shadow] duration-500 ease-out-expo lg:bg-bg/80 lg:backdrop-blur-md",
-              solid || menu ? "border-line shadow-[0_18px_50px_-24px_rgb(0_0_0/0.45)]" : "border-line/60 shadow-[0_8px_30px_-22px_rgb(0_0_0/0.3)]",
+              "flex h-[3.75rem] items-center justify-between rounded-full border transition-[border-color,box-shadow,background-color] duration-500 ease-out-expo",
+              bare
+                ? "border-transparent bg-transparent"
+                : cn("pl-5 pr-2 bg-bg/90 lg:bg-bg/80 lg:backdrop-blur-md", solid || menu ? "border-line shadow-[0_18px_50px_-24px_rgb(0_0_0/0.45)]" : "border-line/60 shadow-[0_8px_30px_-22px_rgb(0_0_0/0.3)]"),
             )}
           >
             <Logo />
@@ -204,14 +209,18 @@ export function Header() {
 
             <div className="flex items-center gap-2">
               <ThemeToggle />
-              <Link
-                href={nav.cta.href}
-                className="group hidden items-center gap-2 rounded-full bg-accent-strong py-2 pl-5 pr-2 text-[0.9rem] font-semibold text-on-accent shadow-[0_0_28px_-8px_rgb(107_142_61/0.9)] transition-all duration-300 hover:-translate-y-0.5 hover:shadow-[0_0_36px_-4px_rgb(157_189_106/0.9)] sm:inline-flex"
+<Link
+                href="/contact"
+                className="group hidden h-10 items-center gap-1.5 rounded-[9px] border border-accent-strong/50 px-4 text-[0.88rem] font-semibold text-accent-strong transition-colors duration-300 hover:border-accent-strong hover:bg-accent-strong hover:text-on-accent xl:inline-flex"
               >
-                {nav.cta.label}
-                <span className="grid size-7 place-items-center rounded-full bg-current/15 transition-transform duration-300 group-hover:translate-x-0.5">
-                  <ArrowRight aria-hidden="true" className="size-3.5" />
-                </span>
+                Talk to Us
+                <ArrowUpRight aria-hidden="true" className="size-3.5 transition-transform duration-300 group-hover:-translate-y-px group-hover:translate-x-px" />
+              </Link>
+              <Link
+                href="/products"
+                className="hidden h-10 items-center rounded-[9px] bg-accent-strong px-4 text-[0.88rem] font-semibold text-on-accent transition-colors duration-300 hover:bg-[var(--accent-hover,var(--accent-strong))] hover:brightness-110 sm:inline-flex"
+              >
+                Get Started
               </Link>
               <button
                 ref={btnRef}

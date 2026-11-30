@@ -72,6 +72,29 @@
   --ring: #eed89e;
 }
 
+/* home hero: warm ivory paper and deep Priinteve green, with a sparing muted gold. Ivory in both themes:
+   the hero is a daylight photograph, and it belongs on paper. */
+[data-tone="ivory"],
+html[data-theme="dark"] [data-tone="ivory"] {
+  color-scheme: light;
+  --bg: #f7f5ed;
+  --bg-2: #efebdd;
+  --surface: #fffdf7;
+  --line: rgb(16 42 34 / 0.14);
+  --fg: #102a22;
+  --muted: #535b56;
+  --accent: #075b43;
+  --accent-strong: #063d2e;
+  --accent-hover: #075b43;
+  --accent-soft: rgb(6 61 46 / 0.07);
+  --on-accent: #ffffff;
+  --ring: #0d8a5b;
+  --link: #075b43;
+  --link-strong: #063d2e;
+  --gold: #c6a66b;
+  --fresh: #0d8a5b;
+}
+
 /* ---- dark theme: light and sand tones flip to forest green. ---- */
 html[data-theme="dark"],
 html[data-theme="dark"] [data-tone="light"] {
@@ -532,22 +555,6 @@ html[data-theme="light"] {
   }
 }
 
-/* ---- cursor spotlight (components/motion/spotlight.tsx) ---- */
-.spotlight > * { opacity: 0; transition: opacity 0.6s ease; }
-.spotlight[data-on] > * { opacity: 1; }
-.spotlight-glow {
-  background: radial-gradient(520px circle at var(--sx, 50%) var(--sy, 50%), rgb(107 142 61 / 0.18), transparent 65%);
-}
-.spotlight-grid {
-  background-image:
-    linear-gradient(to right, rgb(107 142 61 / 0.35) 1px, transparent 1px),
-    linear-gradient(to bottom, rgb(107 142 61 / 0.35) 1px, transparent 1px);
-  background-size: 56px 56px;
-  -webkit-mask-image: radial-gradient(260px circle at var(--sx, 50%) var(--sy, 50%), #000, transparent 75%);
-  mask-image: radial-gradient(260px circle at var(--sx, 50%) var(--sy, 50%), #000, transparent 75%);
-}
-html[data-theme="dark"] .spotlight-glow { background: radial-gradient(520px circle at var(--sx, 50%) var(--sy, 50%), rgb(157 189 106 / 0.14), transparent 65%); }
-
 /* ---- intro (components/layout/preloader.tsx): ring and bird fill for 0.55 s, then the overlay fades out ---- */
 @keyframes pl-ring { to { stroke-dashoffset: 0; } }
 @keyframes pl-fill { from { clip-path: inset(100% 0 0 0); } to { clip-path: inset(0 0 0 0); } }
@@ -576,3 +583,110 @@ html[data-theme="dark"] .spotlight-glow { background: radial-gradient(520px circ
 
 /* intro already played this session (set before first paint in layout.tsx): never paint it */
 html.intro-seen #preloader { display: none !important; }
+
+/* ------------------------------------------------------------------
+   HOME HERO (components/sections/home-hero.tsx)
+   One grid for every width. Phones/tablets: copy → photograph → metrics. Desktop: copy and metrics on
+   the left, the photograph on the right bleeding off the viewport edge and fading into the paper.
+------------------------------------------------------------------- */
+.hero {
+  --gutter: 1rem;
+  --hero-offset: 0s;
+  min-height: 100svh;
+  padding-top: calc(env(safe-area-inset-top) + 6.5rem);
+  padding-bottom: 3rem;
+}
+/* the intro overlay is still on screen on a first visit: start the entrance once it has gone */
+html:not(.intro-seen) .hero { --hero-offset: 0.75s; }
+@media (min-width: 640px) { .hero { --gutter: 1.5rem; } }
+@media (min-width: 768px) { .hero { --gutter: 3rem; min-height: 750px; padding-top: 8.5rem; padding-bottom: 4rem; } }
+@media (min-width: 1024px) {
+  .hero { display: flex; align-items: center; min-height: max(90svh, 44rem); padding-top: 7.5rem; padding-bottom: 3.5rem; }
+}
+@media (min-width: 1440px) { .hero { min-height: max(90svh, 850px); } }
+
+.hero-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  grid-template-areas: "copy" "visual" "metrics";
+  row-gap: 2.75rem;
+}
+.hero-copy { grid-area: copy; }
+.hero-visual { grid-area: visual; margin-inline: calc(var(--gutter) * -1); }
+.hero-metrics { grid-area: metrics; }
+@media (min-width: 1024px) {
+  .hero-grid {
+    grid-template-columns: minmax(0, 51fr) minmax(0, 49fr);
+    grid-template-rows: 1fr auto;
+    grid-template-areas: "copy visual" "metrics visual";
+    column-gap: 1rem;
+    row-gap: 3rem;
+  }
+  .hero-copy { align-self: end; }
+  /* bleed to the viewport edge on the right; overlap the copy column a little on the left */
+  .hero-visual {
+    align-self: center;
+    margin-left: -6%;
+    margin-right: calc(var(--gutter) * -1 - max(0px, (100vw - 86rem) / 2));
+  }
+}
+
+/* the photograph's own edges dissolve into the paper: no frame, no card, no container shadow */
+.hero-still {
+  -webkit-mask-image: linear-gradient(to bottom, transparent 0, #000 9%, #000 84%, transparent 100%);
+  mask-image: linear-gradient(to bottom, transparent 0, #000 9%, #000 84%, transparent 100%);
+}
+@media (min-width: 1024px) {
+  .hero-still {
+    -webkit-mask-image: linear-gradient(to right, transparent 0, #000 18%), linear-gradient(to bottom, transparent 0, #000 10%, #000 86%, transparent 100%);
+    -webkit-mask-composite: source-in;
+    mask-image: linear-gradient(to right, transparent 0, #000 18%), linear-gradient(to bottom, transparent 0, #000 10%, #000 86%, transparent 100%);
+    mask-composite: intersect;
+  }
+}
+
+.hero-title {
+  font-weight: 400;
+  font-size: clamp(2.75rem, 12vw, 4.5rem);
+  line-height: 0.98;
+  letter-spacing: -0.018em;
+  text-wrap: initial;
+}
+@media (min-width: 768px) {
+  .hero-title { font-size: clamp(4rem, 8.4vw, 5.6rem); line-height: 0.96; }
+}
+@media (min-width: 1024px) {
+  .hero-title { font-size: clamp(4rem, 5.9vw, 6.5rem); line-height: 0.95; }
+}
+
+.hero-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.6rem;
+  min-height: 3.75rem;
+  padding-inline: 2rem;
+  border-radius: 10px;
+  font-size: 1rem;
+  font-weight: 600;
+  letter-spacing: -0.005em;
+  transition: background-color var(--dur-fast) ease, color var(--dur-fast) ease, border-color var(--dur-fast) ease;
+}
+.hero-btn-primary { background: var(--accent-strong); color: var(--on-accent); }
+.hero-btn-primary:hover { background: var(--accent-hover); }
+.hero-btn-secondary { border: 1px solid color-mix(in srgb, var(--accent-strong) 45%, transparent); color: var(--accent-strong); }
+.hero-btn-secondary:hover { background: var(--accent-soft); border-color: var(--accent-strong); }
+
+/* entrance: copy rises in sequence, the photograph settles from 0.98, the gold stroke draws once */
+@keyframes hero-rise { from { opacity: 0; transform: translateY(16px); } }
+@keyframes hero-settle { from { opacity: 0; transform: scale(0.98); } }
+@keyframes hero-draw { from { stroke-dashoffset: 1; } to { stroke-dashoffset: 0; } }
+@keyframes hero-drift { from { transform: scale(1.025) translate3d(0, 0, 0); } to { transform: scale(1.025) translate3d(-8px, -4px, 0); } }
+@media (prefers-reduced-motion: no-preference) {
+  .hero-in { animation: hero-rise 0.9s var(--ease) both; animation-delay: calc(var(--d, 0s) + var(--hero-offset)); }
+  .hero-in-visual { animation: hero-settle 1.2s var(--ease) both; animation-delay: calc(0.12s + var(--hero-offset)); }
+  .hero-underline path { stroke-dasharray: 1; animation: hero-draw 0.8s cubic-bezier(0.65, 0, 0.35, 1) both; animation-delay: calc(0.75s + var(--hero-offset)); }
+  .hero-underline path + path { animation-delay: calc(0.95s + var(--hero-offset)); }
+  /* one slow drift of the photograph after it lands; it then rests */
+  .hero-still-img { animation: hero-drift 10s ease-in-out both; animation-delay: calc(1.3s + var(--hero-offset)); }
+}
