@@ -1,5 +1,6 @@
 import type { Metadata, Viewport } from "next";
 import { Instrument_Serif, Inter, Space_Grotesk } from "next/font/google";
+import { Ga } from "@/components/analytics/ga";
 import { Gtm, GtmNoscript } from "@/components/analytics/gtm";
 import { LinkTracker } from "@/components/analytics/link-tracker";
 import { ComingSoonDock } from "@/components/layout/coming-soon-dock";
@@ -70,6 +71,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         <CookieConsent />
         <LinkTracker />
         <Gtm />
+        <Ga />
       </body>
     </html>
   );
