@@ -1,130 +1,144 @@
-import type { Feature, IconName } from "./types";
+import type { Feature } from "./types";
 
 export const home = {
   seo: {
-    title: "Priinteve Innovations LLP | Software Company, Ahmedabad",
+    title: "Priinteve Innovations LLP | Print, Digital Products & Custom Software",
     description:
-      "Priinteve, an Ahmedabad software company, builds Nectcard, VentaDot, Xerox Buddy and Salonly, plus websites, CRM/ERP, NFC & QR, bots and AI automation.",
-    keywords: "Priinteve Innovations, technology company Ahmedabad, digital solutions company India, website development, AI automation, NFC QR",
+      "One company, three capabilities from Ahmedabad: physical printing (stickers, banners, flex), live products (Nectcard, VentaDot, Xerox Buddy, Salonly), and custom digital solutions.",
   },
-  h1: "Products and digital solutions that help businesses operate, sell and grow",
-  lead: "Priinteve Innovations is an India-based technology and digital solutions company. We build our own products for print shops, restaurants, salons and professionals, and we build websites, e-commerce, custom software, NFC and QR, bots and AI automation for businesses like yours.",
-  heroLead: "Priinteve Innovations is an Ahmedabad-based software company. We build our own products for print shops, restaurants, salons and professionals, plus websites, e-commerce, custom software, NFC and QR, and AI automation for businesses like yours.",
-  productsHeading: "Four products live today. One more on the way.",
-  howHeading: "Scan or tap. Use it. Manage it from one dashboard.",
-  howLead: "Our products follow one simple pattern, so your customers need nothing new and you need nothing extra.",
-  how: [
-    { title: "Scan or tap", text: "A customer scans a QR code or taps an NFC card or stand. A website opens immediately, with no app to install.", examples: ["QR code", "NFC card", "Table stand"] },
-    { title: "Use it", text: "Depending on the product, they print a file, order a meal, book an appointment or save a contact.", examples: ["Print a file", "Order a meal", "Book a slot", "Save a contact"] },
-    { title: "Manage it", text: "You run everything from the product's dashboard and stay in control of orders, jobs and bookings.", examples: ["Live orders", "Print jobs", "Bookings"] },
+  h1: "Ideas made tangible. Systems made useful.",
+  heroLead:
+    "Priinteve Innovations connects physical print production, four live digital products, and custom technology systems under one roof in Ahmedabad.",
+  storyTitle: "Three ways to make ideas real.",
+  storyLead:
+    "Whether it arrives as printed material, an interactive product on a customer's phone, or custom business software, every division shares one craft.",
+  divisions: [
+    {
+      num: "01",
+      key: "print",
+      title: "Print & Production",
+      tagline: "Tactile print, produced for real businesses",
+      description:
+        "Custom stickers, product labels, banners, flex signage, visiting cards, menus, and counter QR standees—ordered directly with straightforward specifications and WhatsApp support.",
+      highlights: ["Stickers & product labels", "Banners & flex signage", "Cards, menus & standees"],
+      href: "/print",
+      cta: "Explore Print & Production",
+    },
+    {
+      num: "02",
+      key: "products",
+      title: "Our Products",
+      tagline: "Four live platforms running in daily use",
+      description:
+        "Nectcard for NFC & QR business cards, VentaDot for restaurant ordering & kitchen displays, Xerox Buddy for QR shop printing, and Salonly for salon discovery & bookings.",
+      highlights: ["Nectcard", "VentaDot", "Xerox Buddy", "Salonly"],
+      href: "/products",
+      cta: "Explore Our Products",
+    },
+    {
+      num: "03",
+      key: "digital-solutions",
+      title: "Digital Solutions",
+      tagline: "Custom technology built around your operations",
+      description:
+        "Websites and e-commerce stores, custom CRM/ERP software, WhatsApp & Telegram bots, AI agents, and NFC/QR brand experiences tailored to your business.",
+      highlights: ["Websites & Commerce", "Software & Systems", "AI & Automation", "Experiences & Branding"],
+      href: "/digital-solutions",
+      cta: "Explore Digital Solutions",
+    },
   ],
-  solutionsHeading: "Solutions we build for your business",
-  solutionsLead: "Beyond our own products, we build digital systems for other businesses. Scroll through the main categories of work we take on.",
-  serve: [
-    { icon: "card", label: "Professionals and teams", href: "/products/nectcard", cta: "Explore Nectcard", text: "People and teams who want a modern, always-current business card" },
-    { icon: "utensils", label: "Restaurants and cafés", href: "/products/ventadot", cta: "Explore VentaDot", text: "Restaurants that want table-side ordering, a kitchen display and GST invoices" },
-    { icon: "printer", label: "Xerox and print shops", href: "/products/xerox-buddy", cta: "Explore Xerox Buddy", text: "Shops that want QR uploads, smart printer routing and clean sales records" },
-    { icon: "scissors", label: "Salons, barbers and spas", href: "/products/salonly", cta: "Explore Salonly", text: "Salons that want online bookings without double-bookings" },
-    { icon: "bot", label: "Businesses ready to automate", href: "/services#ai-automation", cta: "Explore AI & Automation", text: "Teams that answer the same questions and repeat the same tasks every day" },
-    { icon: "factory", label: "Businesses that need to sell online", href: "/services", cta: "Explore our services", text: "Manufacturers, suppliers and brands that need a website, a store or custom software" },
-  ] as { icon: IconName; label: string; href: string; cta: string; text: string }[],
-  webHeading: "The team that runs our platforms builds yours",
-  web: "We design and develop websites, online stores and custom software for clients. Recent work includes a scroll-driven website for a digital marketing studio, a trilingual material library for a timber and plywood supplier, and a premium D2C cashew store.",
-  why: [
-    { icon: "compass", title: "Business-first thinking", text: "We start with how your business makes money and where time is lost, then decide what to build." },
-    { icon: "puzzle", title: "Custom-built solutions", text: "Systems shaped around your process, not a template you have to work around." },
-    { icon: "code", title: "Modern technology", text: "Next.js, React, TypeScript and PostgreSQL: the stack we run our own products on." },
-    { icon: "layers", title: "Product + service expertise", text: "We build and operate our own products, so we know what it takes to keep software running in real businesses." },
-    { icon: "rocket", title: "Scalable architecture", text: "Built to start small and grow: more users, more locations, more modules." },
-    { icon: "handshake", title: "Long-term partnership", text: "We stay after launch for fixes, improvements and the next phase." },
-  ] as { icon: IconName; title: string; text: string }[],
+  workHeading: "Work built for real businesses",
+  workLead:
+    "Selected client engagements across industrial B2B catalogues, D2C e-commerce, and creative studio web experiences.",
+  productsHeading: "Four live products, ready today",
+  productsLead:
+    "Each product solves a focused operational bottleneck with a tap or a scan—no app downloads required for customers.",
+  printHeading: "Physical printing, ordered simply",
+  printLead:
+    "Stickers, banners, flex, cards, and packaging collateral produced to specification. Share your sizes and quantities directly or on WhatsApp.",
+  solutionsHeading: "Custom digital solutions, structured clearly",
+  solutionsLead:
+    "Four focused capability groups covering everything from your public storefront to internal business systems and workflow automation.",
 };
 
-export const about = {
+export const printPage = {
   seo: {
-    title: "About Priinteve Innovations | Ahmedabad Technology Company",
+    title: "Print & Production | Stickers, Banners, Flex & Custom Print | Priinteve",
     description:
-      "Priinteve Innovations LLP is an India-based technology and digital solutions company founded in 2026 in Ahmedabad by Tarang Sachaniya.",
-    keywords: "about Priinteve, Priinteve Innovations LLP, technology company Ahmedabad, Tarang Sachaniya",
+      "Active physical printing services by Priinteve Innovations: custom stickers, labels, banners, flex signage, visiting cards, menus, and QR standees.",
   },
-  h1: "About Priinteve Innovations",
-  lead: "An India-based technology and digital solutions company, founded in 2026 in Ahmedabad. We build our own products, and we build digital solutions for businesses.",
-  who: [
-    "Priinteve Innovations LLP builds software that businesses use every day. Some of it is our own: Nectcard for digital business cards, VentaDot for restaurants, Xerox Buddy for print shops and Salonly for salons, with Priinteve Printing on the way.",
-    "The rest we build for clients: websites and e-commerce stores, custom business software, CRM and ERP systems, NFC and QR experiences, WhatsApp and Telegram bots, AI agents and automation.",
-    "Running our own products shapes how we work for clients. We see the same problems our customers see: slow counters, lost orders, double-bookings, outdated contact details. We build systems that fix them and keep running.",
-  ],
-  facts: [
-    { label: "Company", value: "Priinteve Innovations LLP" },
-    { label: "Founded", value: "2026" },
-    { label: "Based in", value: "Ahmedabad, Gujarat, India" },
-    { label: "What we do", value: "Products and digital solutions" },
-  ],
-  pillars: [
-    { title: "Our products", text: "Ready-to-use tools for print shops, restaurants, salons and professionals, built and operated by us.", href: "/products", cta: "See our products" },
-    { title: "Digital solutions", text: "Websites, e-commerce, custom software, CRM and ERP, and NFC and QR solutions built for your business.", href: "/services", cta: "See our services" },
-    { title: "AI and automation", text: "WhatsApp and Telegram bots, AI agents and workflow automation that take over repetitive work.", href: "/services#ai-automation", cta: "See AI & Automation" },
-  ] as { title: string; text: string; href: string; cta: string }[],
-  mission: "To make professional technology simple, useful and affordable for small and growing businesses, through products they can start using the same day and systems built around how they work.",
-  vision: "A business of any size should be able to run on software that fits it: connected, automated where it helps, and easy for customers to use with a tap or a scan.",
-  beliefs: [
-    { title: "Simple enough to start the same day", text: "Tools for small businesses should not need a training course." },
-    { title: "No app for the customer", text: "Customers should be able to order, print, book or connect from their phone browser." },
-    { title: "Honest about what we build", text: "We say what a system does, what it doesn't, and what it will cost, before we start." },
-  ] as Feature[],
+  h1: "Physical printing, built around your specifications",
+  lead: "From custom die-cut stickers and product labels to outdoor banners, flex signage, menus, and QR standees. Explore the categories below and send your printing enquiry directly or via WhatsApp.",
 };
 
 export const productsPage = {
   seo: {
-    title: "Products | Nectcard, VentaDot, Xerox Buddy, Salonly",
+    title: "Our Products | Nectcard, VentaDot, Xerox Buddy, Salonly | Priinteve",
     description:
-      "Priinteve's own products: Nectcard NFC business cards, VentaDot for restaurants, Xerox Buddy for print shops, Salonly for salons and Priinteve Printing (soon).",
-    keywords: "Priinteve products, QR printing software, QR ordering, salon booking, NFC business card",
+      "Explore Priinteve's four live digital products: Nectcard NFC business cards, VentaDot restaurant QR ordering, Xerox Buddy print shop software, and Salonly salon booking.",
   },
-  h1: "Products we build and run",
-  intro: "Every Priinteve product solves one problem well, and most of them work with a simple scan or tap. Four are live on their own websites, where you can start using them, and Priinteve Printing is coming soon.",
-  help: [
-    { label: "I need a digital business card", href: "/products/nectcard" },
-    { label: "I run a restaurant or café", href: "/products/ventadot" },
-    { label: "I run a xerox or print shop", href: "/products/xerox-buddy" },
-    { label: "I run a salon, barbershop or spa", href: "/products/salonly" },
-    { label: "I need custom printing in bulk", href: "/products/priinteve-printing" },
-    { label: "I need something built for my business", href: "/services" },
-  ],
+  h1: "Four live products built for daily operations",
+  intro:
+    "Every Priinteve product is live on its own dedicated platform, built so customers only need a quick tap or scan in their mobile browser.",
 };
 
-export const servicesPage = {
+export const digitalSolutionsPage = {
   seo: {
-    title: "Services | Web, E-commerce, CRM/ERP, NFC & QR, AI",
+    title: "Digital Solutions | Websites, Software, AI & Branding | Priinteve",
     description:
-      "Website and web development, e-commerce, custom software, CRM and ERP, NFC and QR solutions, WhatsApp and Telegram bots, AI agents and business automation.",
-    keywords: "web development company India, ecommerce development, CRM ERP development, NFC QR solutions, WhatsApp bot, AI agents, business automation",
+      "Custom digital solutions from Priinteve Innovations: Websites & Commerce, Software & Business Systems, AI & Automation, and Digital Experiences & Branding.",
   },
-  h1: "Digital solutions from one product team",
-  lead: "We build digital systems that help businesses operate, sell and grow, and that automate the repetitive work in between. These are the main categories of solutions we provide, built on the same technology we run our own products on.",
-  included: {
-    title: "Payments, email and notifications",
-    text: "Online payments, transactional email and notifications can be built into any project that needs them.",
-    badge: "Available on every project",
-  },
+  h1: "Custom technology organized around what your business needs",
+  lead: "Instead of fragmented tools, we design and engineer connected websites, internal software, automation pipelines, and brand systems—built on the same stack that powers our own products.",
 };
 
 export const workPage = {
   seo: {
-    title: "Our Work | Websites & E-commerce by Priinteve Innovations",
-    description: "Client work by Priinteve: Royal Timber's trilingual material library, EarthOra's premium cashew D2C store, and Quantivo's digital marketing website.",
-    keywords: "Priinteve portfolio, website portfolio India, ecommerce case study, Royal Timber website, EarthOra",
+    title: "Our Work | Selected Client Case Studies | Priinteve",
+    description:
+      "Real client work by Priinteve Innovations: Quantivo Digitals, Royal Timber, and EarthOra premium D2C cashew e-commerce.",
   },
-  h1: "Work we have built for clients",
-  intro: "A look at websites and stores we designed and developed. Each project starts with a business goal and ends with a site that does a job. Visit the live sites to see them in action.",
+  h1: "Selected work built for clients",
+  intro:
+    "A focused look at websites, material libraries, and e-commerce storefronts we designed and built. Explore each project's structure or visit the live sites directly.",
+};
+
+export const about = {
+  seo: {
+    title: "About Priinteve Innovations LLP | Ahmedabad",
+    description:
+      "Founded in 2026 in Ahmedabad by Tarang Sachaniya, Priinteve Innovations LLP brings physical printing, live digital products, and custom technology together.",
+  },
+  h1: "One company connecting print, products, and custom technology",
+  lead: "Founded in Ahmedabad in 2026 by Tarang Sachaniya, Priinteve Innovations LLP turns ideas into physical prints, live software products, and custom business systems.",
+  who: [
+    "Priinteve Innovations LLP operates across three connected capabilities rather than acting as separate businesses. Our Print & Production division produces physical stickers, banners, flex, cards, and collateral.",
+    "Our Products division develops and runs four live platforms used in everyday commerce: Nectcard for NFC & QR digital business cards, VentaDot for restaurant QR ordering, Xerox Buddy for print counters, and Salonly for salon discovery and booking.",
+    "Our Digital Solutions division builds custom websites, e-commerce stores, CRM/ERP software, AI & WhatsApp automation, and brand identities for businesses—informed directly by what we learn operating our own live products and print workflows.",
+  ],
+  facts: [
+    { label: "Company", value: "Priinteve Innovations LLP" },
+    { label: "Founded", value: "2026" },
+    { label: "Location", value: "Ahmedabad, Gujarat, India" },
+    { label: "Structure", value: "Print · Products · Digital Solutions" },
+  ],
+  mission:
+    "To make practical printing, useful software products, and custom digital systems accessible, clear, and dependable for growing businesses.",
+  vision:
+    "A business of any size should be able to connect its physical presence—cards, packaging, signage, and counters—with software and automation that genuinely fit how it works.",
+  beliefs: [
+    { title: "One connected partner", text: "Print collateral, NFC/QR touchpoints, websites, and internal workflows work better when designed together." },
+    { title: "Browser-first simplicity", text: "Customers should never have to install an app just to order a meal, upload a print file, book a slot, or save a contact." },
+    { title: "Honest scope & execution", text: "We define what a system will do, what it costs, and how it is delivered before production or engineering begins." },
+  ] as Feature[],
 };
 
 export const contactPage = {
   seo: {
-    title: "Contact Priinteve | Start a Project or Ask a Question",
-    description: "Tell us what you want to print, build, automate or launch. Call +91 96620 70751 or write to contact@priinteve.com. Based in Ahmedabad, Gujarat, India.",
-    keywords: "contact Priinteve, Priinteve phone, Priinteve email, software company Ahmedabad contact",
+    title: "Contact Priinteve | Print, Products & Digital Solutions",
+    description:
+      "Start a printing enquiry, ask about Nectcard, VentaDot, Xerox Buddy or Salonly, or discuss a custom digital solution. Call +91 96620 70751 or email contact@priinteve.com.",
   },
-  h1: "Let's talk about what you want to build",
-  next: "Tell us a little about your business and what you need. We read every enquiry and reply with the right next step: a call, a demo of one of our products, or a proposal.",
+  h1: "Tell us what you want to print, launch, or build",
+  next: "Choose the pathway that matches what you need—a physical printing order, one of our live products, or a custom digital project—and we will respond with the clear next step.",
 };

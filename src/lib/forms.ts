@@ -1,7 +1,11 @@
-export type FormKind = "enquiry" | "waitlist";
+export type FormKind = "enquiry" | "print" | "waitlist";
 export type SubmitResult = { ok: true } | { ok: false; error: string };
 
-export async function submitForm(kind: FormKind, fields: [string, string][], captchaToken: string): Promise<SubmitResult> {
+export async function submitForm(
+  kind: FormKind,
+  fields: [string, string][],
+  captchaToken: string,
+): Promise<SubmitResult> {
   const response = await fetch("/api/forms", {
     method: "POST",
     headers: { "Content-Type": "application/json" },

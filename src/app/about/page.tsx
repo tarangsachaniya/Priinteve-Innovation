@@ -1,67 +1,72 @@
 import { existsSync } from "node:fs";
 import { join } from "node:path";
-import { ArrowUpRight } from "lucide-react";
+import { ArrowRight, MapPin } from "lucide-react";
 import Image from "next/image";
 import Link from "next/link";
-import { Heading } from "@/components/motion/heading";
-import { MissionStatement } from "@/components/motion/mission-statement";
 import { Reveal } from "@/components/motion/reveal";
-import { ProductGrid } from "@/components/products/product-card";
-import { ContactCta, TechStack, WhyGrid } from "@/components/sections/shared";
 import { JsonLd } from "@/components/ui/json-ld";
 import { PageHero } from "@/components/ui/page-hero";
-import { Button, Eyebrow, Section, SectionHead } from "@/components/ui/primitives";
-import { about } from "@/content/pages";
-import { products } from "@/content/products";
+import { Button, Eyebrow, FinalContactBand, Section, SectionHead } from "@/components/ui/primitives";
+import { about, home } from "@/content/pages";
 import { site } from "@/content/site";
 import { breadcrumbLd, buildMetadata, founderNodes, graph, organizationNode, pageNode } from "@/lib/seo";
 
 export const metadata = buildMetadata("/about", about.seo);
 
-const initials = (name: string) => name.split(" ").map((w) => w[0]).join("");
-/** Founder photos are optional: a card shows initials until its file is added to /public. */
-const hasPublicFile = (src?: string) => !!src && existsSync(join(process.cwd(), "public", src));
+const initials = (name: string) =>
+  name
+    .split(" ")
+    .map((w) => w[0])
+    .join("");
+const hasPublicFile = (src?: string) => Boolean(src && existsSync(join(process.cwd(), "public", src)));
 
 export default function AboutPage() {
   return (
     <>
-      <JsonLd data={[graph(pageNode("AboutPage", "/about", about.seo.title), organizationNode, ...founderNodes), breadcrumbLd([{ name: "About", href: "/about" }])]} />
+      <JsonLd
+        data={[
+          graph(pageNode("AboutPage", "/about", about.seo.title), organizationNode, ...founderNodes),
+          breadcrumbLd([{ name: "About", href: "/about" }]),
+        ]}
+      />
+
       <PageHero
         trail={[{ name: "About" }]}
         h1={about.h1}
-        em="Priinteve Innovations"
+        em="print, products, and custom technology"
         lead={about.lead}
         actions={
           <>
-            <Button href="/products">Our products</Button>
-            <Button href="/services" variant="ghost">
-              Our services
+            <Button href="/print">Explore Print</Button>
+            <Button href="/products" variant="secondary">
+              Explore Products
             </Button>
           </>
         }
       />
 
-      {/* facts */}
-      <Section tight tone="sand">
-        <dl className="grid grid-cols-2 gap-x-6 gap-y-8 lg:grid-cols-4">
+      {/* Verified company facts */}
+      <Section tight tone="white" className="border-b border-line">
+        <dl className="grid grid-cols-2 gap-6 lg:grid-cols-4">
           {about.facts.map((f) => (
-            <div key={f.label} className="border-l border-accent/50 pl-5">
+            <div key={f.label} className="border-l-2 border-accent pl-4">
               <dt className="label text-muted">{f.label}</dt>
-              <dd className="mt-2 font-display text-lg font-semibold leading-snug md:text-xl">{f.value}</dd>
+              <dd className="mt-1.5 text-base font-semibold text-fg sm:text-lg">{f.value}</dd>
             </div>
           ))}
         </dl>
       </Section>
 
-      <Section>
-        <div className="grid gap-12 lg:grid-cols-[0.8fr_1.2fr] lg:gap-24">
+      {/* Company Story */}
+      <Section tone="light">
+        <div className="grid gap-10 lg:grid-cols-[0.8fr_1.2fr] lg:gap-16">
           <div>
-            <Eyebrow index="01" className="mb-7">
-              Who we are
-            </Eyebrow>
-            <Heading className="text-[clamp(2rem,4.4vw,3.5rem)]">Who we are</Heading>
+            <Eyebrow index="01" className="mb-3">Our Story</Eyebrow>
+            <h2 className="text-3xl text-fg sm:text-4xl">
+              How three capabilities share <span className="em">one roof</span>
+            </h2>
           </div>
-          <Reveal delay={0.1} className="space-y-5 text-lg leading-relaxed text-fg/85">
+          <Reveal className="space-y-4 text-base leading-relaxed text-fg/85 md:text-lg">
             {about.who.map((p) => (
               <p key={p}>{p}</p>
             ))}
@@ -69,18 +74,29 @@ export default function AboutPage() {
         </div>
       </Section>
 
-      <Section tone="sand">
-        <SectionHead index="02" eyebrow="What we build" title="Two sides, one team" em="one team" />
-        <div className="grid gap-4 md:grid-cols-3">
-          {about.pillars.map((p, i) => (
-            <Reveal key={p.title} delay={i * 0.07} className="h-full">
-              <Link href={p.href} className="card card-hover group flex h-full flex-col rounded-2xl p-5">
-                <span className="numeral text-sm text-accent">{String(i + 1).padStart(2, "0")}</span>
-                <h3 className="mt-3 text-xl">{p.title}</h3>
-                <p className="mt-2 text-[0.92rem] text-muted">{p.text}</p>
-                <span className="mt-auto inline-flex items-center gap-2 pt-6 text-sm font-semibold text-accent">
-                  {p.cta}
-                  <ArrowUpRight aria-hidden="true" className="size-4 transition-transform duration-500 group-hover:-translate-y-0.5 group-hover:translate-x-1" />
+      {/* Three Business Divisions */}
+      <Section tone="sage">
+        <SectionHead
+          eyebrow="Three Connected Divisions"
+          title="Print, Products & Digital Solutions"
+          em="Digital Solutions"
+        />
+        <div className="grid gap-5 md:grid-cols-3">
+          {home.divisions.map((d) => (
+            <Reveal key={d.key}>
+              <Link
+                href={d.href}
+                className="card card-hover group flex h-full flex-col justify-between rounded-2xl p-6"
+              >
+                <div>
+                  <span className="label text-accent">{d.num}</span>
+                  <h3 className="mt-2 text-xl text-fg">{d.title}</h3>
+                  <p className="mt-1 font-editorial text-sm italic text-muted">{d.tagline}</p>
+                  <p className="mt-3 text-sm leading-relaxed text-muted">{d.description}</p>
+                </div>
+                <span className="mt-6 inline-flex items-center gap-2 text-sm font-semibold text-accent">
+                  <span>{d.cta}</span>
+                  <ArrowRight aria-hidden="true" className="size-4 transition-transform group-hover:translate-x-1" />
                 </span>
               </Link>
             </Reveal>
@@ -88,76 +104,100 @@ export default function AboutPage() {
         </div>
       </Section>
 
-      <MissionStatement index="03" mission={about.mission} vision={about.vision} accents={["simple", "useful", "affordable", "same", "day"]} />
-
-      <Section>
-        <div className="grid gap-12 lg:grid-cols-[minmax(0,1fr)_22rem] lg:items-center lg:gap-16">
-        <div>
-          <SectionHead index="04" eyebrow="Founder" title="The person behind Priinteve" em="behind Priinteve" text={`Priinteve Innovations was founded in ${site.founded} in ${site.location.city} by Tarang Sachaniya, who builds and runs every product and client project.`} className="mb-0 md:mb-0" />
+      {/* Mission & Vision */}
+      <Section tone="white">
+        <div className="grid gap-6 md:grid-cols-2">
+          <Reveal className="rounded-xl border border-sage-muted bg-bg p-7 sm:p-9">
+            <p className="label text-accent">Mission</p>
+            <p className="mt-3 font-editorial text-xl leading-relaxed text-fg sm:text-2xl">
+              “{about.mission}”
+            </p>
+          </Reveal>
+          <Reveal delay={0.08} className="rounded-xl border border-line bg-surface p-7 sm:p-9">
+            <p className="label text-accent">Vision</p>
+            <p className="mt-3 text-base leading-relaxed text-fg/85 md:text-lg">
+              {about.vision}
+            </p>
+          </Reveal>
         </div>
-        <ul className="mx-auto w-full max-w-[22rem] lg:mx-0 lg:justify-self-end">
-          {site.founders.map((f, i) => {
-            const photo = hasPublicFile(f.photo) ? f.photo : null;
-            return (
-              <li key={f.name}>
-                <Reveal delay={i * 0.08}>
-                  <figure className="group relative aspect-[3/4] overflow-hidden rounded-[1.75rem] border border-line bg-[radial-gradient(80%_70%_at_50%_30%,#2b4f1c,#131c17_70%)]">
-                    {photo ? (
-                      <Image src={photo} alt={`${f.name}, ${f.role} of ${site.name}`} fill sizes="(min-width: 640px) 40vw, 90vw" className="object-cover object-center transition-transform duration-[1400ms] ease-out-expo group-hover:scale-[1.04]" />
-                    ) : (
-                      <span aria-hidden="true" className="absolute inset-0 grid place-items-center font-serif text-[clamp(6rem,14vw,10rem)] italic text-[#9dbd6a]/80">
-                        {initials(f.name)}
-                      </span>
-                    )}
-                    <span aria-hidden="true" className="absolute inset-0 bg-gradient-to-t from-black/75 via-black/10 to-transparent" />
-                    <figcaption className="absolute inset-x-0 bottom-0 flex items-end justify-between gap-4 p-6 text-white md:p-7">
-                      <span>
-                        <span className="block font-display text-2xl font-semibold tracking-[-0.02em] md:text-3xl">{f.name}</span>
-                        <span className="mt-1.5 block text-white/80">{f.role}</span>
-                        <span className="block text-[0.85rem] text-white/60">{site.name}</span>
-                      </span>
-                      <span className="font-serif text-3xl italic leading-none text-[#9dbd6a]">{String(i + 1).padStart(2, "0")}</span>
-                    </figcaption>
-                  </figure>
-                </Reveal>
-              </li>
-            );
-          })}
-        </ul>
-        </div>
-      </Section>
 
-      <Section tone="sand">
-        <SectionHead index="05" eyebrow="What we believe" title="What we believe" em="believe" />
-        <div className="grid gap-4 md:grid-cols-3">
+        <div className="mt-8 grid gap-4 md:grid-cols-3">
           {about.beliefs.map((b, i) => (
-            <Reveal key={b.title} delay={i * 0.07} className="h-full">
-              <div className="card h-full rounded-2xl p-5">
-                <span className="numeral text-sm text-accent">{String(i + 1).padStart(2, "0")}</span>
-                <h3 className="mt-4 text-xl">{b.title}</h3>
-                <p className="mt-2 text-muted">{b.text}</p>
-              </div>
+            <Reveal key={b.title} delay={i * 0.05} className="rounded-2xl border border-line bg-bg p-5">
+              <span className="numeral text-sm text-accent">{String(i + 1).padStart(2, "0")}</span>
+              <h3 className="mt-2 text-lg text-fg">{b.title}</h3>
+              <p className="mt-1.5 text-sm leading-relaxed text-muted">{b.text}</p>
             </Reveal>
           ))}
         </div>
       </Section>
 
-      <Section tone="dark">
-        <SectionHead index="06" eyebrow="Technology" title="Technology we build with" em="build with" text="The stack behind our own products and our client work." />
-        <TechStack />
+      {/* Founder & Location */}
+      <Section tone="light">
+        <div className="grid items-center gap-12 lg:grid-cols-[1.1fr_0.9fr] lg:gap-16">
+          <div>
+            <SectionHead
+              eyebrow="Founder & Office"
+              title="Founded in Ahmedabad"
+              em="Ahmedabad"
+              text={`Priinteve Innovations LLP was founded in ${site.founded} in ${site.location.city} by Tarang Sachaniya.`}
+              className="mb-6 md:mb-6"
+            />
+            <div className="rounded-2xl border border-line bg-surface p-6">
+              <p className="label text-accent">Registered Office</p>
+              <p className="mt-2 flex items-start gap-2.5 text-sm leading-relaxed text-fg">
+                <MapPin aria-hidden="true" className="mt-0.5 size-4 shrink-0 text-accent" />
+                <span>{site.registeredAddress.line}</span>
+              </p>
+              <div className="mt-4 flex flex-wrap gap-4 border-t border-line pt-4 text-sm">
+                <a href={site.phoneHref} className="font-semibold text-accent hover:text-accent-strong">
+                  {site.phone}
+                </a>
+                <a href={`mailto:${site.email}`} className="font-semibold text-accent hover:text-accent-strong">
+                  {site.email}
+                </a>
+              </div>
+            </div>
+          </div>
+
+          <div className="mx-auto w-full max-w-[20rem] lg:justify-self-end">
+            {site.founders.map((f) => {
+              const photo = hasPublicFile(f.photo) ? f.photo : null;
+              return (
+                <figure
+                  key={f.name}
+                  className="relative aspect-[3/4] overflow-hidden rounded-xl border border-line bg-ink"
+                >
+                  {photo ? (
+                    <Image
+                      src={photo}
+                      alt={`${f.name}, ${f.role} of ${site.name}`}
+                      fill
+                      sizes="320px"
+                      className="object-cover object-center"
+                    />
+                  ) : (
+                    <span
+                      aria-hidden="true"
+                      className="absolute inset-0 grid place-items-center font-editorial text-7xl italic text-ink/10"
+                    >
+                      {initials(f.name)}
+                    </span>
+                  )}
+                  <span aria-hidden="true" className="absolute inset-0 bg-gradient-to-t from-ink/90 via-ink/20 to-transparent" />
+                  <figcaption className="absolute inset-x-0 bottom-0 p-6 text-white">
+                    <span className="block text-2xl font-semibold">{f.name}</span>
+                    <span className="mt-1 block text-sm text-white">{f.role}</span>
+                    <span className="block text-xs text-white/70">{site.name}</span>
+                  </figcaption>
+                </figure>
+              );
+            })}
+          </div>
+        </div>
       </Section>
 
-      <Section>
-        <SectionHead index="07" eyebrow="Why Priinteve" title="Why businesses work with us" em="work with us" />
-        <WhyGrid />
-      </Section>
-
-      <Section tone="sand">
-        <SectionHead index="08" eyebrow="Our products" title="Products we build and run" em="build and run" />
-        <ProductGrid products={products} />
-      </Section>
-
-      <ContactCta />
+      <FinalContactBand />
     </>
   );
 }

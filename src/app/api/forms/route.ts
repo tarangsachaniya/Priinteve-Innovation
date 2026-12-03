@@ -1,24 +1,26 @@
 import nodemailer from "nodemailer";
 import type { FormKind } from "@/lib/forms";
 
-// No quotes, brackets, commas or whitespace: the address ends up in Reply-To, so keep it to one plain mailbox.
 const EMAIL_RE = /^[^\s@<>,;:"()[\]\\]+@[^\s@<>,;:"()[\]\\]+\.[^\s@<>,;:"()[\]\\]+$/;
 
-/** Where enquiries go: FORM_RECIPIENTS (comma-separated), or the sending Gmail account itself until it is set. */
 function recipients(sender: string) {
-  const list = (process.env.FORM_RECIPIENTS ?? "").split(",").map((v) => v.trim()).filter(Boolean);
+  const list = (process.env.FORM_RECIPIENTS ?? "")
+    .split(",")
+    .map((v) => v.trim())
+    .filter(Boolean);
   if (list.length) return list;
-  console.warn("FORM_RECIPIENTS is not set; form submissions are being sent to the sending account.");
   return [sender];
 }
 
-// Best-effort limit per client IP (memory is per server instance, so it only slows down bursts; Turnstile is the real gate).
 const WINDOW_MS = 10 * 60 * 1000;
 const MAX_PER_WINDOW = 6;
 const hits = new Map<string, { n: number; reset: number }>();
 
 function limited(request: Request) {
-  const ip = request.headers.get("cf-connecting-ip") ?? request.headers.get("x-forwarded-for")?.split(",")[0]?.trim() ?? "unknown";
+  const ip =
+    request.headers.get("cf-connecting-ip") ??
+    request.headers.get("x-forwarded-for")?.split(",")[0]?.trim() ??
+    "unknown";
   const now = Date.now();
   const entry = hits.get(ip);
   if (!entry || entry.reset < now) {
@@ -28,6 +30,7 @@ function limited(request: Request) {
   }
   return ++entry.n > MAX_PER_WINDOW;
 }
+
 const TURNSTILE_TEST_SECRET_KEY = "1x0000000000000000000000000000000AA";
 
 type FormFields = [string, string][];
@@ -37,7 +40,7 @@ function isRecord(value: unknown): value is Record<string, unknown> {
 }
 
 function isFormKind(value: unknown): value is FormKind {
-  return value === "enquiry" || value === "waitlist";
+  return value === "enquiry" || value === "print" || value === "waitlist";
 }
 
 function isFormFields(value: unknown): value is FormFields {
@@ -101,16 +104,17 @@ async function verifyCaptcha(token: unknown, request: Request): Promise<boolean>
   return (
     isRecord(result) &&
     result.success === true &&
-    (
-      result.action === "website_form" ||
-      (process.env.NODE_ENV === "development" && (result.action === "test" || result.action == null))
-    )
+    (result.action === "website_form" ||
+      (process.env.NODE_ENV === "development" && (result.action === "test" || result.action == null)))
   );
 }
 
 export async function POST(request: Request) {
   if (limited(request)) {
-    return Response.json({ ok: false, error: "Too many messages from your connection. Please try again in a few minutes." }, { status: 429 });
+    return Response.json(
+      { ok: false, error: "Too many messages from your connection. Please try again in a few minutes." },
+      { status: 429 },
+    );
   }
   let payload: unknown;
   try {
@@ -131,10 +135,29 @@ export async function POST(request: Request) {
   const get = (label: string) => fields.find(([name]) => name.toLowerCase() === label)?.[1] ?? "";
   const name = get("name").trim();
   const email = get("email").trim();
+  const phone = get("phone").trim();
+
   if (!name) return Response.json({ ok: false, error: "Please enter your name." }, { status: 400 });
-  if (email.length > 254 || !EMAIL_RE.test(email)) {
-    return Response.json({ ok: false, error: "Please enter a valid email address so we can reply." }, { status: 400 });
+
+  if (kind === "print") {
+    if (!email && !phone) {
+      return Response.json(
+        { ok: false, error: "Please enter a phone number or email address so we can reply." },
+        { status: 400 },
+      );
+    }
+    if (email && (email.length > 254 || !EMAIL_RE.test(email))) {
+      return Response.json({ ok: false, error: "Please enter a valid email address." }, { status: 400 });
+    }
+  } else {
+    if (email.length > 254 || !EMAIL_RE.test(email)) {
+      return Response.json(
+        { ok: false, error: "Please enter a valid email address so we can reply." },
+        { status: 400 },
+      );
+    }
   }
+
   if (kind === "enquiry" && !get("message").trim()) {
     return Response.json({ ok: false, error: "Please enter a message." }, { status: 400 });
   }
@@ -142,44 +165,54 @@ export async function POST(request: Request) {
   try {
     if (!(await verifyCaptcha(payload.captchaToken, request))) {
       return Response.json(
-        { ok: false, error: "Please complete the spam protection check and try again." },
+        { ok: false, error: "Please complete the verification check and try again." },
         { status: 400 },
       );
     }
   } catch {
     return Response.json(
-      { ok: false, error: "Spam protection is temporarily unavailable. Please try again shortly." },
+      { ok: false, error: "Verification service is temporarily unavailable. You can send via WhatsApp directly." },
       { status: 503 },
     );
   }
 
-  const gmailUser = process.env.GMAIL_USER ?? process.env.EMAIL_USER;
-  const gmailAppPassword = (process.env.GMAIL_APP_PASSWORD ?? process.env.EMAIL_PASS)?.replace(/\s/g, "");
-  if (!gmailUser || !gmailAppPassword) {
-    console.error("Form email delivery is not configured. Set GMAIL_USER and GMAIL_APP_PASSWORD.");
+  const mailUser = process.env.GMAIL_USER ?? process.env.EMAIL_USER;
+  const mailPass = (process.env.GMAIL_APP_PASSWORD ?? process.env.EMAIL_PASS)?.replace(/\s/g, "");
+  const mailHost = process.env.EMAIL_HOST || "smtp.gmail.com";
+  const mailPort = Number(process.env.EMAIL_PORT || 465);
+  const mailFrom = process.env.EMAIL_FROM || mailUser;
+
+  if (!mailUser || !mailPass) {
+    console.error("Form email delivery is not configured.");
     return Response.json(
-      { ok: false, error: "Our form service is temporarily unavailable. Please email contact@priinteve.com." },
+      {
+        ok: false,
+        error: "Email delivery is currently unavailable. Please send your enquiry via WhatsApp or email contact@priinteve.com.",
+      },
       { status: 503 },
     );
   }
 
   const subject =
-    kind === "waitlist"
-      ? "Priinteve Printing waitlist signup"
-      : `Website enquiry: ${get("enquiry about").replace(/[\r\n]/g, "").slice(0, 100) || "Priinteve"}`;
+    kind === "print"
+      ? `Printing enquiry: ${get("printing category").replace(/[\r\n]/g, "").slice(0, 100) || "Custom Print"}`
+      : kind === "waitlist"
+        ? "Priinteve Printing waitlist signup"
+        : `Website enquiry: ${get("enquiry about").replace(/[\r\n]/g, "").slice(0, 100) || "Priinteve"}`;
+
   const text = fields.map(([label, value]) => `${label.replace(/[\r\n]/g, "")}: ${value}`).join("\n");
   const transporter = nodemailer.createTransport({
-    host: "smtp.gmail.com",
-    port: 465,
-    secure: true,
-    auth: { user: gmailUser, pass: gmailAppPassword },
+    host: mailHost,
+    port: mailPort,
+    secure: mailPort === 465,
+    auth: { user: mailUser, pass: mailPass },
   });
 
   try {
     await transporter.sendMail({
-      from: { name: "Priinteve Website", address: gmailUser },
-      to: recipients(gmailUser),
-      replyTo: email,
+      from: mailFrom?.includes("<") ? mailFrom : { name: "Priinteve Website", address: mailUser },
+      to: recipients(mailUser),
+      ...(email ? { replyTo: email } : {}),
       subject,
       text,
     });
@@ -187,7 +220,10 @@ export async function POST(request: Request) {
   } catch (error) {
     console.error("Failed to send website form email.", error);
     return Response.json(
-      { ok: false, error: "We could not send your message. Please try again or email contact@priinteve.com." },
+      {
+        ok: false,
+        error: "We could not send your message right now. Please send via WhatsApp or email contact@priinteve.com.",
+      },
       { status: 502 },
     );
   }

@@ -44,7 +44,7 @@ export function LegalPage({ slug }: { slug: string }) {
             ))}
           </article>
           <aside className="space-y-6 lg:sticky lg:top-28 lg:self-start">
-            <nav aria-label="On this page" className="card rounded-[1.5rem] p-6">
+            <nav aria-label="On this page" className="card rounded-xl p-6">
               <p className="label mb-4 text-muted">On this page</p>
               <ol className="space-y-2 text-[0.9rem]">
                 {page.sections.map((s) => (
@@ -56,7 +56,7 @@ export function LegalPage({ slug }: { slug: string }) {
                 ))}
               </ol>
             </nav>
-            <nav aria-label="Legal pages" className="card rounded-[1.5rem] p-6">
+            <nav aria-label="Legal pages" className="card rounded-xl p-6">
               <p className="label mb-4 text-muted">Legal</p>
               <ul className="space-y-2 text-[0.9rem]">
                 {legalPages.map((p) => (
@@ -77,7 +77,7 @@ export function LegalPage({ slug }: { slug: string }) {
           </aside>
         </div>
       </Section>
-      <Section tone="sand" tight>
+      <Section tone="sage" tight>
         <nav aria-label="More" className="flex flex-wrap items-center gap-3">
           <span className="label mr-2 text-muted">Go to</span>
           {BACK.filter((b) => b.href !== path).map((b) => (

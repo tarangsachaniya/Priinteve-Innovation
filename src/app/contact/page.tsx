@@ -1,46 +1,74 @@
-import { ArrowUpRight, Building2, Mail, MapPin, Phone } from "lucide-react";
+import { ArrowUpRight, Building2, Mail, MapPin, MessageCircle, Phone, Printer } from "lucide-react";
 import Link from "next/link";
+import { Suspense } from "react";
 import { EnquiryForm } from "@/components/forms/forms";
-import { Reveal } from "@/components/motion/reveal";
 import { JsonLd } from "@/components/ui/json-ld";
 import { PageHero } from "@/components/ui/page-hero";
-import { Faq, Section, SectionHead } from "@/components/ui/primitives";
-import { faqGroups } from "@/content/faq";
+import { Section, SectionHead } from "@/components/ui/primitives";
 import { contactPage } from "@/content/pages";
 import { products } from "@/content/products";
-import { CTA_TEXT, PROJECT_TYPES, site } from "@/content/site";
-import { breadcrumbLd, buildMetadata, faqLd, graph, ORG_ID, organizationNode, pageNode } from "@/lib/seo";
+import { CTA_TEXT, site, whatsappUrl } from "@/content/site";
+import { breadcrumbLd, buildMetadata, graph, ORG_ID, organizationNode, pageNode } from "@/lib/seo";
 
 export const metadata = buildMetadata("/contact", contactPage.seo);
 
 const details = [
   { label: "Email", value: site.email, href: `mailto:${site.email}`, icon: Mail },
-  { label: "Phone", value: site.phone, href: site.phoneHref, icon: Phone },
+  { label: "Phone & WhatsApp", value: site.phone, href: site.phoneHref, icon: Phone },
   { label: "Company", value: site.name, icon: Building2 },
   { label: "Registered office", value: site.registeredAddress.line, icon: MapPin },
 ];
 
-const contactFaqs = faqGroups.find((g) => g.id === "working")!.items;
+async function ContactFormSlot({ searchParams }: { searchParams: Promise<{ topic?: string; division?: string }> }) {
+  const sp = await searchParams;
+  const topicMap: Record<string, string> = {
+    "Websites & Commerce": "Websites & Commerce",
+    "Software & Business Systems": "Software & Business Systems (CRM / ERP / Dashboards)",
+    "AI & Automation": "AI & Automation (WhatsApp, Telegram, Agents)",
+    "Digital Experiences & Branding": "Digital Experiences & Branding (NFC, QR, Identity)",
+  };
+  const defaultTopic =
+    (sp.topic && topicMap[sp.topic]) ||
+    (sp.division === "digital-solutions" ? "Websites & Commerce" : "");
 
-export default function ContactPage() {
+  return <EnquiryForm defaultTopic={defaultTopic} />;
+}
+
+export default function ContactPage({
+  searchParams,
+}: {
+  searchParams: Promise<{ topic?: string; division?: string }>;
+}) {
   return (
     <>
-      <JsonLd data={[graph(pageNode("ContactPage", "/contact", contactPage.seo.title, { mainEntity: { "@id": ORG_ID } }), organizationNode), breadcrumbLd([{ name: "Contact", href: "/contact" }]), faqLd(contactFaqs)]} />
-      <PageHero trail={[{ name: "Contact" }]} h1={contactPage.h1} em="what you want to build" lead={CTA_TEXT} />
+      <JsonLd
+        data={[
+          graph(pageNode("ContactPage", "/contact", contactPage.seo.title, { mainEntity: { "@id": ORG_ID } }), organizationNode),
+          breadcrumbLd([{ name: "Contact", href: "/contact" }]),
+        ]}
+      />
 
-      <Section>
-        <div className="grid items-stretch gap-12 lg:grid-cols-[0.85fr_1.15fr] lg:gap-16">
-          <div>
+      <PageHero
+        trail={[{ name: "Contact" }]}
+        h1={contactPage.h1}
+        em="print, launch, or build"
+        lead={CTA_TEXT}
+      />
+
+      <Section tone="white">
+        <div className="grid items-start gap-10 lg:grid-cols-[0.85fr_1.15fr] lg:gap-14">
+          {/* Left pathways & verified contact details */}
+          <div className="space-y-8">
             <ul className="grid gap-3 sm:grid-cols-2">
               {details.map((d) => {
                 const Ico = d.icon;
                 const inner = (
                   <>
-                    <span className="grid size-10 place-items-center rounded-xl bg-accent-soft text-accent">
-                      <Ico aria-hidden="true" className="size-5" />
+                    <span className="grid size-9 place-items-center rounded-xl bg-sage text-accent-strong">
+                      <Ico aria-hidden="true" className="size-4" />
                     </span>
-                    <span className="label mt-4 block text-muted">{d.label}</span>
-                    <span className="mt-1 block break-words font-display text-lg font-semibold leading-snug">{d.value}</span>
+                    <span className="label mt-3 block text-muted">{d.label}</span>
+                    <span className="mt-1 block break-words text-sm font-semibold text-fg">{d.value}</span>
                   </>
                 );
                 return (
@@ -56,44 +84,70 @@ export default function ContactPage() {
                 );
               })}
             </ul>
-            <Reveal delay={0.2}>
-              <p className="mt-8 text-lg text-muted">{contactPage.next}</p>
-              <div className="mt-8 border-t border-line pt-8">
-                <p className="label mb-4 text-muted">We can help with</p>
-                <ul className="flex flex-wrap gap-2">
-                  {PROJECT_TYPES.filter((t) => t !== "Other").map((t) => (
-                    <li key={t} className="rounded-full border border-line px-3.5 py-1.5 text-[0.85rem]">
-                      {t}
-                    </li>
-                  ))}
-                </ul>
-              </div>
-              <div className="mt-8 border-t border-line pt-8">
-                <p className="label mb-4 text-muted">Using one of our products?</p>
-                <ul className="grid gap-2 sm:grid-cols-2">
-                  {products.map((p) => (
-                    <li key={p.slug}>
-                      <Link href={p.liveUrl ?? `/products/${p.slug}`} {...(p.liveUrl ? { target: "_blank", rel: "noopener" } : {})} className="group flex items-center justify-between gap-3 rounded-xl border border-line px-4 py-3 text-[0.92rem] transition-colors hover:border-accent">
-                        {p.name}
-                        <ArrowUpRight aria-hidden="true" className="size-4 text-muted transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5 group-hover:text-accent" />
-                      </Link>
-                    </li>
-                  ))}
-                </ul>
-              </div>
-            </Reveal>
-          </div>
-          <div className="card h-full rounded-3xl p-6 sm:p-8 lg:p-10">
-            <SectionHead eyebrow="Send an enquiry" title="Tell us what you have in mind" em="in mind" className="mb-9 md:mb-10" />
-            <EnquiryForm />
-          </div>
-        </div>
-      </Section>
 
-      <Section tone="sand">
-        <div className="grid gap-12 lg:grid-cols-[0.8fr_1.2fr] lg:gap-20">
-          <SectionHead index="01" eyebrow="FAQ" title="Before you get in touch" em="get in touch" />
-          <Faq items={contactFaqs} />
+            {/* Direct Printing Pathway */}
+            <div className="rounded-2xl border border-sage-muted bg-bg p-5">
+              <p className="label text-accent">01 · Print &amp; Production Enquiry</p>
+              <p className="mt-1.5 text-sm leading-relaxed text-muted">
+                Ordering stickers, banners, flex, cards, or QR standees? Use our dedicated Print specification form or WhatsApp desk.
+              </p>
+              <div className="mt-4 flex flex-wrap gap-2.5">
+                <Link
+                  href="/print#print-enquiry"
+                  className="inline-flex items-center gap-2 rounded-full bg-accent px-4 py-2 text-xs font-semibold text-on-accent"
+                >
+                  <Printer aria-hidden="true" className="size-3.5" />
+                  Open Print Enquiry Form
+                </Link>
+                <a
+                  href={whatsappUrl("Hello Priinteve, I would like to place a printing enquiry.")}
+                  target="_blank"
+                  rel="noopener"
+                  className="inline-flex items-center gap-2 rounded-full border border-line bg-surface px-4 py-2 text-xs font-semibold text-fg"
+                >
+                  <MessageCircle aria-hidden="true" className="size-3.5 text-accent" />
+                  WhatsApp Print Desk
+                </a>
+              </div>
+            </div>
+
+            {/* Direct Live Product Links */}
+            <div className="rounded-2xl border border-line bg-bg p-5">
+              <p className="label text-accent">02 · Live Product Websites</p>
+              <p className="mt-1.5 text-sm text-muted">
+                Looking to get started on one of our four live platforms? Visit its website directly:
+              </p>
+              <ul className="mt-4 grid gap-2 sm:grid-cols-2">
+                {products.map((p) => (
+                  <li key={p.slug}>
+                    <a
+                      href={p.liveUrl ?? "/products"}
+                      target={p.liveUrl ? "_blank" : undefined}
+                      rel={p.liveUrl ? "noopener" : undefined}
+                      className="flex items-center justify-between rounded-xl border border-line bg-surface px-3.5 py-2.5 text-sm font-semibold text-fg transition-colors hover:border-accent hover:text-accent"
+                    >
+                      <span>{p.name}</span>
+                      <ArrowUpRight aria-hidden="true" className="size-4 text-muted" />
+                    </a>
+                  </li>
+                ))}
+              </ul>
+            </div>
+          </div>
+
+          {/* Right Form: General & Digital Solutions */}
+          <div className="rounded-xl border border-line bg-bg p-6 shadow-[var(--shadow)] sm:p-8 lg:p-10">
+            <SectionHead
+              eyebrow="03 · General & Digital Solutions"
+              title="Send us an enquiry"
+              em="enquiry"
+              text={contactPage.next}
+              className="mb-8 md:mb-8"
+            />
+            <Suspense fallback={<EnquiryForm />}>
+              <ContactFormSlot searchParams={searchParams} />
+            </Suspense>
+          </div>
         </div>
       </Section>
     </>

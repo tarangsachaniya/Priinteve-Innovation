@@ -1,15 +1,11 @@
 import type { Metadata } from "next";
 import { products } from "@/content/products";
-import type { Product } from "@/content/types";
 import { site } from "@/content/site";
 
-/** `keywords` is accepted for content files but not emitted: Google ignores the meta keywords tag. */
 type PageSeo = { title: string; description: string; keywords?: string };
 
-/** Builds per-page metadata: canonical, Open Graph and Twitter tags. `path` starts with "/" ("/" for home). */
 export function buildMetadata(path: string, seo: PageSeo): Metadata {
   return {
-    // `absolute` because the plan's title tags already carry the brand; no template suffix.
     title: { absolute: seo.title },
     description: seo.description,
     alternates: { canonical: path },
@@ -60,13 +56,8 @@ export const ORG_ID = `${site.url}/#organization`;
 export const WEBSITE_ID = `${site.url}/#website`;
 export const founderId = (name: string) => `${site.url}/#${name.toLowerCase().replace(/[^a-z]+/g, "-")}`;
 
-/**
- * Short reference to the one full Organization node, for pages that only need a publisher/provider/creator.
- * It carries name and url as well as the @id, because each page's markup is read on its own.
- */
 export const orgRef = { "@type": "Organization", "@id": ORG_ID, name: site.name, url: `${site.url}/` };
 
-/** E.164 form of the phone number, as schema.org telephone values prefer. */
 const phoneE164 = site.phone.replace(/\s/g, "");
 
 const address = {
@@ -78,7 +69,6 @@ const address = {
   addressCountry: "IN",
 };
 
-/** Full Organization node. Defined once (homepage and about/contact) and referenced by @id everywhere else. */
 export const organizationNode = {
   "@type": "Organization",
   "@id": ORG_ID,
@@ -96,9 +86,30 @@ export const organizationNode = {
   address,
   telephone: phoneE164,
   email: site.email,
-  contactPoint: [{ "@type": "ContactPoint", contactType: "customer support", telephone: phoneE164, email: site.email, areaServed: "IN", availableLanguage: ["English"] }],
+  contactPoint: [
+    {
+      "@type": "ContactPoint",
+      contactType: "customer support",
+      telephone: phoneE164,
+      email: site.email,
+      areaServed: "IN",
+      availableLanguage: ["English"],
+    },
+  ],
   areaServed: { "@type": "Country", name: "India" },
-  knowsAbout: ["Website development", "E-commerce development", "Custom software", "CRM and ERP systems", "NFC and QR solutions", "WhatsApp bots", "Telegram bots", "AI agents", "Business automation"],
+  knowsAbout: [
+    "Custom physical printing",
+    "Stickers and banners",
+    "NFC and QR solutions",
+    "Website development",
+    "E-commerce development",
+    "Custom software",
+    "CRM and ERP systems",
+    "WhatsApp bots",
+    "Telegram bots",
+    "AI agents",
+    "Business automation",
+  ],
   brand: products.map((p) => ({ "@type": "Brand", name: p.name, ...(p.liveUrl ? { url: p.liveUrl } : {}) })),
   sameAs: [site.youtube],
 };
@@ -123,12 +134,10 @@ export const websiteNode = {
   publisher: orgRef,
 };
 
-/** Wraps nodes in a single @graph document. */
 export function graph(...nodes: object[]) {
   return { "@context": "https://schema.org", "@graph": nodes };
 }
 
-/** A WebPage-family node (WebPage, AboutPage, ContactPage, CollectionPage) tied to the site and organisation. */
 export function pageNode(
   type: "WebPage" | "AboutPage" | "ContactPage" | "CollectionPage",
   path: string,
@@ -147,40 +156,23 @@ export function pageNode(
   };
 }
 
-/** Offers built from a product's visible, numeric-priced plans, so markup always matches the page. */
-export function productOffers(product: Product) {
-  const plans = product.pricing?.plans ?? [];
-  return plans.flatMap((plan) => {
-    const price = Number(plan.price.replace(/[₹,\s]/g, ""));
-    if (!Number.isFinite(price) || plan.price.trim() === "") return [];
-    return [
-      {
-        "@type": "Offer",
-        name: `${product.name} ${plan.name} (${plan.period})`,
-        price: String(price),
-        priceCurrency: "INR",
-        availability: "https://schema.org/InStock",
-        url: product.liveUrl ?? abs(`/products/${product.slug}`),
-      },
-    ];
-  });
-}
-
-/** Standalone documents for pages that only need the organisation or website node. */
 export const organizationLd = graph(organizationNode, ...founderNodes);
 export const websiteLd = graph(websiteNode);
 
-/** CollectionPage with an ItemList of its child pages (products, services, work). */
 export function collectionPageLd(path: string, name: string, items: { name: string; href: string }[]) {
   return graph(
     pageNode("CollectionPage", path, name, {
       mainEntity: {
         "@type": "ItemList",
-        itemListElement: items.map((it, i) => ({ "@type": "ListItem", position: i + 1, name: it.name, url: abs(it.href) })),
+        itemListElement: items.map((it, i) => ({
+          "@type": "ListItem",
+          position: i + 1,
+          name: it.name,
+          url: it.href.startsWith("http") ? it.href : abs(it.href),
+        })),
       },
     }),
   );
 }
 
-/** Legal and other plain pages: a WebPage node tied to the site. */
 export const webPageLd = (path: string, name: string) => graph(pageNode("WebPage", path, name));

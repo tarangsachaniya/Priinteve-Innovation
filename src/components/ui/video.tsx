@@ -23,7 +23,7 @@ export function VideoEmbed({ id, title }: { id: string; title: string }) {
   };
 
   return (
-    <div className="relative aspect-video overflow-hidden rounded-[1.5rem] border border-line bg-[#0d120d] shadow-[0_40px_90px_-40px_rgb(0_0_0/0.6)]">
+    <div className="relative aspect-video overflow-hidden rounded-xl border border-line bg-ink shadow-[var(--shadow)]">
       {on ? (
         <iframe
           src={`https://www.youtube-nocookie.com/embed/${id}?autoplay=1&rel=0`}
@@ -36,14 +36,14 @@ export function VideoEmbed({ id, title }: { id: string; title: string }) {
         <>
           <button type="button" onClick={play} className="group absolute inset-0 grid place-items-center" aria-label={`Play video: ${title}`}>
             <Image src={`/media/video/${id}.webp`} alt="" fill sizes="(min-width: 1024px) 60vw, 100vw" className="object-cover opacity-80 transition-opacity duration-500 group-hover:opacity-95" />
-            <span aria-hidden="true" className="absolute inset-0 bg-gradient-to-t from-black/60 via-black/10 to-transparent" />
-            <span className="relative grid size-18 place-items-center rounded-full bg-[#6b8e3d] text-white shadow-[0_0_50px_-6px_rgb(107_142_61/0.9)] transition-transform duration-500 group-hover:scale-110">
+            <span aria-hidden="true" className="absolute inset-0 bg-ink/50" />
+            <span className="relative grid size-18 place-items-center rounded-full bg-purple-100 text-ink transition-transform duration-500 group-hover:scale-110">
               <Play aria-hidden="true" className="ml-1 size-7" fill="currentColor" />
             </span>
             <span className="absolute bottom-5 left-5 right-5 text-left text-sm font-semibold text-white">{title} · plays from YouTube</span>
           </button>
           {ask && (
-            <div role="alertdialog" aria-labelledby={`yt-${id}`} className="absolute inset-0 grid place-items-center bg-black/75 p-6 text-center text-white backdrop-blur-sm">
+            <div role="alertdialog" aria-labelledby={`yt-${id}`} className="absolute inset-0 grid place-items-center bg-ink/90 p-6 text-center text-white">
               <div className="max-w-sm">
                 <p id={`yt-${id}`} className="font-display text-lg font-semibold">This video loads from YouTube</p>
                 <p className="mt-2 text-sm text-white/70">
@@ -54,7 +54,7 @@ export function VideoEmbed({ id, title }: { id: string; title: string }) {
                   .
                 </p>
                 <div className="mt-5 flex flex-wrap justify-center gap-2">
-                  <button type="button" onClick={allow} className="rounded-full bg-[#6b8e3d] px-5 py-2.5 text-sm font-semibold text-white">
+                  <button type="button" onClick={allow} className="min-h-11 rounded-xl bg-purple-100 px-5 py-2.5 text-sm font-semibold text-ink">
                     Allow and play
                   </button>
                   <button type="button" onClick={() => setAsk(false)} className="rounded-full border border-white/30 px-5 py-2.5 text-sm font-semibold">

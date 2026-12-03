@@ -1,93 +1,218 @@
-import { ArrowRight, ArrowUpRight } from "lucide-react";
+import { ArrowUpRight, Check } from "lucide-react";
 import Link from "next/link";
 import { Reveal } from "@/components/motion/reveal";
-import { ProductGrid } from "@/components/products/product-card";
-import { ContactCta } from "@/components/sections/shared";
+import { Icon } from "@/components/ui/icon";
 import { JsonLd } from "@/components/ui/json-ld";
+import { DeviceDuo } from "@/components/ui/media";
 import { PageHero } from "@/components/ui/page-hero";
-import { Badge, Button, DataTable, Faq, Section, SectionHead } from "@/components/ui/primitives";
-import { faqGroups } from "@/content/faq";
+import { Badge, Button, FinalContactBand, Section, SectionHead } from "@/components/ui/primitives";
+import { VideoEmbed } from "@/components/ui/video";
 import { productsPage } from "@/content/pages";
 import { products } from "@/content/products";
-import { breadcrumbLd, buildMetadata, collectionPageLd, faqLd } from "@/lib/seo";
+import { breadcrumbLd, buildMetadata, collectionPageLd } from "@/lib/seo";
 
 export const metadata = buildMetadata("/products", productsPage.seo);
 
-const productFaqs = faqGroups.find((g) => g.id === "products")!.items;
+const hostOf = (url?: string) => (url ? new URL(url).host.replace(/^www\./, "") : "");
 
 export default function ProductsPage() {
   return (
     <>
-      <JsonLd data={[collectionPageLd("/products", productsPage.seo.title, products.map((p) => ({ name: p.name, href: `/products/${p.slug}` }))), breadcrumbLd([{ name: "Products", href: "/products" }]), faqLd(productFaqs)]} />
+      <JsonLd
+        data={[
+          collectionPageLd(
+            "/products",
+            productsPage.seo.title,
+            products.map((p) => ({ name: p.name, href: `/products/${p.slug}` })),
+          ),
+          breadcrumbLd([{ name: "Products", href: "/products" }]),
+        ]}
+      />
+
       <PageHero
         trail={[{ name: "Products" }]}
+        badge={<Badge status="Live" />}
         h1={productsPage.h1}
-        em="build and run"
+        em="daily operations"
         lead={productsPage.intro}
         actions={
           <>
-            <Button href="#all-products">See all products</Button>
-            <Button href="/services" variant="ghost">
-              Need something custom?
+            <Button href="#nectcard">Explore the 4 Products</Button>
+            <Button href="/digital-solutions" variant="secondary">
+              Need custom software?
             </Button>
           </>
         }
       />
 
-      <Section id="all-products">
-        <ProductGrid products={products} />
-      </Section>
-
-      <Section tone="sand">
-        <SectionHead index="01" eyebrow="Compare" title="Which product is right for you?" em="right for you?" />
-        <DataTable
-          head={["Product", "Built for", "How customers use it", "Start", "Status"]}
-          rows={products.map((p) => [
-            <Link key="n" href={`/products/${p.slug}`} className="link-u">
-              {p.name}
-            </Link>,
-            p.builtFor,
-            p.howCustomersUse,
-            p.liveUrl ? (
-              <a key="l" href={p.liveUrl} target="_blank" rel="noopener" className="link-u inline-flex items-center gap-1 whitespace-nowrap font-semibold text-accent">
-                {new URL(p.liveUrl).host}
-                <ArrowUpRight aria-hidden="true" className="size-3.5" />
-              </a>
-            ) : (
-              <Link key="w" href={`/products/${p.slug}#waitlist`} className="link-u font-semibold text-accent">
-                Join the waitlist
+      {/* Quick anchor strip on the unified page (not a separate nav system) */}
+      <Section tight tone="white" className="border-b border-line">
+        <div className="flex flex-wrap items-center justify-between gap-4">
+          <p className="label text-muted">Jump to product</p>
+          <div className="flex flex-wrap gap-2">
+            {products.map((p) => (
+              <Link
+                key={p.slug}
+                href={`#${p.slug}`}
+                className="inline-flex items-center gap-2 rounded-full border border-line bg-bg px-4 py-2 text-sm font-medium text-fg transition-colors hover:border-accent hover:text-accent"
+              >
+                <Icon name={p.icon} className="size-3.5 text-accent" />
+                <span>{p.name}</span>
               </Link>
-            ),
-            <Badge key="s" status={p.status} className="text-fg" />,
-          ])}
-        />
-      </Section>
-
-      <Section>
-        <SectionHead index="02" eyebrow="Help me choose" title="Help me choose" em="choose" />
-        <ul className="max-w-4xl border-t border-line">
-          {productsPage.help.map((h, i) => (
-            <Reveal as="li" key={h.label} delay={i * 0.04} y={12}>
-                <Link href={h.href} className="group flex items-center justify-between gap-6 border-b border-line py-6 transition-colors hover:text-accent">
-                  <span className="flex items-baseline gap-6">
-                    <span className="numeral text-lg text-accent">{String(i + 1).padStart(2, "0")}</span>
-                    <span className="font-display text-xl font-semibold md:text-2xl">{h.label}</span>
-                  </span>
-                  <ArrowRight aria-hidden="true" className="size-5 shrink-0 transition-transform duration-500 group-hover:translate-x-2" />
-                </Link>
-              </Reveal>
-          ))}
-        </ul>
-      </Section>
-
-      <Section tone="sand">
-        <div className="grid gap-12 lg:grid-cols-[0.8fr_1.2fr] lg:gap-20">
-          <SectionHead index="03" eyebrow="FAQ" title="Questions about our products" em="our products" />
-          <Faq items={productFaqs} />
+            ))}
+          </div>
         </div>
       </Section>
 
-      <ContactCta />
+      {/* Unified showcase of the 4 live products */}
+      <Section tone="light">
+        <div className="space-y-12">
+          {products.map((p, idx) => (
+            <Reveal key={p.slug} delay={idx * 0.04}>
+              <article
+                id={p.slug}
+                className="scroll-mt-28 rounded-xl border border-line bg-surface p-6 shadow-[var(--shadow)] sm:p-8 lg:p-10"
+              >
+                <div className="grid items-start gap-10 lg:grid-cols-[0.92fr_1.08fr] lg:gap-12">
+                  <div>
+                    <div className="flex flex-wrap items-center gap-3">
+                      <span className="grid size-9 place-items-center rounded-xl bg-sage text-accent-strong">
+                        <Icon name={p.icon} className="size-4" />
+                      </span>
+                      <Badge status={p.status} />
+                      <span className="label text-muted">{p.category}</span>
+                    </div>
+
+                    <h2 className="mt-4 text-3xl text-fg sm:text-4xl">{p.name}</h2>
+                    <p className="mt-3 text-base leading-relaxed text-muted">{p.hero}</p>
+
+                    <div className="mt-5 rounded-xl border border-line bg-bg p-4">
+                      <p className="label text-[0.68rem] text-accent">Main Use Case</p>
+                      <p className="mt-1 text-sm font-medium text-fg">
+                        {p.builtFor} — {p.howCustomersUse}.
+                      </p>
+                    </div>
+
+                    <div className="mt-6">
+                      <p className="label text-[0.68rem] text-muted">Key Capabilities</p>
+                      <ul className="mt-3 grid gap-3 sm:grid-cols-2">
+                        {p.features.map((f) => (
+                          <li key={f.title} className="rounded-xl border border-line bg-bg/70 p-3.5">
+                            <p className="flex items-center gap-2 text-sm font-semibold text-fg">
+                              <Check aria-hidden="true" className="size-3.5 shrink-0 text-accent" />
+                              <span>{f.title}</span>
+                            </p>
+                            <p className="mt-1 text-xs leading-relaxed text-muted">{f.text}</p>
+                          </li>
+                        ))}
+                      </ul>
+                    </div>
+
+                    <ul className="mt-5 flex flex-wrap gap-1.5">
+                      {p.highlights.map((h) => (
+                        <li
+                          key={h}
+                          className="rounded-full border border-line bg-surface px-3 py-1 text-xs font-medium text-fg"
+                        >
+                          {h}
+                        </li>
+                      ))}
+                    </ul>
+
+                    <div className="mt-7 flex flex-wrap items-center gap-4">
+                      {p.liveUrl && (
+                        <Button href={p.liveUrl} arrow="up-right">
+                          Visit {p.name}
+                        </Button>
+                      )}
+                      {p.liveUrl && (
+                        <Link
+                          href={`/products/${p.slug}`}
+                          className="inline-flex min-h-11 items-center gap-1.5 text-sm font-semibold text-fg hover:text-accent"
+                        >
+                          Product details
+                          <ArrowUpRight aria-hidden="true" className="size-3.5" />
+                        </Link>
+                      )}
+                      {p.liveUrl && (
+                        <a
+                          href={p.liveUrl}
+                          target="_blank"
+                          rel="noopener"
+                          className="inline-flex items-center gap-1.5 text-sm font-medium text-muted hover:text-accent"
+                        >
+                          <span>{hostOf(p.liveUrl)}</span>
+                          <ArrowUpRight aria-hidden="true" className="size-3.5" />
+                        </a>
+                      )}
+                    </div>
+                  </div>
+
+                  {/* Product screenshots & optional walkthrough video */}
+                  <div className="space-y-5">
+                    {p.media && (
+                      <DeviceDuo
+                        desktop={p.media.desktop}
+                        mobile={p.media.mobile}
+                        url={hostOf(p.liveUrl)}
+                        priority={idx === 0}
+                      />
+                    )}
+                    {p.videoId && (
+                      <VideoEmbed id={p.videoId} title={`${p.name} product walkthrough`} />
+                    )}
+                  </div>
+                </div>
+              </article>
+            </Reveal>
+          ))}
+        </div>
+      </Section>
+
+      {/* Clean comparison table */}
+      <Section tone="white">
+        <SectionHead
+          eyebrow="At a glance"
+          title="Compare all four live products"
+          em="live products"
+        />
+        <div className="overflow-x-auto rounded-2xl border border-line bg-bg">
+          <table className="w-full min-w-[640px] text-left text-sm">
+            <thead>
+              <tr className="border-b border-line bg-surface">
+                <th scope="col" className="label px-5 py-4 text-muted">Product</th>
+                <th scope="col" className="label px-5 py-4 text-muted">Built for</th>
+                <th scope="col" className="label px-5 py-4 text-muted">Customer flow</th>
+                <th scope="col" className="label px-5 py-4 text-muted">Live website</th>
+              </tr>
+            </thead>
+            <tbody className="divide-y divide-line">
+              {products.map((p) => (
+                <tr key={p.slug} className="transition-colors hover:bg-surface">
+                  <td className="px-5 py-4 font-semibold text-fg">{p.name}</td>
+                  <td className="px-5 py-4 text-muted">{p.builtFor}</td>
+                  <td className="px-5 py-4 text-muted">{p.howCustomersUse}</td>
+                  <td className="px-5 py-4">
+                    {p.liveUrl && (
+                      <a
+                        href={p.liveUrl}
+                        target="_blank"
+                        rel="noopener"
+                        className="inline-flex items-center gap-1.5 font-semibold text-accent hover:text-accent-strong"
+                      >
+                        <span>{hostOf(p.liveUrl)}</span>
+                        <ArrowUpRight aria-hidden="true" className="size-3.5" />
+                      </a>
+                    )}
+                  </td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+      </Section>
+
+      <FinalContactBand />
     </>
   );
 }

@@ -19,11 +19,11 @@ export function BrandWork({ projects }: { projects: BrandProject[] }) {
           <li key={p.slug} className="grid gap-8 lg:grid-cols-12 lg:items-center lg:gap-14">
             <Reveal variant="mask" className={cn("lg:col-span-7", flip && "lg:order-2")}>
               <div className="grid grid-cols-2 gap-3">
-                <div className="relative col-span-2 aspect-[16/10] overflow-hidden rounded-[1.5rem] border border-line bg-surface">
+                <div className="relative col-span-2 aspect-[16/10] overflow-hidden rounded-xl border border-line bg-surface">
                   <Image src={cover.src} alt={cover.alt} fill sizes="(min-width: 1024px) 55vw, 100vw" className="object-cover" />
                 </div>
                 {rest.slice(0, 2).map((m) => (
-                  <div key={m.src} className="relative aspect-[4/3] overflow-hidden rounded-[1.25rem] border border-line bg-surface">
+                  <div key={m.src} className="relative aspect-[4/3] overflow-hidden rounded-xl border border-line bg-surface">
                     <Image src={m.src} alt={m.alt} fill sizes="(min-width: 1024px) 27vw, 50vw" className="object-cover" />
                   </div>
                 ))}

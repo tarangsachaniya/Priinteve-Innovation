@@ -1,16 +1,14 @@
 import type { Block } from "./blocks";
-import { BUSINESS_TBC as TBC, site } from "./site";
+import { site } from "./site";
 
 /*
  * LEGAL COPY: DEVELOPER NOTE (needs final legal/business review before publishing)
  * ---------------------------------------------------------------------------------
  * This copy is a website-ready draft based on how the business actually operates. It is not legal advice and
- * has not been reviewed by a lawyer. Items marked TBC render as a visible "[BUSINESS INFORMATION TO BE CONFIRMED]"
- * chip and must be confirmed:
+ * has not been reviewed by a lawyer. It avoids unconfirmed legal and business details:
  *   - Registered office address: confirmed (see site.registeredAddress). LLPIN still to confirm. Details published on Priinteve's own product sites (cards.priinteve.com
  *     footer and the Salonly footer, October 2026) show "LLPIN: ADC-7224 | GSTIN: In process" and
  *     "416, Mukhi ne Khadki, Near Ambe Maa Temple, Paldi Gam, Paldi, Ahmedabad, Gujarat 380007". Confirm these,
- *     then replace the TBC markers below.
  *   - GSTIN (shown as "in process" on the cards site).
  *   - Designated Grievance Officer name and response timelines.
  *   - Governing law / jurisdiction clause.
@@ -40,27 +38,27 @@ export const legalPages: LegalPage[] = [
         { p: "We collect only the information we need to respond to you and to run this website:" },
         { ul: [
           "Contact and enquiry details you give us: your name, email address, phone number, business name and the content of your message.",
-          "Waitlist details for Priinteve Printing: name, phone, email, what you want to print and your usual quantity.",
+          "Print enquiry details, where relevant: the information you include in your request.",
           "Account information, where you create an account on one of our product websites. That information is handled under the product's own privacy policy.",
           "Communication records: emails, calls and messages exchanged with us about an enquiry or project.",
           "Basic technical information that any web server receives, such as IP address, browser type and the pages requested, which our hosting provider may log for security and reliability.",
         ] },
       ] },
       { id: "contact-forms", heading: "2. Contact forms on this website", body: [
-        { p: "The enquiry and waitlist forms on this website do not currently send data to a server. When you complete a form, it prepares an email in your own email app addressed to us. Nothing is transmitted until you send that email yourself. If we connect the forms to an online service in future, we will update this policy." },
+        { p: "The enquiry forms on this website submit your details securely to our team by email (protected by Cloudflare Turnstile spam verification) or let you send your specifications directly via WhatsApp. Only the details you enter are transmitted when you choose to send them." },
       ] },
       { id: "how-we-use", heading: "3. How we use information", body: [
         { ul: [
           "To reply to your enquiry and discuss your requirements",
           "To prepare proposals and deliver the products or services you ask for",
-          "To tell you when Priinteve Printing launches, if you joined the waitlist",
+          "To respond to print and production enquiries",
           "To keep this website secure and working properly",
           "To meet legal, tax and accounting obligations",
         ] },
         { p: "We do not sell your personal information, and we do not use it for advertising profiles." },
       ] },
       { id: "cookies", heading: "4. Cookies and browser storage", body: [
-        { p: "This website sets no marketing cookies, and analytics cookies only if you allow them in the consent banner. It uses your browser's local storage to remember your light or dark theme choice and your cookie consent choice, and session storage to skip the opening animation after your first visit. On your first visit a consent banner lets you choose which optional categories to allow. See our Cookie Policy for details." },
+        { p: "This website sets no marketing cookies, and analytics cookies only if you allow them in the consent banner. It uses browser local storage only to remember your cookie consent choice. On your first visit a consent banner lets you choose which optional categories to allow. See our Cookie Policy for details." },
       ] },
       { id: "analytics", heading: "5. Analytics", body: [
         { p: "We use Google Tag Manager and Google Analytics 4 to understand how this website is used: which pages are visited, which links and buttons are clicked, and which enquiry forms are submitted. This runs only if you allow analytics in the cookie banner; until then analytics storage is denied. The data collected includes pages viewed, approximate location, device and browser type, and a randomly generated identifier. We do not send your name, email address or the content of your messages to analytics. You can withdraw consent at any time through Cookie settings in the footer. Google processes this data under its own privacy policy." },
@@ -78,7 +76,7 @@ export const legalPages: LegalPage[] = [
         { p: "This website does not take payments. Where you pay for a Priinteve product or service, payment is processed by the payment provider used for that product or invoice. We do not store full card details." },
       ] },
       { id: "retention", heading: "8. Data retention", body: [
-        { p: "We keep enquiry and project communication for as long as needed to respond to you, deliver work and meet legal, tax and accounting obligations. Waitlist details are kept until the launch announcement is sent or until you ask us to remove them." },
+        { p: "We keep enquiry and project communication for as long as needed to respond to you, deliver work and meet legal, tax and accounting obligations." },
       ] },
       { id: "security", heading: "9. Security", body: [
         { p: "We use reasonable technical and organisational measures to protect personal information, including access controls and secure hosting. No method of transmission or storage is completely secure, so we cannot guarantee absolute security." },
@@ -114,7 +112,7 @@ export const legalPages: LegalPage[] = [
         { p: "This website describes the digital solutions we provide, including website and web development, e-commerce, custom software, CRM and ERP, NFC and QR solutions, bots, AI agents and automation. Descriptions are general. The scope, deliverables, timelines, fees and responsibilities for any project are set out in a written proposal or agreement, which takes precedence over this website." },
       ] },
       { id: "products", heading: "3. Product information", body: [
-        { p: "Information about Nectcard, VentaDot, Xerox Buddy, Salonly and Priinteve Printing is provided for general information. Features, plans and prices can change. The product's own website and terms are the authority for current features, plans, prices and conditions of use. Priinteve Printing is not yet available." },
+        { p: "Information about Nectcard, VentaDot, Xerox Buddy, Salonly and Priinteve Printing is provided for general information. Features, plans and prices can change. The product's own website and terms are the authority for current features, plans, prices and conditions of use." },
       ] },
       { id: "responsibilities", heading: "4. Your responsibilities", body: [
         { ul: [
@@ -149,7 +147,7 @@ export const legalPages: LegalPage[] = [
         { p: "We may restrict access to this website for anyone who breaches these terms. Termination of product subscriptions and project engagements is governed by their own terms." },
       ] },
       { id: "law", heading: "13. Governing law", body: [
-        { p: `These terms are governed by the laws of India. Jurisdiction and dispute resolution: ${TBC}` },
+        { p: "These terms are governed by the laws of India." },
       ] },
       { id: "changes", heading: "14. Changes", body: [{ p: "We may update these terms. The date at the top of this page shows when they were last updated." }] },
       { id: "contact", heading: "15. Contact", body: contactBlock },
@@ -169,15 +167,13 @@ export const legalPages: LegalPage[] = [
       { id: "what-we-use", heading: "2. What this website uses today", body: [
         { p: "This website sets no advertising or marketing cookies. Analytics cookies are set only if you allow them. Otherwise it uses browser storage only for the following:" },
         { ul: [
-          "Theme preference (local storage, key \"priinteve-theme\"): remembers whether you chose the light or dark theme.",
-          "Intro animation (session storage, key \"priinteve-intro-seen\"): skips the opening animation for the rest of your visit. It is cleared when you close the tab.",
           "Consent choice (local storage, key \"priinteve-consent\"): remembers which optional categories you allowed in the cookie banner, and when.",
         ] },
       ] },
       { id: "categories", heading: "3. Cookie categories", body: [
         { ul: [
           "Necessary: needed for the website to work and to keep it secure. Our hosting provider may use strictly necessary technical cookies or logs for security and performance.",
-          "Necessary storage also covers your theme choice, the intro animation and your consent choice. It is always on.",
+          "Necessary storage also covers your theme choice and your consent choice. It is always on.",
           "Media: allows embedded YouTube product videos to load. Off until you allow it in the banner or when you press play.",
           "Analytics: Google Tag Manager and Google Analytics 4 help us understand how the website is used (the _ga cookies). Off until you allow it in the banner, and you can withdraw consent at any time in Cookie settings.",
           "Marketing: used to personalise advertising. Not used."
@@ -224,7 +220,7 @@ export const legalPages: LegalPage[] = [
           "Include the product or project name, the account or invoice details, and the reason for your request.",
           "We will review the request against the applicable terms and reply with the outcome and next steps.",
         ] },
-        { p: `Approved refunds are made to the original payment method. Processing timelines: ${TBC}` },
+        { p: "Approved refunds are made to the original payment method." },
       ] },
       { id: "contact", heading: "7. Contact", body: contactBlock },
     ],
@@ -244,7 +240,7 @@ export const legalPages: LegalPage[] = [
         { p: "We work to keep information accurate and current, but we do not guarantee that everything on this website is complete, accurate or up to date at all times." },
       ] },
       { id: "availability", heading: "3. Product and service availability", body: [
-        { p: "Products, features and services described on this website may change, and some may not be available everywhere. Priinteve Printing is not yet available." },
+        { p: "Products, features and services described on this website may change, and some may not be available everywhere." },
       ] },
       { id: "pricing", heading: "4. Pricing", body: [
         { p: "Prices shown on this website are taken from the product websites and may change without notice. The price on the product's own website, or in your written proposal, is the one that applies." },
@@ -309,7 +305,6 @@ export const legalPages: LegalPage[] = [
           `Location: ${site.location.line}`,
           `Email: ${site.email}`,
           `Phone: ${site.phone}`,
-          `Grievance contact details / designated officer: ${TBC}`,
         ] },
       ] },
       { id: "how-to", heading: "2. How to raise a grievance", body: [
@@ -321,7 +316,7 @@ export const legalPages: LegalPage[] = [
         ] },
       ] },
       { id: "what-happens", heading: "3. What happens next", body: [
-        { p: `We will acknowledge your grievance, review it and respond with our findings and any action we will take. Acknowledgement and resolution timelines: ${TBC}` },
+        { p: "We will acknowledge your grievance, review it and respond with our findings and any action we will take." },
       ] },
       { id: "products", heading: "4. Product-specific grievances", body: [
         { p: "Some Priinteve products publish their own grievance contact on their websites. You can use either the product's grievance channel or the contact details on this page." },

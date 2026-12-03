@@ -1,10 +1,9 @@
 import type { FaqItem } from "./types";
 
 export const faqSeo = {
-  title: "FAQ | Priinteve: Products, Services, AI & Automation",
+  title: "FAQ | Print, Products & Digital Solutions | Priinteve",
   description:
-    "Answers about Priinteve's products (Nectcard, VentaDot, Xerox Buddy, Salonly), websites, e-commerce, software, CRM/ERP, NFC & QR, bots, AI and how we work.",
-  keywords: "Priinteve FAQ, website development FAQ, WhatsApp bot FAQ, AI agent FAQ, NFC business card FAQ",
+    "Answers about Priinteve's physical printing services, live products (Nectcard, VentaDot, Xerox Buddy, Salonly), and custom digital solutions.",
 };
 
 export type FaqGroup = { id: string; title: string; items: FaqItem[] };
@@ -14,84 +13,97 @@ export const faqGroups: FaqGroup[] = [
     id: "general",
     title: "About Priinteve",
     items: [
-      { q: "What does Priinteve Innovations do?", a: "Priinteve Innovations LLP is an India-based technology and digital solutions company. We build our own products (Nectcard, VentaDot, Xerox Buddy, Salonly and the upcoming Priinteve Printing) and we build digital solutions for businesses: websites, e-commerce, custom software, CRM and ERP, NFC and QR, bots, AI agents and automation.", link: { label: "About us", href: "/about" } },
-      { q: "Where are you based?", a: "We are based in Ahmedabad, Gujarat, India, and work with businesses remotely as well as in person." },
-      { q: "Who founded Priinteve?", a: "Priinteve Innovations was founded in 2026 by Tarang Sachaniya." },
-      { q: "Do you only work with businesses in India?", a: "Our products are built for Indian businesses first, with rupee payments and GST-ready features. Our development and automation services are available to businesses outside India too." },
+      {
+        q: "How are Priinteve's three divisions connected?",
+        a: "Priinteve Innovations LLP operates one unified studio across three capabilities: Print & Production for physical stickers, banners, flex, and collateral; Our Products for four live platforms (Nectcard, VentaDot, Xerox Buddy, Salonly); and Digital Solutions for custom websites, software, automation, and branding.",
+        link: { label: "About Priinteve", href: "/about" },
+      },
+      {
+        q: "Where is Priinteve based?",
+        a: "We are based in Paldi, Ahmedabad, Gujarat, India. Print orders and custom digital projects are handled both locally in Ahmedabad and remotely across India and beyond.",
+      },
+      {
+        q: "Who founded Priinteve Innovations LLP?",
+        a: "Priinteve Innovations LLP was founded in 2026 in Ahmedabad by Tarang Sachaniya.",
+      },
+    ],
+  },
+  {
+    id: "print",
+    title: "Print & Production",
+    items: [
+      {
+        q: "What printing categories does Priinteve handle?",
+        a: "We accept active physical printing orders for custom stickers and product labels, banners and flex prints, visiting cards, restaurant menus, counter QR standees, and custom business print collateral.",
+        link: { label: "Explore Print & Production", href: "/print" },
+      },
+      {
+        q: "How do I place a physical printing order?",
+        a: "Submit the printing enquiry form with your category, approximate quantity, size, and notes—or message us directly on WhatsApp (+91 96620 70751). We confirm material, finish, and artwork proof before production.",
+      },
+      {
+        q: "What is the difference between Priinteve Print and Xerox Buddy?",
+        a: "Priinteve Print & Production is our active custom printing service for stickers, banners, flex, and business print orders. Xerox Buddy is our live software product built for independent xerox and print shop owners to manage walk-in QR uploads.",
+      },
     ],
   },
   {
     id: "products",
-    title: "Products",
+    title: "Live Products",
     items: [
-      { q: "Which product is right for me?", a: "Digital business card: Nectcard. Restaurant or café: VentaDot. Xerox or print shop: Xerox Buddy. Salon, barbershop or spa: Salonly. Bulk custom printing: Priinteve Printing (coming soon).", link: { label: "Compare products", href: "/products" } },
-      { q: "Do my customers need to download an app?", a: "No. Nectcard, VentaDot, Xerox Buddy and Salonly all open in the customer's phone browser after a scan, a tap or a link." },
-      { q: "Where do I sign up for a product?", a: "Each product has its own live website: cards.priinteve.com for Nectcard, menu.priinteve.com for VentaDot, zerox.priinteve.com for Xerox Buddy, and the Salonly website for salons." },
-      { q: "Is there a free plan or trial?", a: "Xerox Buddy has a 7-day free trial and VentaDot has a free Starter plan. Plans and prices are listed on each product's website." },
-      { q: "When will Priinteve Printing launch?", a: "We are preparing the launch. Join the waitlist and we'll tell you first.", link: { label: "Join the waitlist", href: "/products/priinteve-printing#waitlist" } },
+      {
+        q: "Which product fits my business?",
+        a: "Digital NFC & QR business cards: Nectcard. Restaurant table ordering & kitchen display: VentaDot. Xerox or print counter management: Xerox Buddy. Salon discovery & appointment booking: Salonly.",
+        link: { label: "View all four products", href: "/products" },
+      },
+      {
+        q: "Do my customers need to install an app?",
+        a: "No. All four live products work directly inside a mobile phone browser after a tap, QR scan, or link click.",
+      },
+      {
+        q: "Where do I sign up for a product?",
+        a: "Each product runs on its own dedicated platform: cards.priinteve.com (Nectcard), menu.priinteve.com (VentaDot), zerox.priinteve.com (Xerox Buddy), and salon.priinteve.com (Salonly).",
+      },
     ],
   },
   {
-    id: "websites",
-    title: "Website development",
+    id: "digital-solutions",
+    title: "Digital Solutions",
     items: [
-      { q: "What kinds of websites do you build?", a: "Business and corporate websites, landing pages, redesigns, multilingual sites, Next.js websites, React applications and CMS-managed sites.", link: { label: "Website development", href: "/services/website-design-development" } },
-      { q: "How long does a website take?", a: "It depends on the number of pages, the content and review speed. We agree a timeline during planning, before the build begins." },
-      { q: "Will I be able to edit the website?", a: "Yes. Where it makes sense we set up a CMS or admin panel so your team can update content without a developer." },
-      { q: "Do you help with SEO?", a: "We build every site with a clean structure, metadata and fast loading, which are the technical foundations of SEO. Ongoing content and ranking work is discussed separately." },
-    ],
-  },
-  {
-    id: "ecommerce",
-    title: "E-commerce",
-    items: [
-      { q: "Do you build on Shopify, WooCommerce or custom?", a: "All three. We recommend a platform after understanding your catalogue, operations and budget." },
-      { q: "Can you integrate payments and shipping?", a: "Yes. We integrate the payment gateway and shipping setup your business uses, where the platform supports it." },
-      { q: "Can you help with a WhatsApp catalogue?", a: "Yes. We set up and organise WhatsApp Business catalogues and connect them to your website and QR codes.", link: { label: "WhatsApp Catalog", href: "/services/whatsapp-catalog" } },
-    ],
-  },
-  {
-    id: "software",
-    title: "Custom software, CRM & ERP",
-    items: [
-      { q: "When does a business need custom software?", a: "When your process doesn't fit off-the-shelf tools, when you pay for several tools that don't talk to each other, or when manual work is holding the team back." },
-      { q: "What is the difference between a CRM and an ERP?", a: "A CRM manages leads, customers and sales activity. An ERP connects operations such as inventory, purchasing, orders, billing and reports.", link: { label: "CRM & ERP Systems", href: "/services/crm-erp" } },
-      { q: "Can we start with a small version?", a: "Yes. We usually recommend starting with the modules that remove the most manual work, then adding more in phases." },
-      { q: "Can you migrate our existing data?", a: "Yes. Migration from spreadsheets or exports is planned as part of the project." },
-    ],
-  },
-  {
-    id: "nfc-qr",
-    title: "NFC & QR",
-    items: [
-      { q: "What is an NFC business card?", a: "A card with a small NFC chip that opens your digital profile when someone taps it with their phone. Nectcard cards also carry a QR code for phones that don't tap." },
-      { q: "Do NFC and QR need an app?", a: "No. Our NFC and QR experiences open in the phone browser." },
-      { q: "Can you build QR menus and QR ordering?", a: "Yes. VentaDot is our own QR and NFC ordering product, and we build custom QR experiences for other uses.", link: { label: "NFC & QR Solutions", href: "/services/nfc-qr-solutions" } },
-    ],
-  },
-  {
-    id: "ai",
-    title: "AI & automation",
-    items: [
-      { q: "What can a WhatsApp bot do for my business?", a: "Answer common enquiries, capture and qualify leads, send order or booking updates and hand over to your team when needed.", link: { label: "WhatsApp Bots", href: "/services/whatsapp-bots" } },
-      { q: "Do you build Telegram bots?", a: "Yes: community bots, alert bots for internal teams and command-based workflows.", link: { label: "Telegram Bots", href: "/services/telegram-bots" } },
-      { q: "What is an AI agent?", a: "Software that uses an AI model to understand a request and then take defined steps, such as looking something up or updating a record, within limits you set." },
-      { q: "Can AI make mistakes?", a: "Yes. That's why we scope every AI feature carefully, test it on real examples and add human review for sensitive actions." },
-      { q: "Which process should we automate first?", a: "The one that repeats most often, follows clear rules and causes the most delays or errors today.", link: { label: "Business Automation", href: "/services/business-automation" } },
+      {
+        q: "What does Websites & Commerce cover?",
+        a: "Business and corporate websites, website redesigns, Shopify, WooCommerce, and custom e-commerce stores, WhatsApp catalogues, plus technical SEO and Google Business Profile setup.",
+        link: { label: "Explore Digital Solutions", href: "/digital-solutions" },
+      },
+      {
+        q: "What business software do you build?",
+        a: "Custom web applications, CRM and ERP systems, booking engines, inventory systems, and management dashboards shaped around your team's workflow.",
+      },
+      {
+        q: "How do you approach WhatsApp bots, Telegram bots, and AI agents?",
+        a: "Every bot or AI workflow is scoped to clear jobs—enquiry capture, order updates, document extraction, or approved knowledge-base support—with explicit guardrails and human handover.",
+      },
+      {
+        q: "Can you combine branding, physical print, and NFC/QR digital experiences?",
+        a: "Yes. Because all three divisions live under one team, we can design your visual identity, print your packaging or standees, and build the digital profile, menu, or storefront behind them.",
+      },
     ],
   },
   {
     id: "working",
-    title: "Working with us",
+    title: "Working With Us",
     items: [
-      { q: "How does a project start?", a: "With a conversation about your business and what you need. We then plan the scope and timeline, design, build, test and launch.", link: { label: "Contact us", href: "/contact" } },
-      { q: "How is pricing decided?", a: "Project pricing depends on scope. We share a proposal after understanding your requirements. Product plans are listed on each product's website." },
-      { q: "Do you provide support after launch?", a: "Yes. Support and improvement arrangements are agreed for each project." },
-      { q: "How do I get in touch?", a: "Call +91 96620 70751, write to contact@priinteve.com, or use the contact form.", link: { label: "Contact", href: "/contact" } },
+      {
+        q: "How does a custom project start?",
+        a: "With a direct conversation about what you need. We follow six clear stages: Discover, Plan, Design, Build, Test, and Launch.",
+        link: { label: "Contact us", href: "/contact" },
+      },
+      {
+        q: "How do I get in touch quickly?",
+        a: "Call or WhatsApp +91 96620 70751, email contact@priinteve.com, or submit an enquiry on our Contact or Print page.",
+      },
     ],
   },
 ];
 
 export const allFaqs = faqGroups.flatMap((g) => g.items);
-/** A short selection for the home page. */
-export const homeFaqs: FaqItem[] = [faqGroups[0].items[0], faqGroups[1].items[1], faqGroups[3].items[0], faqGroups[5].items[0], faqGroups[6].items[0], faqGroups[7].items[1]];

@@ -4,11 +4,10 @@ import type { ReactNode } from "react";
 import type { Crumb } from "@/lib/seo";
 import { Heading } from "../motion/heading";
 import { Reveal } from "../motion/reveal";
-import { Text } from "./primitives";
 
 export function Breadcrumbs({ trail }: { trail: Crumb[] }) {
   return (
-    <nav aria-label="Breadcrumb" className="mb-10">
+    <nav aria-label="Breadcrumb" className="mb-6">
       <ol className="label flex flex-wrap items-center gap-2 text-muted">
         <li>
           <Link href="/" className="link-u hover:text-fg">
@@ -16,7 +15,11 @@ export function Breadcrumbs({ trail }: { trail: Crumb[] }) {
           </Link>
         </li>
         {trail.map((c, i) => (
-          <li key={c.name} className="flex items-center gap-2" {...(i === trail.length - 1 ? { "aria-current": "page" as const } : {})}>
+          <li
+            key={c.name}
+            className="flex items-center gap-2"
+            {...(i === trail.length - 1 ? { "aria-current": "page" as const } : {})}
+          >
             <ChevronRight aria-hidden="true" className="size-3 opacity-60" />
             {c.href ? (
               <Link href={c.href} className="link-u hover:text-fg">
@@ -38,45 +41,41 @@ type Props = {
   trail?: Crumb[];
   badge?: ReactNode;
   actions?: ReactNode;
-  /** right-hand visual */
   visual?: ReactNode;
   em?: string;
 };
 
-/** Inner-page hero: confident sans headline with a serif italic accent over a faint grid and green glow, a framed visual on the right when there is one. */
+/** Editorial inner-page hero with a restrained 12-column composition. */
 export function PageHero({ h1, lead, trail, badge, actions, visual, em }: Props) {
   return (
-    <header data-tone="light" className="relative overflow-hidden bg-bg pb-16 pt-32 text-fg md:pb-28 md:pt-44">
+    <header data-tone="light" className="relative overflow-hidden border-b border-line bg-bg pb-16 pt-28 text-fg md:pb-24 md:pt-36">
       <div aria-hidden="true" className="bg-grid pointer-events-none absolute inset-0" />
-      <div aria-hidden="true" className="pointer-events-none absolute -top-40 left-1/2 size-[44rem] -translate-x-1/2 rounded-full bg-accent-strong/20 blur-[120px]" />
-      <div className="container-x">
-        <div className={visual ? "grid items-center gap-14 lg:grid-cols-[1.2fr_0.8fr]" : ""}>
+      <div className="container-x relative">
+        <div className={visual ? "grid items-center gap-12 lg:grid-cols-[1.15fr_0.85fr]" : ""}>
           <div>
             {trail && <Breadcrumbs trail={trail} />}
             {badge && (
-              <Reveal eager className="mb-7" y={10}>
+              <Reveal eager className="mb-5" y={8}>
                 {badge}
               </Reveal>
             )}
-            <Heading as="h1" eager em={em} className="max-w-5xl text-[clamp(2.5rem,6vw,5rem)] leading-[1.0] tracking-[-0.045em]">
+            <Heading as="h1" eager em={em} className="max-w-4xl text-[clamp(1.8rem,3.2vw,2.7rem)] leading-[1.12]">
               {h1}
             </Heading>
-            {/* the lead is usually the page's largest text, so it is not animated: a fade-in would hold back LCP */}
             {lead && (
-              <p className="mt-7 max-w-2xl text-lg text-muted md:text-xl md:leading-relaxed">
-                <Text>{lead}</Text>
+              <p className="mt-5 max-w-2xl text-base leading-relaxed text-muted md:text-lg">
+                {lead}
               </p>
             )}
             {actions && (
-              <Reveal eager delay={0.35}>
-                <div className="mt-9 flex flex-wrap gap-3">{actions}</div>
+              <Reveal eager delay={0.2}>
+                <div className="mt-8 flex flex-wrap gap-3">{actions}</div>
               </Reveal>
             )}
           </div>
           {visual}
         </div>
       </div>
-      <div aria-hidden="true" className="absolute inset-x-0 bottom-0 h-px bg-line" />
     </header>
   );
 }

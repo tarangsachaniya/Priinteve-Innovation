@@ -5,9 +5,9 @@ const YEAR = "public, max-age=31536000, immutable";
 const nextConfig: NextConfig = {
   reactStrictMode: true,
   poweredByHeader: false,
+  devIndicators: false,
   images: {
     formats: ["image/avif", "image/webp"],
-    // the source files are versioned by name, so optimised copies can be kept for a year
     minimumCacheTTL: 31536000,
   },
   async headers() {
@@ -25,13 +25,19 @@ const nextConfig: NextConfig = {
       },
     ];
   },
-  // renamed products and replaced portfolio entries keep their old URLs working
   async redirects() {
     return [
+      // Product aliases and the former print-product URL
       { source: "/products/vantadot", destination: "/products/ventadot", permanent: true },
       { source: "/products/salony", destination: "/products/salonly", permanent: true },
-      { source: "/work/cashew-ecommerce", destination: "/work/premium-cashew-ecommerce", permanent: true },
-      { source: "/work/pvc-cpvc-machinery", destination: "/work", permanent: true },
+      { source: "/products/priinteve-printing", destination: "/print", permanent: true },
+      // The service index remains at Digital Solutions; individual service URLs are pages.
+      { source: "/services", destination: "/digital-solutions", permanent: true },
+      // Legacy work routes -> Our Work
+      { source: "/work", destination: "/our-work", permanent: true },
+      { source: "/work/cashew-ecommerce", destination: "/our-work/premium-cashew-ecommerce", permanent: true },
+      { source: "/work/pvc-cpvc-machinery", destination: "/our-work", permanent: true },
+      { source: "/work/:slug", destination: "/our-work/:slug", permanent: true },
     ];
   },
 };
