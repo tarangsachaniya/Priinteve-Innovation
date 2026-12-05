@@ -34,6 +34,15 @@ const nextConfig: NextConfig = {
       { source: "/products/priinteve-printing", destination: "/print", permanent: true },
       // The service index remains at Digital Solutions; individual service URLs are pages.
       { source: "/services", destination: "/digital-solutions", permanent: true },
+      { source: "/services/custom-software-development", destination: "/services/custom-software", permanent: true },
+      { source: "/services/erp-development", destination: "/services/crm-erp", permanent: true },
+      { source: "/services/crm-development", destination: "/services/crm-erp", permanent: true },
+      { source: "/services/web-application-development", destination: "/services/custom-web-applications", permanent: true },
+      { source: "/services/saas-development", destination: "/services/custom-software", permanent: true },
+      { source: "/services/mobile-app-development", destination: "/services/custom-software", permanent: true },
+      { source: "/services/ai-agent-development", destination: "/services/ai-agents", permanent: true },
+      { source: "/services/ecommerce-development", destination: "/services/ecommerce-websites", permanent: true },
+      { source: "/services/api-integration", destination: "/services/ai-integrations", permanent: true },
       // Legacy work routes -> Our Work
       { source: "/work", destination: "/our-work", permanent: true },
       { source: "/work/cashew-ecommerce", destination: "/our-work/premium-cashew-ecommerce", permanent: true },

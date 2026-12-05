@@ -2,11 +2,11 @@ import type { Feature } from "./types";
 
 export const home = {
   seo: {
-    title: "Priinteve Innovations LLP | Print, Digital Products & Custom Software",
+    title: "Custom Software Development Company in Ahmedabad | Priinteve",
     description:
-      "One company, three capabilities from Ahmedabad: physical printing (stickers, banners, flex), live products (Nectcard, VentaDot, Xerox Buddy, Salonly), and custom digital solutions.",
+      "Priinteve is a custom software development company in Ahmedabad, India, building ERP, CRM, web applications, SaaS, mobile apps, AI agents and business automation.",
   },
-  h1: "Ideas made tangible. Systems made useful.",
+  h1: "Custom software development for businesses ready to build better.",
   heroLead:
     "Priinteve Innovations connects physical print production, four live digital products, and custom technology systems under one roof in Ahmedabad.",
   storyTitle: "Three ways to make ideas real.",

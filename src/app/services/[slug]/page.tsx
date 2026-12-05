@@ -8,7 +8,7 @@ import { Button, Chips, Faq, FinalContactBand, Section, SectionHead } from "@/co
 import { products } from "@/content/products";
 import { categoryOf, services } from "@/content/services";
 import { projects } from "@/content/work";
-import { abs, breadcrumbLd, buildMetadata, orgRef } from "@/lib/seo";
+import { abs, breadcrumbLd, buildMetadata, graph, organizationNode, orgRef, pageNode } from "@/lib/seo";
 
 type Params = { slug: string };
 
@@ -38,16 +38,20 @@ export default async function ServiceDetailPage({ params }: { params: Promise<Pa
     <>
       <JsonLd
         data={[
-          {
-            "@context": "https://schema.org",
-            "@type": "Service",
-            "@id": `${abs(path)}#service`,
-            name: service.name,
-            description: service.seo.description,
-            serviceType: service.name,
-            provider: orgRef,
-            areaServed: { "@type": "Country", name: "India" },
-          },
+          graph(
+            pageNode("WebPage", path, service.seo.title),
+            organizationNode,
+            {
+              "@context": "https://schema.org",
+              "@type": "Service",
+              "@id": `${abs(path)}#service`,
+              name: service.name,
+              description: service.seo.description,
+              serviceType: service.name,
+              provider: orgRef,
+              areaServed: { "@type": "Country", name: "India" },
+            },
+          ),
           breadcrumbLd([{ name: "Digital Solutions", href: "/digital-solutions" }, { name: service.name, href: path }]),
         ]}
       />

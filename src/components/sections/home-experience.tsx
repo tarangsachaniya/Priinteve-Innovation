@@ -81,7 +81,7 @@ function SectionHeading({
 }
 
 function EntryHero() {
-  const preview = products[0].media?.desktop;
+  const preview = products.find((product) => product.slug === "ventadot")?.media?.desktop;
 
   return (
     <section id="home" className="home-hero" data-nav-section="Home">
@@ -89,16 +89,16 @@ function EntryHero() {
         <div className="home-hero-layout">
           <div className="home-hero-grid">
             <div className="home-hero-copy">
-              <p className="home-eyebrow">Priinteve Innovations · Ahmedabad</p>
-              <h1>Ideas made tangible. Systems made useful.</h1>
+              <p className="home-eyebrow">Custom Software Development · Ahmedabad, India</p>
+              <h1>Custom software development for businesses ready to build better.</h1>
               <p className="home-hero-lead">
-                Print, products and digital systems, connected through one thoughtful studio.
+                Priinteve helps startups and businesses turn ideas, workflows and operational challenges into custom software, web applications, ERP, CRM and AI-powered digital solutions.
               </p>
               <div className="home-hero-actions">
-                <Link href="/digital-solutions" className="home-button home-button-primary">
-                  Explore services <ArrowUpRight aria-hidden="true" size={16} />
+                <Link href="/contact" className="home-button home-button-primary">
+                  Discuss Your Project <ArrowUpRight aria-hidden="true" size={16} />
                 </Link>
-                <Link href="/our-work" className="home-text-link">See our work</Link>
+                <Link href="/our-work" className="home-text-link">Explore Our Work</Link>
               </div>
             </div>
             {preview ? (
@@ -228,6 +228,56 @@ function HowItWorks() {
             ))}
           </tbody>
         </table>
+      </div>
+    </section>
+  );
+}
+
+function ProblemsSection() {
+  const problems = [
+    {
+      problem: "Manual operations",
+      solution: "Custom software can replace repetitive registers, spreadsheets and approval chasing.",
+      href: "/services/business-automation",
+    },
+    {
+      problem: "Disconnected systems",
+      solution: "We connect websites, CRMs, payment tools, APIs and internal applications.",
+      href: "/services/ai-integrations",
+    },
+    {
+      problem: "Inefficient customer management",
+      solution: "A custom CRM can organise leads, follow-ups, quotes and customer history.",
+      href: "/services/crm-erp",
+    },
+    {
+      problem: "Inventory and operational challenges",
+      solution: "ERP and inventory systems can give your team a shared view of work and stock.",
+      href: "/services/crm-erp",
+    },
+  ];
+
+  return (
+    <section id="problems" className="home-section home-services" data-nav-section="04 Problems we solve">
+      <div className="home-container">
+        <SectionHeading
+          index="04 / Problems we solve"
+          title="Build around the operational problem."
+          description="Start with a clear business outcome, then choose the software, automation or integration needed to achieve it."
+          id="problems-heading"
+        />
+        <div className="grid gap-4 md:grid-cols-2">
+          {problems.map((item, index) => (
+            <article key={item.problem} className="rounded-2xl border border-line bg-surface p-6">
+              <span className="label text-accent">{String(index + 1).padStart(2, "0")}</span>
+              <h3 className="mt-3 text-xl font-semibold text-fg">{item.problem}</h3>
+              <p className="mt-2 text-sm leading-relaxed text-muted">{item.solution}</p>
+              <Link href={item.href} className="mt-4 inline-flex items-center gap-1 text-sm font-semibold text-accent">
+                Explore the solution <ArrowUpRight aria-hidden="true" size={14} />
+              </Link>
+            </article>
+          ))}
+        </div>
       </div>
     </section>
   );
@@ -457,11 +507,12 @@ export function HomeExperience() {
     <div className="home-page">
       <HomeIntro />
       <EntryHero />
-      <ProductLedger />
-      <HowItWorks />
       <ServicesSection />
+      <ProblemsSection />
       <WorkSection />
       <ProcessSection />
+      <ProductLedger />
+      <HowItWorks />
       <WhySection />
       <MissionSection />
       <FaqSection />

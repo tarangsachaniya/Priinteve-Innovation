@@ -205,6 +205,8 @@ export function EnquiryForm({ defaultTopic = "" }: { defaultTopic?: string }) {
       ["Phone", String(fd.get("phone") ?? "").trim()],
       ["Enquiry about", String(fd.get("interest") ?? "").trim()],
       ["Message", String(fd.get("message") ?? "").trim()],
+      ["Company", String(fd.get("company") ?? "").trim()],
+      ["Budget range", String(fd.get("budget") ?? "").trim()],
     ];
   };
 
@@ -313,6 +315,9 @@ export function EnquiryForm({ defaultTopic = "" }: { defaultTopic?: string }) {
       <Field label="Phone / WhatsApp (optional)" id={`${uid}-phone`}>
         <input id={`${uid}-phone`} name="phone" type="tel" autoComplete="tel" placeholder="+91 ..." className={INPUT_CLASS} />
       </Field>
+      <Field label="Company (optional)" id={`${uid}-company`}>
+        <input id={`${uid}-company`} name="company" autoComplete="organization" placeholder="Company name" className={INPUT_CLASS} />
+      </Field>
       <Field label="What can we help with?" id={`${uid}-interest`}>
         <select id={`${uid}-interest`} name="interest" defaultValue={defaultTopic} className={INPUT_CLASS}>
           <option value="">Choose a pathway</option>
@@ -321,6 +326,17 @@ export function EnquiryForm({ defaultTopic = "" }: { defaultTopic?: string }) {
               {topic}
             </option>
           ))}
+        </select>
+      </Field>
+      <Field label="Budget range (optional)" id={`${uid}-budget`}>
+        <select id={`${uid}-budget`} name="budget" defaultValue="" className={INPUT_CLASS}>
+          <option value="">Select a range</option>
+          <option value="Under ₹50,000">Under ₹50,000</option>
+          <option value="₹50,000–₹2 lakh">₹50,000–₹2 lakh</option>
+          <option value="₹2 lakh–₹5 lakh">₹2 lakh–₹5 lakh</option>
+          <option value="₹5 lakh–₹10 lakh">₹5 lakh–₹10 lakh</option>
+          <option value="Above ₹10 lakh">Above ₹10 lakh</option>
+          <option value="Not sure yet">Not sure yet</option>
         </select>
       </Field>
       <Field label="Project or enquiry details" id={`${uid}-message`} className="sm:col-span-2" required>

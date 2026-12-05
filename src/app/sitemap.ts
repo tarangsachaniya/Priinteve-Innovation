@@ -5,7 +5,7 @@ import { site } from "@/content/site";
 import { services } from "@/content/services";
 import { projects } from "@/content/work";
 
-const CONTENT_UPDATED = "2026-12-02";
+const CONTENT_UPDATED = "2026-12-05";
 
 export default function sitemap(): MetadataRoute.Sitemap {
   const entries: [string, string][] = [

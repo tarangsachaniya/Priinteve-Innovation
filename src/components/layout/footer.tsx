@@ -39,7 +39,7 @@ export function Footer() {
             </Link>
           </div>
           <div className="footer-cta-contact">
-            <p>Print · Products · Digital Solutions</p>
+            <p>Custom Software · Digital Solutions · Products</p>
             <a href={`mailto:${site.email}`}>{site.email}</a>
             <a href={site.phoneHref}>{site.phone}</a>
             <span>{site.location.city}, {site.location.region}, {site.location.country}</span>

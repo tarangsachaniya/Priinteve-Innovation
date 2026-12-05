@@ -5,10 +5,10 @@ export const site = {
   name: "Priinteve Innovations LLP",
   brand: "Priinteve Innovations",
   shortName: "Priinteve",
-  positioning: "Ideas made tangible. Systems made useful.",
+  positioning: "Custom software development. Practical digital solutions.",
   description:
-    "Priinteve Innovations LLP connects physical printing, live digital products (Nectcard, VentaDot, Xerox Buddy, Salonly), and custom digital solutions from Ahmedabad, India.",
-  tagline: "One company. Three capabilities: Print & Production, Live Products, and Custom Digital Solutions.",
+    "Priinteve Innovations LLP is a custom software development company in Ahmedabad, India, building ERP, CRM, web applications, SaaS products, automation and AI solutions.",
+  tagline: "Custom software development and digital solutions for growing businesses.",
   founded: 2026,
   location: { city: "Ahmedabad", region: "Gujarat", country: "India", line: "Ahmedabad, Gujarat, India" },
   registeredAddress: {

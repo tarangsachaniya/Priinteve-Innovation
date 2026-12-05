@@ -71,6 +71,18 @@ export const faqGroups: FaqGroup[] = [
     title: "Digital Solutions",
     items: [
       {
+        q: "How much does custom software development cost?",
+        a: "Cost depends on scope, integrations, data migration, design complexity and support. The first step is a requirement discussion and an agreed scope; project estimates should cover those items without assumed fixed pricing.",
+      },
+      {
+        q: "How long does custom software development take?",
+        a: "Timelines depend on the size and complexity of the application, content and review availability, integration access and testing requirements. Priinteve agrees the delivery stages and milestones during planning.",
+      },
+      {
+        q: "Do I own the software built for my business?",
+        a: "Ownership, source-code access and any third-party licences should be stated in the project agreement. Priinteve discusses these terms before development begins.",
+      },
+      {
         q: "What does Websites & Commerce cover?",
         a: "Business and corporate websites, website redesigns, Shopify, WooCommerce, and custom e-commerce stores, WhatsApp catalogues, plus technical SEO and Google Business Profile setup.",
         link: { label: "Explore Digital Solutions", href: "/digital-solutions" },
