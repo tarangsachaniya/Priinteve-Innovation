@@ -14,6 +14,7 @@ const nextConfig: NextConfig = {
     return [
       { source: "/media/:path*", headers: [{ key: "Cache-Control", value: YEAR }] },
       { source: "/logo-mark.webp", headers: [{ key: "Cache-Control", value: YEAR }] },
+      { source: "/opengraph-image", headers: [{ key: "Cache-Control", value: "public, max-age=3600, s-maxage=86400, stale-while-revalidate=604800" }] },
       {
         source: "/:path*",
         headers: [
