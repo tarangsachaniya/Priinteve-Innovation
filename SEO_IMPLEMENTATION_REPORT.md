@@ -146,3 +146,58 @@
 - Requires deployment: Production environment variables for Turnstile, SMTP and IndexNow.
 - Requires deployment: HTTPS deployment and canonical domain verification.
 - Requires external setup: Optional AI/search crawler analytics and uptime monitoring.
+
+## 17. Technical indexing audit (6 December 2026)
+
+This re-audit checked the public production site before the source changes below, then checked a local production build after the changes. Search Console was not accessed, so its reported counts and Google’s indexing decisions could not be independently verified. Code changes do not guarantee indexing.
+
+### Findings and root causes
+
+- **Robots groups — fixed:** The live `robots.txt` had a wildcard group disallowing `/api/`, but its separate Googlebot, Bingbot and named search-bot groups only allowed `/`. Crawlers use their most-specific matching group rather than inheriting the wildcard directives, so those named bots were not explicitly blocked from API paths. `/api/` is now disallowed in every group.
+- **API indexing signal — fixed in response headers:** Page responses had no `X-Robots-Tag`. The production build now sends `X-Robots-Tag: noindex, nofollow` on `/api/` responses as a second indexing signal. This is not access control; any genuinely private API still needs authentication and authorization.
+- **Sitemap XML — no live defect found:** The live sitemap returned HTTP 200 as `application/xml`, parsed as valid XML, contained 36 unique URLs and no script elements. Next.js generates this from `MetadataRoute.Sitemap`; no script-removal workaround was needed.
+- **Sitemap lastmod — fixed:** The previous generator assigned the same hard-coded `2026-12-05` last-modified date to all non-legal URLs, without a per-page content timestamp. Those unsupported dates are now omitted; legal URLs retain the source-managed `2026-10-14` date. The homepage sitemap URL now ends in `/`, matching its self-canonical URL. The rebuilt sitemap has 36 unique HTTPS entries, no API URLs, no script elements and seven legal `lastmod` values.
+- **Service discovery — improved:** The homepage and shared navigation already linked to the service pages. Detail pages did not consistently provide contextual links between related services. The seven priority service pages now render explicit, crawlable links to relevant existing services; no pages were added.
+- **Canonicalization and rendering — no blocking defect found:** All 36 live sitemap URLs returned HTTP 200 with a self-referencing HTTPS canonical and `robots=index, follow`. Sampled HTML contained server-rendered page content. HTTP redirects to HTTPS, and a trailing-slash service URL redirects to its no-slash canonical.
+
+### URLs and responses tested
+
+Every URL in the live sitemap was requested before the changes; all returned HTTP 200:
+
+- Core: `/`, `/print`, `/products`, `/digital-solutions`, `/our-work`, `/about`, `/faq`, `/contact`
+- Products: `/products/nectcard`, `/products/ventadot`, `/products/xerox-buddy`, `/products/salonly`
+- Services: `/services/website-design-development`, `/services/custom-web-applications`, `/services/ecommerce-websites`, `/services/whatsapp-catalog`, `/services/custom-software`, `/services/crm-erp`, `/services/nfc-qr-solutions`, `/services/whatsapp-bots`, `/services/telegram-bots`, `/services/ai-agents`, `/services/business-automation`, `/services/ai-integrations`, `/services/seo-google-business`, `/services/branding`
+- Work: `/our-work/quantivo`, `/our-work/royal-timber`, `/our-work/premium-cashew-ecommerce`
+- Legal: `/privacy-policy`, `/terms`, `/cookie-policy`, `/refund-policy`, `/disclaimer`, `/accessibility`, `/grievance-redressal`
+
+Additional live checks:
+
+- `/sitemap.xml` — HTTP 200, `application/xml`, valid XML, 36 entries, zero script elements
+- `/robots.txt` — HTTP 200, `text/plain`
+- `/api/forms` and `/api/indexnow` — GET returns HTTP 405 (these routes are POST handlers)
+- `/services/custom-software/` — HTTP 308 to `/services/custom-software`
+- `http://about.priinteve.com/` — HTTP 308 to `https://about.priinteve.com/`
+- `https://www.about.priinteve.com/` — DNS lookup failed; this host was not confirmed as an intended alias
+- Googlebot user-agent requests for `/`, all seven priority service pages, `/robots.txt`, `/sitemap.xml`, one live CSS chunk, one live JavaScript chunk and `/media/products/ventadot-desktop.webp` — HTTP 200
+
+The seven priority service pages were also checked on the local production build after implementation: all returned HTTP 200, had self-canonicals, and included the configured related-service links in server-rendered HTML. The built `/sitemap.xml` returned HTTP 200 with `application/xml`; `/robots.txt` returned HTTP 200 with `/api/` disallowed for each named group. Local GET requests to both API routes returned HTTP 405 with `X-Robots-Tag: noindex, nofollow`. A sampled local CSS chunk, JavaScript chunk and product image each returned HTTP 200 with their expected media types. Live sampled service responses took approximately 190–302 ms; this is a spot check, not a performance benchmark.
+
+### Files changed for this audit
+
+- [src/app/robots.ts](./src/app/robots.ts) — consistently disallow API paths for every declared crawler group.
+- [src/app/sitemap.ts](./src/app/sitemap.ts) — remove unverified shared content dates and align the homepage URL with its canonical.
+- [next.config.ts](./next.config.ts) — add API `X-Robots-Tag` response header.
+- [src/content/types.ts](./src/content/types.ts) and [src/content/services.ts](./src/content/services.ts) — define related-service relationships for existing service records.
+- [Service detail route](./src/app/services/%5Bslug%5D/page.tsx) — render crawlable contextual links for configured related services.
+- [SEO_IMPLEMENTATION_REPORT.md](./SEO_IMPLEMENTATION_REPORT.md) — record this audit and its limitations.
+
+### Validation and remaining manual checks
+
+- `npm run typecheck` — passed.
+- `npm run lint` — passed.
+- `npm run build` — passed.
+- Re-submit `/sitemap.xml` in Google Search Console after deployment, inspect the live deployed sitemap and robots response, and request indexing for priority pages. Confirm results in Search Console rather than treating successful HTTP responses as proof of indexing.
+- Confirm whether `www.about.priinteve.com` is intended to exist; if so, configure DNS and a permanent redirect to `https://about.priinteve.com/`.
+- Page-specific modification dates are not available for the non-legal content. Add `lastmod` only when reliable per-page timestamps are maintained; no date should be inferred from deployment time.
+- Robots rules and `X-Robots-Tag` do not make endpoints private. Review authentication requirements separately if private API routes are introduced.
+- Google’s “Discovered – currently not indexed” outcome can also reflect crawl prioritization or content evaluation; indexing status must be rechecked after deployment and recrawl.

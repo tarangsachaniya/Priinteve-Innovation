@@ -98,6 +98,7 @@ export type Service = {
   useCases: Feature[];
   deliverables: string[];
   faq: FaqItem[];
+  relatedServices?: ServiceSlug[];
   relatedWork: WorkSlug[];
   relatedProducts?: ProductSlug[];
 };

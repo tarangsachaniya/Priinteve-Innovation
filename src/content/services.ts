@@ -82,6 +82,7 @@ export const services: Service[] = [
       { q: "Do you redesign existing websites?", a: "Yes. We review what works on your current site, then rebuild it on a modern stack." },
     ],
     relatedWork: ["quantivo", "royal-timber"],
+    relatedServices: ["custom-web-applications", "ecommerce-websites"],
     relatedProducts: ["nectcard"],
   },
   {
@@ -113,6 +114,7 @@ export const services: Service[] = [
       { q: "Do you build mobile apps too?", a: "Our applications are responsive and work in mobile browsers. Native app needs are discussed project by project." },
     ],
     relatedWork: [],
+    relatedServices: ["custom-software", "crm-erp"],
     relatedProducts: ["ventadot", "xerox-buddy", "salonly"],
   },
 
@@ -147,6 +149,7 @@ export const services: Service[] = [
       { q: "Do you handle product photography?", a: "No. We design the store around your product images and can advise on what the pages need." },
     ],
     relatedWork: ["premium-cashew-ecommerce"],
+    relatedServices: ["website-design-development", "custom-web-applications"],
     relatedProducts: ["priinteve-printing"],
   },
   {
@@ -211,6 +214,7 @@ export const services: Service[] = [
       { q: "Do you provide support after launch?", a: "Yes. Support and improvement arrangements are agreed for each project." },
     ],
     relatedWork: [],
+    relatedServices: ["crm-erp", "custom-web-applications", "business-automation"],
     relatedProducts: ["ventadot", "xerox-buddy", "salonly"],
   },
   {
@@ -243,6 +247,7 @@ export const services: Service[] = [
       { q: "Can we start small?", a: "Yes. We recommend starting with the modules that remove the most manual work, then adding more." },
     ],
     relatedWork: [],
+    relatedServices: ["custom-software", "business-automation", "ai-integrations"],
     relatedProducts: ["ventadot"],
   },
 
@@ -312,6 +317,7 @@ export const services: Service[] = [
       { q: "Is WhatsApp automation better than a support team?", a: "It works alongside one. Bots handle repeated questions instantly; people handle the conversations that need judgement." },
     ],
     relatedWork: [],
+    relatedServices: ["ai-agents", "business-automation", "ai-integrations"],
     relatedProducts: ["ventadot", "salonly"],
   },
   {
@@ -341,6 +347,7 @@ export const services: Service[] = [
       { q: "Can we manage the bot ourselves?", a: "Yes, we can add admin commands or a small dashboard for your team." },
     ],
     relatedWork: [],
+    relatedServices: ["custom-software", "crm-erp", "ai-integrations"],
   },
   {
     slug: "ai-agents",
@@ -370,6 +377,7 @@ export const services: Service[] = [
       { q: "Which AI models do you use?", a: "We choose a model per project based on the task, data sensitivity and cost." },
     ],
     relatedWork: [],
+    relatedServices: ["business-automation", "ai-integrations", "whatsapp-bots"],
   },
   {
     slug: "business-automation",
@@ -399,6 +407,7 @@ export const services: Service[] = [
       { q: "Do we need to replace our existing software?", a: "Usually not. Automation connects the tools you already use, where they allow it." },
     ],
     relatedWork: [],
+    relatedServices: ["custom-software", "crm-erp", "ai-integrations"],
   },
   {
     slug: "ai-integrations",

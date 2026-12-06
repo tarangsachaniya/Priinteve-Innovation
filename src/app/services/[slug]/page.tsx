@@ -32,6 +32,9 @@ export default async function ServiceDetailPage({ params }: { params: Promise<Pa
   const category = categoryOf(service.category);
   const relatedProjects = projects.filter((project) => service.relatedWork.includes(project.slug));
   const relatedProducts = service.relatedProducts ?? [];
+  const relatedServices = (service.relatedServices ?? [])
+    .map((relatedSlug) => services.find((item) => item.slug === relatedSlug))
+    .filter((item) => item !== undefined);
   const path = `/services/${service.slug}`;
 
   return (
@@ -159,6 +162,28 @@ export default async function ServiceDetailPage({ params }: { params: Promise<Pa
         <Section tone="white">
           <SectionHead eyebrow="Questions" title={`About ${service.name.toLowerCase()}`} />
           <Faq items={service.faq} />
+        </Section>
+      )}
+
+      {relatedServices.length > 0 && (
+        <Section tone="light">
+          <SectionHead eyebrow="Related services" title={`Explore services connected to ${service.name.toLowerCase()}`} />
+          <ul className="grid gap-4 md:grid-cols-2">
+            {relatedServices.map((relatedService) => (
+              <li key={relatedService.slug}>
+                <Link
+                  href={`/services/${relatedService.slug}`}
+                  className="group block h-full rounded-2xl border border-line bg-surface p-5 transition-colors hover:border-accent"
+                >
+                  <span className="flex items-center justify-between gap-3 font-semibold text-fg">
+                    {relatedService.name}
+                    <ArrowUpRight aria-hidden="true" className="size-4 shrink-0 text-accent" />
+                  </span>
+                  <span className="mt-2 block text-sm leading-relaxed text-muted">{relatedService.card}</span>
+                </Link>
+              </li>
+            ))}
+          </ul>
         </Section>
       )}
 

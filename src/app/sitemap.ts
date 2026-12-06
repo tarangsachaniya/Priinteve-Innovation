@@ -5,24 +5,26 @@ import { site } from "@/content/site";
 import { services } from "@/content/services";
 import { projects } from "@/content/work";
 
-const CONTENT_UPDATED = "2026-12-05";
-
 export default function sitemap(): MetadataRoute.Sitemap {
-  const entries: [string, string][] = [
-    ["", CONTENT_UPDATED],
-    ...[
-      "/print",
-      "/products",
-      "/digital-solutions",
-      "/our-work",
-      "/about",
-      "/faq",
-      "/contact",
-    ].map<[string, string]>((p) => [p, CONTENT_UPDATED]),
-    ...products.map<[string, string]>((p) => [`/products/${p.slug}`, CONTENT_UPDATED]),
-    ...services.map<[string, string]>((s) => [`/services/${s.slug}`, CONTENT_UPDATED]),
-    ...projects.map<[string, string]>((p) => [`/our-work/${p.slug}`, CONTENT_UPDATED]),
-    ...legalPages.map<[string, string]>((p) => [`/${p.slug}`, LEGAL_UPDATED]),
+  const contentPaths = [
+    "",
+    "/print",
+    "/products",
+    "/digital-solutions",
+    "/our-work",
+    "/about",
+    "/faq",
+    "/contact",
+    ...products.map((product) => `/products/${product.slug}`),
+    ...services.map((service) => `/services/${service.slug}`),
+    ...projects.map((project) => `/our-work/${project.slug}`),
   ];
-  return entries.map(([p, lastModified]) => ({ url: `${site.url}${p}`, lastModified }));
+
+  return [
+    ...contentPaths.map((path) => ({ url: `${site.url}${path || "/"}` })),
+    ...legalPages.map((page) => ({
+      url: `${site.url}/${page.slug}`,
+      lastModified: LEGAL_UPDATED,
+    })),
+  ];
 }
