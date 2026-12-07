@@ -33,7 +33,7 @@ export function Button({ href, variant = "primary", arrow = "right", children, c
   const Arrow = arrow === "up-right" ? ArrowUpRight : ArrowRight;
   const inner = (
     <>
-      <span>{children}</span>
+      <span className="inline-flex items-center gap-2">{children}</span>
       {arrow && (
         <span
           className={cn(
