@@ -14,6 +14,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     "/our-work",
     "/about",
     "/faq",
+    "/downloads",
     "/contact",
     ...products.map((product) => `/products/${product.slug}`),
     ...services.map((service) => `/services/${service.slug}`),

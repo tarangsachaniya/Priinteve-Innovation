@@ -13,6 +13,7 @@ const primaryLinks = [
   { label: "Print", href: "/print" },
   { label: "Work", href: "/our-work" },
   { label: "About", href: "/about" },
+  { label: "Downloads", href: "/downloads" },
 ];
 
 const routeLabels: Record<string, string> = {
@@ -339,6 +340,7 @@ export function Header() {
               </details>
               <Link href="/our-work" onClick={followMobileLink}>Work <ArrowUpRight aria-hidden="true" size={16} /></Link>
               <Link href="/about" onClick={followMobileLink}>About <ArrowUpRight aria-hidden="true" size={16} /></Link>
+              <Link href="/downloads" onClick={followMobileLink}>Downloads <ArrowUpRight aria-hidden="true" size={16} /></Link>
               <Link href="/faq" onClick={followMobileLink}>FAQ <ArrowUpRight aria-hidden="true" size={16} /></Link>
             </nav>
             <address className="site-menu-contact">

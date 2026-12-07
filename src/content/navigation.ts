@@ -12,6 +12,7 @@ export const nav = {
     { label: "Digital Solutions", href: "/digital-solutions" },
     { label: "Our Work", href: "/our-work" },
     { label: "About", href: "/about" },
+    { label: "Downloads", href: "/downloads" },
     { label: "Contact", href: "/contact" },
   ] satisfies NavLink[],
   cta: { label: "Start a project", href: "/contact" },
@@ -29,6 +30,7 @@ export const nav = {
   footerCompany: [
     { label: "Our Work", href: "/our-work" },
     { label: "About Priinteve", href: "/about" },
+    { label: "Downloads", href: "/downloads" },
     { label: "FAQ", href: "/faq" },
     { label: "Contact", href: "/contact" },
   ] satisfies NavLink[],

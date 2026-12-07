@@ -6,6 +6,7 @@ import { JsonLd } from "@/components/ui/json-ld";
 import { DeviceDuo } from "@/components/ui/media";
 import { PageHero } from "@/components/ui/page-hero";
 import { Badge, Button, Chips, Faq, FinalContactBand, Section, SectionHead } from "@/components/ui/primitives";
+import { hasDownloads } from "@/content/downloads";
 import { services } from "@/content/services";
 import { products } from "@/content/products";
 import { abs, breadcrumbLd, buildMetadata, orgRef } from "@/lib/seo";
@@ -67,6 +68,11 @@ export default async function ProductDetailPage({ params }: { params: Promise<Pa
         actions={
           <>
             {product.liveUrl && <Button href={product.liveUrl} arrow="up-right">Visit {product.name}</Button>}
+            {hasDownloads(product.slug) && (
+              <Button href={`/downloads#${product.slug}`} variant="secondary">
+                Download the apps
+              </Button>
+            )}
             <Button href="/products" variant="secondary" arrow={false}>
               <ArrowLeft aria-hidden="true" className="size-4" />
               All products
