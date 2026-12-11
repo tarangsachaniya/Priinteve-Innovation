@@ -66,7 +66,7 @@ export const products: Product[] = [
     name: "VentaDot",
     icon: "utensils",
     status: "Live",
-    liveUrl: "https://menu.priinteve.com/",
+    liveUrl: "https://ventadot.com/",
     videoId: "WyNIzUqtJVY",
     category: "Restaurant QR & NFC ordering",
     seo: {
@@ -100,7 +100,7 @@ export const products: Product[] = [
     who: "Cafés, fine dining, quick-service restaurants, food courts, bakeries, cloud kitchens, and bars.",
     audiences: ["Cafés", "Restaurants", "Food courts", "Cloud kitchens", "Bakeries", "Multi-branch groups"],
     faq: [],
-    cta: { heading: "Visit VentaDot", button: "Visit VentaDot", href: "https://menu.priinteve.com/" },
+    cta: { heading: "Visit VentaDot", button: "Visit VentaDot", href: "https://ventadot.com/" },
     related: "xerox-buddy",
     relatedServices: ["nfc-qr-solutions", "whatsapp-bots"],
     mock: { title: "Live orders", rows: [["Table 14 · 2 items", "New"], ["Table 6 · Paneer tikka ×2", "Cooking"], ["Order #1425", "Ready"]] },

@@ -1,9 +1,9 @@
 "use client";
 
-import { ArrowUpRight, ChevronDown, Menu as MenuIcon, Moon, Sun, X } from "lucide-react";
+import { ArrowUpRight, ChevronDown, Menu as MenuIcon, X } from "lucide-react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { useEffect, useRef, useState, useSyncExternalStore } from "react";
+import { useEffect, useRef, useState } from "react";
 import { products } from "@/content/products";
 import { serviceCategories, services } from "@/content/services";
 import { site, whatsappUrl } from "@/content/site";
@@ -26,26 +26,6 @@ const routeLabels: Record<string, string> = {
   "/products": "Products",
   "/services": "Services",
 };
-
-const themeStorageKey = "priinteve-theme";
-const themeChangeEvent = "priinteve-theme-change";
-
-function subscribeToTheme(onChange: () => void) {
-  window.addEventListener("storage", onChange);
-  window.addEventListener(themeChangeEvent, onChange);
-  return () => {
-    window.removeEventListener("storage", onChange);
-    window.removeEventListener(themeChangeEvent, onChange);
-  };
-}
-
-function getThemeSnapshot(): "light" | "dark" {
-  return window.localStorage.getItem(themeStorageKey) === "dark" ? "dark" : "light";
-}
-
-function getServerThemeSnapshot(): "light" {
-  return "light";
-}
 
 function ProductLinks({ onNavigate }: { onNavigate?: () => void }) {
   return (
@@ -95,15 +75,10 @@ export function Header() {
   const [overHero, setOverHero] = useState(pathname === "/");
   const [sectionName, setSectionName] = useState("Home");
   const [clock, setClock] = useState("--:--");
-  const theme = useSyncExternalStore(subscribeToTheme, getThemeSnapshot, getServerThemeSnapshot);
   const menuRef = useRef<HTMLDivElement>(null);
   const menuButtonRef = useRef<HTMLButtonElement>(null);
   const desktopNavRef = useRef<HTMLElement>(null);
   const keepFocus = useRef(true);
-
-  useEffect(() => {
-    document.documentElement.dataset.theme = theme;
-  }, [theme]);
 
   useEffect(() => {
     const updateTime = () => {
@@ -124,7 +99,8 @@ export function Header() {
     let frame = 0;
     const updateSection = () => {
       frame = 0;
-      setOverHero(pathname === "/" && window.scrollY <= 80);
+      const hero = pathname === "/" ? document.getElementById("home") : null;
+      setOverHero(Boolean(hero && hero.getBoundingClientRect().bottom > 80));
       const sections = Array.from(document.querySelectorAll<HTMLElement>("[data-nav-section]"));
       let current = pathname === "/" ? "Home" : routeLabels[pathname] ?? "Priinteve";
       for (const section of sections) {
@@ -278,24 +254,6 @@ export function Header() {
           </nav>
 
           <div className="site-header-actions">
-            <span className="site-header-location">
-              <span>{sectionName}</span>
-              <span>AHMEDABAD · {clock}</span>
-            </span>
-            <button
-              type="button"
-              className="theme-toggle"
-              aria-label={`Switch to ${theme === "dark" ? "light" : "dark"} mode`}
-              aria-pressed={theme === "dark"}
-              onClick={() => {
-                const nextTheme = theme === "dark" ? "light" : "dark";
-                window.localStorage.setItem(themeStorageKey, nextTheme);
-                window.dispatchEvent(new Event(themeChangeEvent));
-              }}
-            >
-              {theme === "dark" ? <Sun aria-hidden="true" size={16} /> : <Moon aria-hidden="true" size={16} />}
-              <span className="sr-only">Switch to {theme === "dark" ? "light" : "dark"} mode</span>
-            </button>
             <Link href="/contact" className="site-header-cta">
               Let&apos;s talk <ArrowUpRight aria-hidden="true" size={15} />
             </Link>

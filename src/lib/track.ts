@@ -15,7 +15,8 @@ export function track(event: string, params: Params = {}) {
 
 const PRODUCT_HOSTS: Record<string, string> = {
   "cards.priinteve.com": "Nectcard",
-  "menu.priinteve.com": "VentaDot",
+  "ventadot.com": "VentaDot",
+  "app.ventadot.com": "VentaDot",
   "zerox.priinteve.com": "Xerox Buddy",
   "salon.priinteve.com": "Salonly",
 };

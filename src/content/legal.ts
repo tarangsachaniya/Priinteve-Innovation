@@ -199,7 +199,7 @@ export const legalPages: LegalPage[] = [
     sections: [
       { id: "product-terms", heading: "1. Product-specific policies come first", body: [
         { p: "Each Priinteve product publishes its own plans and policies on its website. If you buy or subscribe to a product, the cancellation and refund terms on that product's website apply:" },
-        { ul: ["Xerox Buddy: zerox.priinteve.com", "VentaDot: menu.priinteve.com", "Salonly: the Salonly website", "Nectcard: cards.priinteve.com"] },
+        { ul: ["Xerox Buddy: zerox.priinteve.com", "VentaDot: ventadot.com", "Salonly: the Salonly website", "Nectcard: cards.priinteve.com"] },
       ] },
       { id: "subscriptions", heading: "2. Subscriptions", body: [
         { p: "Where a product is sold as a subscription, you can stop renewal as described in that product's terms. Access normally continues until the end of the period already paid for. Refunds for partly used periods depend on the product's terms." },
