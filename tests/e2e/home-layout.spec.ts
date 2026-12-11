@@ -3,6 +3,10 @@ import sharp from "sharp";
 
 const viewports = [360, 390, 768, 1024, 1280, 1536];
 
+test.beforeEach(async ({ context }) => {
+  await context.addInitScript(() => window.sessionStorage.setItem("priinteve-loader-seen", "true"));
+});
+
 test("homepage remains readable and free of horizontal overflow at key widths", async ({ page }) => {
   const pageErrors: string[] = [];
   page.on("pageerror", (error) => pageErrors.push(error.message));
@@ -19,7 +23,7 @@ test("homepage remains readable and free of horizontal overflow at key widths", 
   await expect(page.locator('[aria-labelledby="consent-title"]')).toHaveCount(0);
 
   await expect(page.getByRole("heading", { level: 1 })).toBeVisible();
-  await expect(page.locator(".product-ledger tbody tr")).toHaveCount(4);
+  await expect(page.locator(".product-stack > li")).toHaveCount(4);
   await expect(page.locator(".work-card")).toHaveCount(3);
 
   for (const width of viewports) {
@@ -74,23 +78,20 @@ test("homepage remains readable and free of horizontal overflow at key widths", 
   expect(pageErrors).toEqual([]);
 });
 
-test("home intro counts to 100 and is skipped after its first visit", async ({ browser }) => {
+test("home loader plays parallax shots, reveals the hero and is skipped later in the session", async ({ browser }) => {
   const context = await browser.newContext({ viewport: { width: 1280, height: 900 } });
   const page = await context.newPage();
   await page.goto("/");
 
-  const intro = page.locator(".home-intro");
-  await expect(intro).toBeVisible();
-  const progress = intro.locator(".home-intro-track");
-  const startingProgress = Number(await progress.getAttribute("aria-valuenow"));
-  expect(startingProgress).toBeGreaterThanOrEqual(1);
-  expect(startingProgress).toBeLessThan(100);
-  await expect(progress).toHaveAttribute("aria-valuenow", "100");
-  await expect(intro).toBeHidden({ timeout: 5000 });
-  await expect(page.locator("html")).toHaveAttribute("data-intro-seen", "true");
+  const loader = page.locator(".loader");
+  await expect(loader).toBeVisible();
+  await expect(loader.locator(".loader-card")).toHaveCount(7);
+  await expect(loader).toHaveCount(0, { timeout: 8000 });
+  await expect(page.locator("html")).toHaveAttribute("data-loader-seen", "true");
+  await expect(page.getByRole("heading", { level: 1 })).toBeVisible();
 
   await page.reload();
-  await expect(intro).toBeHidden();
+  await expect(page.locator(".loader")).toBeHidden();
   await context.close();
 });
 
@@ -121,7 +122,7 @@ test("hero is full-bleed at target viewports and navbar transitions over it", as
         width: rect.width,
         height: rect.height,
         viewportWidth: window.innerWidth,
-        viewportHeight: window.innerHeight,
+        viewportHeight: window.innerHeight - (document.querySelector(".service-marquee")?.getBoundingClientRect().height ?? 0),
         borderRadius: style.borderRadius,
         margin: style.margin,
         scrollWidth: document.documentElement.scrollWidth,
@@ -135,20 +136,20 @@ test("hero is full-bleed at target viewports and navbar transitions over it", as
 
     expect(geometry.left, `hero left edge at ${viewport.width}px`).toBe(0);
     expect(geometry.width, `hero width at ${viewport.width}px`).toBe(geometry.viewportWidth);
-    expect(geometry.height, `hero height at ${viewport.width}px`).toBeGreaterThanOrEqual(geometry.viewportHeight);
+    expect(geometry.height, `hero + marquee fill the first screen at ${viewport.width}px`).toBeGreaterThanOrEqual(geometry.viewportHeight - 1);
     expect(geometry.borderRadius, `hero border radius at ${viewport.width}px`).toBe("0px");
     expect(geometry.margin, `hero margin at ${viewport.width}px`).toBe("0px");
     expect(geometry.scrollWidth, `horizontal overflow at ${viewport.width}px`).toBeLessThanOrEqual(geometry.clientWidth);
     expect(geometry.headingTop, `hero heading overlaps header at ${viewport.width}px`).toBeGreaterThanOrEqual(geometry.headerBottom);
-    expect(geometry.headerColor, `header text contrast at ${viewport.width}px`).toBe("rgb(255, 255, 255)");
-    expect(geometry.brandColor, `wordmark contrast at ${viewport.width}px`).toBe("rgb(255, 255, 255)");
+    expect(geometry.headerColor, `header text contrast at ${viewport.width}px`).toBe("rgb(252, 251, 247)");
+    expect(geometry.brandColor, `wordmark contrast at ${viewport.width}px`).toBe("rgb(252, 251, 247)");
 
     const screenshot = await page.screenshot({ animations: "disabled" });
     const { data, info } = await sharp(screenshot).removeAlpha().raw().toBuffer({ resolveWithObject: true });
     const rightEdge = info.width - Math.max(20, Math.ceil(info.width * 0.02));
     const edgePoints: [number, number][] = [];
     for (let x = 0; x <= rightEdge; x += 1) edgePoints.push([x, 0]);
-    for (let y = 0; y < info.height; y += 1) edgePoints.push([0, y], [rightEdge, y]);
+    for (let y = 0; y < Math.min(info.height, Math.floor(geometry.height)); y += 1) edgePoints.push([0, y], [rightEdge, y]);
     const nonInkEdgePixels: string[] = [];
     for (const [x, y] of edgePoints) {
       const offset = (y * info.width + x) * info.channels;
@@ -164,18 +165,16 @@ test("hero is full-bleed at target viewports and navbar transitions over it", as
   const header = page.locator(".site-header");
   await expect(header).toHaveClass(/is-over-hero/);
   await expect.poll(() => header.evaluate((element) => getComputedStyle(element).backgroundColor)).toBe("rgba(0, 0, 0, 0)");
-  await expect.poll(() => header.evaluate((element) => getComputedStyle(element.querySelector(".site-header-inner > a")!).color)).toBe("rgb(255, 255, 255)");
+  await expect.poll(() => header.evaluate((element) => getComputedStyle(element.querySelector(".site-header-inner > a")!).color)).toBe("rgb(252, 251, 247)");
 
-  await page.evaluate(() => window.scrollTo(0, 100));
+  const heroEnd = await page.locator("#home").evaluate((el) => el.getBoundingClientRect().bottom + window.scrollY);
+  await page.evaluate((y) => window.scrollTo(0, y + 100), heroEnd);
   await expect(header).not.toHaveClass(/is-over-hero/);
-  await expect(header).not.toHaveClass(/is-hidden/);
-  await expect.poll(() => header.evaluate((element) => getComputedStyle(element).backgroundColor)).toBe("rgb(255, 255, 255)");
-  await expect.poll(() => header.evaluate((element) => getComputedStyle(element).color)).toBe("rgb(30, 27, 46)");
-
-  await page.evaluate(() => window.scrollTo(0, 200));
   await expect(header).toHaveClass(/is-hidden/);
-  await page.evaluate(() => window.scrollTo(0, 180));
+  await page.evaluate((y) => window.scrollTo(0, y + 80), heroEnd);
   await expect(header).not.toHaveClass(/is-hidden/);
+  await expect.poll(() => header.evaluate((element) => getComputedStyle(element).backgroundColor)).toBe("rgb(252, 251, 247)");
+  await expect.poll(() => header.evaluate((element) => getComputedStyle(element).color)).toBe("rgb(29, 29, 27)");
   await page.evaluate(() => window.scrollTo(0, 0));
   await expect(header).toHaveClass(/is-over-hero/);
 });
@@ -226,7 +225,7 @@ test("desktop navigation exposes individual product and service pages", async ({
   await dropdowns.nth(0).locator("summary").click();
   await expect(page.getByRole("link", { name: "Nectcard", exact: true })).toHaveAttribute("href", "/products/nectcard");
   await expect.poll(() => dropdowns.nth(0).locator(".nav-dropdown-panel").evaluate((panel) => getComputedStyle(panel).color))
-    .toBe("rgb(30, 27, 46)");
+    .toBe("rgb(29, 29, 27)");
 
   await dropdowns.nth(1).locator("summary").click();
   await expect(page.getByRole("link", { name: "WhatsApp Bots", exact: true })).toHaveAttribute("href", "/services/whatsapp-bots");
@@ -240,38 +239,8 @@ test("mobile menu dismisses when clicking outside the panel", async ({ page }) =
 
   await page.getByRole("button", { name: "Menu" }).click();
   await expect(page.getByRole("dialog", { name: "Priinteve site menu" })).toBeVisible();
-  await page.getByRole("button", { name: "Switch to dark mode" }).click();
+  await page.locator(".site-header").click({ position: { x: 4, y: 4 } });
   await expect(page.getByRole("dialog", { name: "Priinteve site menu" })).toHaveCount(0);
-});
-
-test("theme toggle switches the page palette and remembers the selection", async ({ page }) => {
-  await page.setViewportSize({ width: 1280, height: 900 });
-  await page.goto("/");
-
-  await page.getByRole("button", { name: "Switch to dark mode" }).click();
-  await expect(page.locator("html")).toHaveAttribute("data-theme", "dark");
-  await expect(page.getByRole("button", { name: "Switch to light mode" })).toHaveAttribute("aria-pressed", "true");
-  await expect.poll(() => page.locator("body").evaluate((body) => getComputedStyle(body).backgroundColor)).toBe("rgb(30, 27, 46)");
-  await page.locator(".desktop-nav details").first().locator("summary").click();
-  await expect.poll(() => page.locator(".nav-products-panel").evaluate((panel) => getComputedStyle(panel).color))
-    .toBe("rgb(255, 255, 255)");
-  await page.locator("#home").click({ position: { x: 80, y: 450 } });
-  await expect.poll(() => page.locator(".home-products").evaluate((section) => getComputedStyle(section).backgroundColor))
-    .toBe("rgb(40, 37, 58)");
-  await page.evaluate(() => window.scrollTo(0, 100));
-  await expect.poll(() => page.locator(".site-header").evaluate((header) => getComputedStyle(header).backgroundColor))
-    .toBe("rgb(40, 37, 58)");
-  await expect.poll(() => page.evaluate(() => localStorage.getItem("priinteve-theme"))).toBe("dark");
-
-  await page.goto("/digital-solutions");
-  await expect(page.locator("html")).toHaveAttribute("data-theme", "dark");
-  await expect.poll(() => page.locator("main .bg-surface").first().evaluate((surface) => getComputedStyle(surface).backgroundColor))
-    .toBe("rgb(40, 37, 58)");
-
-  await page.goto("/");
-  await page.getByRole("button", { name: "Switch to light mode" }).click();
-  await expect(page.locator("html")).toHaveAttribute("data-theme", "light");
-  await expect.poll(() => page.locator("body").evaluate((body) => getComputedStyle(body).backgroundColor)).toBe("rgb(247, 245, 252)");
 });
 
 test("FAQ accordion works with keyboard input", async ({ page }) => {

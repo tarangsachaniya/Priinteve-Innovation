@@ -30,6 +30,13 @@ const nextConfig: NextConfig = {
       },
     ];
   },
+  async rewrites() {
+    // The lab-automation landing page and its privacy policy are self-contained static HTML in public/.
+    return [
+      { source: "/ai-automations", destination: "/ai-automations/index.html" },
+      { source: "/ai-automations/privacy", destination: "/ai-automations/privacy/index.html" },
+    ];
+  },
   async redirects() {
     return [
       // Product aliases and the former print-product URL

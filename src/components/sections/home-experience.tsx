@@ -11,7 +11,7 @@ import { services } from "@/content/services";
 import { PROCESS } from "@/content/site";
 import { projects } from "@/content/work";
 import { Reveal } from "@/components/motion/reveal";
-import { HomeIntro } from "@/components/sections/home-intro";
+import { ProjectReel } from "@/components/sections/project-reel";
 
 const serviceGroups = [
   { title: "Website & commerce", categories: ["web", "ecommerce"] },
@@ -71,7 +71,6 @@ function SectionHeading({
 }) {
   return (
     <div className="home-section-heading">
-      <p className="home-index">{index}</p>
       <div>
         <h2 id={id}>{title}</h2>
         {description && <p className="home-section-description">{description}</p>}
@@ -80,16 +79,66 @@ function SectionHeading({
   );
 }
 
-function EntryHero() {
-  const preview = products.find((product) => product.slug === "ventadot")?.media?.desktop;
+const offers = [
+  { title: "Website", text: "Business sites, stores and web apps", href: "/services/website-design-development", glyph: "www" },
+  { title: "App", text: "Android and iOS apps for your customers", href: "/services/custom-software", glyph: "app" },
+  { title: "Software", text: "Desktop and cloud software, ERP and CRM", href: "/services/crm-erp", glyph: "desktop" },
+  { title: "Automations", text: "AI agents, WhatsApp bots and workflows", href: "/services/business-automation", glyph: "ai" },
+] as const;
 
+function OfferGlyph({ glyph }: { glyph: (typeof offers)[number]["glyph"] }) {
+  if (glyph === "www") return <span className="offer-glyph-text">www</span>;
+  if (glyph === "ai") return <span className="offer-glyph-text">AI</span>;
+  if (glyph === "desktop") {
+    return (
+      <svg viewBox="0 0 48 48" fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round">
+        <rect x="5" y="8" width="38" height="25" rx="3" />
+        <path d="M17 41h14M24 33v8" />
+      </svg>
+    );
+  }
+  return (
+    <span className="offer-glyph-pair">
+      {/* Android-style robot head */}
+      <svg viewBox="0 0 48 48" fill="currentColor">
+        <path d="M8 34a16 16 0 0 1 32 0z" />
+        <path d="m14 14 4 6M34 14l-4 6" stroke="currentColor" strokeWidth="2.6" strokeLinecap="round" />
+        <circle cx="18" cy="28" r="2" fill="var(--ink)" />
+        <circle cx="30" cy="28" r="2" fill="var(--ink)" />
+      </svg>
+      {/* Apple-style mark */}
+      <svg viewBox="0 0 48 48" fill="currentColor">
+        <path d="M31.5 25.2c0-4.2 3.4-6.2 3.6-6.3-2-2.9-5-3.3-6.1-3.3-2.6-.3-5 1.5-6.3 1.5s-3.3-1.5-5.4-1.4c-2.8 0-5.4 1.6-6.8 4.1-2.9 5-.7 12.5 2.1 16.6 1.4 2 3 4.2 5.2 4.1 2.1-.1 2.9-1.3 5.4-1.3s3.2 1.3 5.4 1.3c2.2 0 3.7-2 5-4 1.6-2.3 2.3-4.5 2.3-4.6-.1 0-4.4-1.7-4.4-6.7Z" />
+        <path d="M27.4 12.8c1.1-1.4 1.9-3.3 1.7-5.2-1.6.1-3.6 1.1-4.8 2.5-1 1.2-2 3.1-1.7 5 1.8.1 3.7-.9 4.8-2.3Z" />
+      </svg>
+    </span>
+  );
+}
+
+function HeroOffers() {
+  return (
+    <ul className="hero-offers" aria-label="What Priinteve builds">
+      {offers.map((offer) => (
+        <li key={offer.title}>
+          <Link href={offer.href} className="hero-offer">
+            <span className="offer-glyph" aria-hidden="true"><OfferGlyph glyph={offer.glyph} /></span>
+            <span className="offer-title">{offer.title}</span>
+            <span className="offer-text">{offer.text}</span>
+            <ArrowUpRight aria-hidden="true" size={20} className="offer-arrow" />
+          </Link>
+        </li>
+      ))}
+    </ul>
+  );
+}
+
+function EntryHero() {
   return (
     <section id="home" className="home-hero" data-nav-section="Home">
       <div className="home-container">
         <div className="home-hero-layout">
           <div className="home-hero-grid">
             <div className="home-hero-copy">
-              <p className="home-eyebrow">Custom Software Development · Ahmedabad, India</p>
               <h1>Custom software development for businesses ready to build better.</h1>
               <p className="home-hero-lead">
                 Priinteve helps startups and businesses turn ideas, workflows and operational challenges into custom software, web applications, ERP, CRM and AI-powered digital solutions.
@@ -101,27 +150,7 @@ function EntryHero() {
                 <Link href="/our-work" className="home-text-link">Explore Our Work</Link>
               </div>
             </div>
-            {preview ? (
-              <figure className="home-hero-preview">
-                <Image
-                  src={preview.src}
-                  alt={preview.alt}
-                  width={preview.width}
-                  height={preview.height}
-                  priority
-                  sizes="(max-width: 767px) 100vw, 52vw"
-                />
-                <figcaption>Nectcard · NFC and QR digital business cards</figcaption>
-              </figure>
-            ) : (
-              <div className="home-image-slot" role="img" aria-label="Nectcard preview">Nectcard</div>
-            )}
-          </div>
-          <div className="home-hero-bottom" aria-label="Priinteve capabilities">
-            <Link href="/print"><span>01</span> Print &amp; Production</Link>
-            <Link href="#products"><span>02</span> Live products</Link>
-            <Link href="/digital-solutions"><span>03</span> Digital solutions</Link>
-            <a href="#products">Explore Priinteve <ArrowUpRight aria-hidden="true" size={14} /></a>
+            <HeroOffers />
           </div>
         </div>
       </div>
@@ -129,65 +158,71 @@ function EntryHero() {
   );
 }
 
+function ServiceMarquee() {
+  const items = services.map((service) => service.name);
+  return (
+    <div className="service-marquee" aria-label="What we build">
+      <div className="service-marquee-track">
+        {[0, 1].map((copy) => (
+          <ul key={copy} aria-hidden={copy === 1 || undefined}>
+            {items.map((item) => <li key={item}>{item}</li>)}
+          </ul>
+        ))}
+      </div>
+    </div>
+  );
+}
+
 function ProductLedger() {
   return (
-    <section id="products" className="home-section home-products" data-nav-section="01 Products">
+    <section id="products" className="home-section home-products" data-nav-section="Products">
       <div className="home-container">
         <SectionHeading
-          index="01 / Products"
+          index="Products"
           title="Four live products, made for daily work."
           description="Each product is available on its own platform and works in a phone browser."
           id="products-heading"
         />
-        <table className="product-ledger" aria-labelledby="products-heading">
-          <caption className="sr-only">Priinteve product directory</caption>
-          <thead>
-            <tr>
-              <th scope="col">No.</th>
-              <th scope="col">Product</th>
-              <th scope="col">Made for</th>
-              <th scope="col">Preview</th>
-            </tr>
-          </thead>
-          <tbody>
-            {products.map((product, index) => (
-              <tr key={product.slug}>
-                <td className="ledger-number" data-label="">{String(index + 1).padStart(2, "0")}</td>
-                <th scope="row" className="ledger-product">
+        <ol className="product-stack" aria-labelledby="products-heading">
+          {products.map((product, index) => (
+            <li className="product-row" key={product.slug}>
+              <div className="product-row-copy">
+                <p className="product-row-meta">
+                  <span>{String(index + 1).padStart(2, "0")}</span>
                   <span className="live-status"><span aria-hidden="true" />Live</span>
-                  <h3>{product.name}</h3>
-                  <p>{product.card}</p>
-                  <Link href={`/products/${product.slug}`} className="ledger-visit">
-                    Product details <ArrowUpRight aria-hidden="true" size={15} />
+                </p>
+                <h3>{product.name}</h3>
+                <p className="product-row-text">{product.card}</p>
+                <p className="product-row-for"><strong>Made for</strong> {product.builtFor}</p>
+                <ul aria-label={`${product.name} features`}>
+                  {product.highlights.slice(0, 3).map((tag) => <li key={tag}>{tag}</li>)}
+                </ul>
+                <div className="product-row-links">
+                  <Link href={`/products/${product.slug}`} className="home-button home-button-primary">
+                    Product details <ArrowUpRight aria-hidden="true" size={16} />
                   </Link>
-                  <a href={product.liveUrl} target="_blank" rel="noopener noreferrer" className="ledger-visit">
-                    Visit live product <ArrowUpRight aria-hidden="true" size={15} />
+                  <a href={product.liveUrl} target="_blank" rel="noopener noreferrer" className="home-text-link">
+                    Visit {product.name} <ArrowUpRight aria-hidden="true" size={16} />
                   </a>
-                </th>
-                <td className="ledger-audience" data-label="Made for">
-                  <p>{product.builtFor}</p>
-                  <ul aria-label={`${product.name} features`}>
-                    {product.highlights.slice(0, 3).map((tag) => <li key={tag}>{tag}</li>)}
-                  </ul>
-                </td>
-                <td className="ledger-preview" data-label="Preview">
-                  {product.media?.desktop ? (
-                    <Image
-                      src={product.media.desktop.src}
-                      alt={product.media.desktop.alt}
-                      width={product.media.desktop.width}
-                      height={product.media.desktop.height}
-                      sizes="(max-width: 767px) 100vw, (max-width: 1023px) 45vw, 34vw"
-                      loading="lazy"
-                    />
-                  ) : (
-                    <div className="home-image-slot" role="img" aria-label={`${product.name} preview`}>{product.name}</div>
-                  )}
-                </td>
-              </tr>
-            ))}
-          </tbody>
-        </table>
+                </div>
+              </div>
+              <Link href={`/products/${product.slug}`} className="product-row-image" tabIndex={-1} aria-hidden="true">
+                {product.media?.desktop ? (
+                  <Image
+                    src={product.media.desktop.src}
+                    alt=""
+                    width={product.media.desktop.width}
+                    height={product.media.desktop.height}
+                    sizes="(max-width: 1023px) 100vw, 56vw"
+                    loading="lazy"
+                  />
+                ) : (
+                  <span className="home-image-slot">{product.name}</span>
+                )}
+              </Link>
+            </li>
+          ))}
+        </ol>
       </div>
     </section>
   );
@@ -197,37 +232,29 @@ function HowItWorks() {
   const columns = ["Scan or tap", "Use it", "Manage it"];
 
   return (
-    <section id="how-it-works" className="home-section home-how" data-nav-section="02 How it works">
+    <section id="how-it-works" className="home-section home-how" data-nav-section="How it works">
       <div className="home-container">
         <SectionHeading
-          index="02 / How it works"
+          index="How it works"
           title="One clear path, for each product."
           description="Customers start on their phone. Your team manages the work from one place."
           id="how-heading"
         />
-        <table className="workflow-matrix" aria-labelledby="how-heading">
-          <caption className="sr-only">How customers use and teams manage Priinteve products</caption>
-          <thead>
-            <tr>
-              <th scope="col">Product</th>
-              {columns.map((column, index) => (
-                <th scope="col" key={column}><span>{String(index + 1).padStart(2, "0")}</span>{column}</th>
-              ))}
-            </tr>
-          </thead>
-          <tbody>
-            {workflow.map((row) => (
-              <tr key={row.product}>
-                <th scope="row">{row.product}</th>
+        <div className="path-grid" aria-labelledby="how-heading">
+          {workflow.map((row) => (
+            <article className="path-card" key={row.product}>
+              <h3>{row.product}</h3>
+              <ol>
                 {row.steps.map((step, index) => (
-                  <td key={columns[index]} data-step={`${String(index + 1).padStart(2, "0")} ${columns[index]}`}>
-                    {step}
-                  </td>
+                  <li key={columns[index]}>
+                    <span className="path-step">{String(index + 1).padStart(2, "0")} · {columns[index]}</span>
+                    <p>{step}</p>
+                  </li>
                 ))}
-              </tr>
-            ))}
-          </tbody>
-        </table>
+              </ol>
+            </article>
+          ))}
+        </div>
       </div>
     </section>
   );
@@ -246,38 +273,38 @@ function ProblemsSection() {
       href: "/services/ai-integrations",
     },
     {
-      problem: "Inefficient customer management",
+      problem: "Scattered customer details",
       solution: "A custom CRM can organise leads, follow-ups, quotes and customer history.",
       href: "/services/crm-erp",
     },
     {
-      problem: "Inventory and operational challenges",
+      problem: "Stock and daily operations",
       solution: "ERP and inventory systems can give your team a shared view of work and stock.",
       href: "/services/crm-erp",
     },
   ];
 
   return (
-    <section id="problems" className="home-section home-services" data-nav-section="04 Problems we solve">
+    <section id="problems" className="home-section home-problems" data-tone="sage" data-nav-section="Problems we solve">
       <div className="home-container">
         <SectionHeading
-          index="04 / Problems we solve"
+          index="Problems we solve"
           title="Build around the operational problem."
           description="Start with a clear business outcome, then choose the software, automation or integration needed to achieve it."
           id="problems-heading"
         />
-        <div className="grid gap-4 md:grid-cols-2">
+        <ol className="problem-grid">
           {problems.map((item, index) => (
-            <article key={item.problem} className="rounded-2xl border border-line bg-surface p-6">
-              <span className="label text-accent">{String(index + 1).padStart(2, "0")}</span>
-              <h3 className="mt-3 text-xl font-semibold text-fg">{item.problem}</h3>
-              <p className="mt-2 text-sm leading-relaxed text-muted">{item.solution}</p>
-              <Link href={item.href} className="mt-4 inline-flex items-center gap-1 text-sm font-semibold text-accent">
-                Explore the solution <ArrowUpRight aria-hidden="true" size={14} />
+            <li key={item.problem}>
+              <Link href={item.href} className="problem-cell">
+                <span className="problem-number" aria-hidden="true">{String(index + 1).padStart(2, "0")}</span>
+                <h3>{item.problem}</h3>
+                <p>{item.solution}</p>
+                <span className="problem-link">Explore the solution <ArrowUpRight aria-hidden="true" size={16} /></span>
               </Link>
-            </article>
+            </li>
           ))}
-        </div>
+        </ol>
       </div>
     </section>
   );
@@ -380,21 +407,18 @@ function WorkSection() {
 
 function ProcessSection() {
   return (
-    <section id="process" className="home-section home-process" data-nav-section="05 Process">
-      <div className="home-container process-grid">
+    <section id="process" className="home-section home-process" data-tone="dark" data-nav-section="Process">
+      <div className="home-container">
         <div className="process-intro">
-          <p className="home-index">05 / How we work</p>
           <h2>Six clear steps from first conversation to launch.</h2>
           <p>A considered process for every print run, product build and custom digital project.</p>
         </div>
         <ol className="process-list">
           {PROCESS.map((step, index) => (
             <Reveal as="li" key={step.title}>
-              <span className="process-number">{String(index + 1).padStart(2, "0")}</span>
-              <div>
-                <h3>{step.title}</h3>
-                <p>{step.text}</p>
-              </div>
+              <span className="process-number" aria-hidden="true">{String(index + 1).padStart(2, "0")}</span>
+              <h3>{step.title}</h3>
+              <p>{step.text}</p>
             </Reveal>
           ))}
         </ol>
@@ -414,30 +438,21 @@ function WhySection() {
   ];
 
   return (
-    <section id="why" className="home-section home-why" data-nav-section="06 Why Priinteve">
-      <div className="home-container">
-        <SectionHeading index="06 / Why Priinteve" title="Why Priinteve" id="why-heading" />
-        <div className="job-ticket" aria-labelledby="why-heading">
-          <div className="job-ticket-top">
-            <span>Job ticket / Priinteve</span>
-            <span>Ahmedabad · {about.facts[1].value}</span>
-          </div>
-          <div className="job-ticket-content">
-            <div className="job-ticket-fact">
-              <h3>Made with care, from print to software.</h3>
-              <p>Founded in {about.facts[1].value} in Ahmedabad by Tarang Sachaniya.</p>
-            </div>
-            <ol className="job-ticket-specs">
-              {reasons.map((reason, index) => (
-                <li key={reason.title}>
-                  <span>Spec {String(index + 1).padStart(2, "0")}</span>
-                  <div><h3>{reason.title}</h3><p>{reason.text}</p></div>
-                </li>
-              ))}
-            </ol>
-          </div>
-          <div className="job-ticket-bottom"><span><i aria-hidden="true" />Status: approved for delivery</span><span>Priinteve Innovations LLP</span></div>
+    <section id="why" className="home-section home-why" data-tone="sage" data-nav-section="Why Priinteve">
+      <div className="home-container why-layout">
+        <div className="why-intro">
+          <h2 id="why-heading">Why Priinteve</h2>
+          <p>Made with care, from print to software. Founded in {about.facts[1].value} in Ahmedabad by Tarang Sachaniya.</p>
         </div>
+        <ol className="why-list" aria-labelledby="why-heading">
+          {reasons.map((reason, index) => (
+            <li key={reason.title}>
+              <span aria-hidden="true">{String(index + 1).padStart(2, "0")}</span>
+              <h3>{reason.title}</h3>
+              <p>{reason.text}</p>
+            </li>
+          ))}
+        </ol>
       </div>
     </section>
   );
@@ -445,14 +460,13 @@ function WhySection() {
 
 function MissionSection() {
   return (
-    <section id="mission" className="home-section home-mission" data-nav-section="07 Mission">
-      <div className="home-container">
-        <SectionHeading index="07 / Mission" title="What we set out to do." id="mission-heading" />
-        <div className="mission-terminal" aria-labelledby="mission-heading">
-          <div className="terminal-top"><span>priinteve / mission.txt</span><span>Ahmedabad · 2026</span></div>
-          <p>{about.mission}</p>
-          <div className="terminal-footer"><span>Purpose</span><span>Priinteve Innovations LLP</span></div>
-        </div>
+    <section id="mission" className="home-section home-mission" data-tone="dark" data-nav-section="Mission">
+      <div className="home-container mission-layout">
+        <h2 id="mission-heading">What we set out to do.</h2>
+        <figure className="mission-statement" aria-labelledby="mission-heading">
+          <blockquote><p>{about.mission}</p></blockquote>
+          <figcaption>Priinteve Innovations LLP · Ahmedabad</figcaption>
+        </figure>
       </div>
     </section>
   );
@@ -462,20 +476,19 @@ function FaqSection() {
   const [openQuestion, setOpenQuestion] = useState<string | null>(null);
 
   return (
-    <section id="faq" className="home-section home-faq" data-nav-section="08 FAQ">
-      <div className="home-container">
-        <SectionHeading
-          index="08 / FAQ"
-          title="A few things people often ask."
-          description="Answers about print, products and working with Priinteve."
-          id="faq-heading"
-        />
+    <section id="faq" className="home-section home-faq" data-nav-section="FAQ">
+      <div className="home-container faq-layout">
+        <div className="faq-intro">
+          <h2 id="faq-heading">A few things people often ask.</h2>
+          <p>Answers about print, products and working with Priinteve.</p>
+          <Link href="/faq" className="home-button home-button-primary">View all FAQs <ArrowUpRight aria-hidden="true" size={16} /></Link>
+        </div>
         <div className="compact-faq" aria-labelledby="faq-heading">
           {homeQuestions.map((item, index) => {
             const isOpen = openQuestion === item.q;
             const answerId = `home-faq-answer-${index + 1}`;
             return (
-              <div className="compact-faq-item" key={item.q}>
+              <div className="compact-faq-item" data-open={isOpen} key={item.q}>
                 <h3>
                   <button
                     type="button"
@@ -483,7 +496,6 @@ function FaqSection() {
                     aria-controls={answerId}
                     onClick={() => setOpenQuestion(isOpen ? null : item.q)}
                   >
-                    <span>{String(index + 1).padStart(2, "0")}</span>
                     <span>{item.q}</span>
                     <span aria-hidden="true" className="faq-mark">{isOpen ? "−" : "+"}</span>
                   </button>
@@ -496,7 +508,6 @@ function FaqSection() {
             );
           })}
         </div>
-        <Link href="/faq" className="faq-all-link">View all FAQs <ArrowUpRight aria-hidden="true" size={15} /></Link>
       </div>
     </section>
   );
@@ -505,8 +516,9 @@ function FaqSection() {
 export function HomeExperience() {
   return (
     <div className="home-page">
-      <HomeIntro />
+      <ProjectReel />
       <EntryHero />
+      <ServiceMarquee />
       <ServicesSection />
       <ProblemsSection />
       <WorkSection />

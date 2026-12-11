@@ -62,7 +62,7 @@ export const faqGroups: FaqGroup[] = [
       },
       {
         q: "Where do I sign up for a product?",
-        a: "Each product runs on its own dedicated platform: cards.priinteve.com (Nectcard), menu.priinteve.com (VentaDot), zerox.priinteve.com (Xerox Buddy), and salon.priinteve.com (Salonly).",
+        a: "Each product runs on its own dedicated platform: cards.priinteve.com (Nectcard), ventadot.com (VentaDot), zerox.priinteve.com (Xerox Buddy), and salon.priinteve.com (Salonly).",
       },
     ],
   },

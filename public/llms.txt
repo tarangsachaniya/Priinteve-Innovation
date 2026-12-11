@@ -35,6 +35,7 @@ Important pages:
 - https://about.priinteve.com/services/whatsapp-bots
 - https://about.priinteve.com/our-work
 - https://about.priinteve.com/products
+- https://about.priinteve.com/ai-automations (WhatsApp automation for pathology and diagnostic labs)
 - https://about.priinteve.com/about
 - https://about.priinteve.com/contact
 

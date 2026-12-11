@@ -112,15 +112,10 @@ export function Badge({ status, className }: { status: "Live" | "Active" | "Comi
   );
 }
 
-export function Eyebrow({ children, index, className }: { children?: ReactNode; index?: string; className?: string }) {
-  if (!children) return null;
-  return (
-    <p className={cn("label inline-flex items-center gap-2.5 text-muted", className)}>
-      {index && <span className="numeral text-accent">{index}</span>}
-      <span aria-hidden="true" className="size-1.5 rotate-45 bg-accent" />
-      <span>{children}</span>
-    </p>
-  );
+/** Small labels above titles were removed from the design; kept as a no-op so existing call sites still compile. */
+export function Eyebrow(props: { children?: ReactNode; index?: string; className?: string }) {
+  void props;
+  return null;
 }
 
 export function Section({

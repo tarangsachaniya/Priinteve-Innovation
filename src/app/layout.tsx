@@ -1,5 +1,5 @@
 import type { Metadata, Viewport } from "next";
-import { Bricolage_Grotesque, Geist, Geist_Mono } from "next/font/google";
+import { Anton, Geist, Geist_Mono } from "next/font/google";
 import { Ga } from "@/components/analytics/ga";
 import { Gtm, GtmNoscript } from "@/components/analytics/gtm";
 import { LinkTracker } from "@/components/analytics/link-tracker";
@@ -9,13 +9,13 @@ import { Header } from "@/components/layout/header";
 import { SmoothScrollProvider } from "@/components/layout/smooth-scroll-provider";
 import { site } from "@/content/site";
 import "./globals.css";
-import "./home-intro.css";
+import "./home-reel.css";
 import "./home-page.css";
 
-const bricolage = Bricolage_Grotesque({
+const anton = Anton({
   subsets: ["latin"],
-  weight: ["400", "500", "600", "700"],
-  variable: "--font-bricolage",
+  weight: "400",
+  variable: "--font-anton",
   display: "swap",
 });
 
@@ -42,7 +42,7 @@ export const metadata: Metadata = {
 };
 
 export const viewport: Viewport = {
-  themeColor: "#F7F5FC",
+  themeColor: "#FCFBF7",
   width: "device-width",
   initialScale: 1,
   viewportFit: "cover",
@@ -52,10 +52,10 @@ export const viewport: Viewport = {
 const CONSENT_SCRIPT =
   "window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments)}window.gtag=gtag;gtag('consent','default',{ad_storage:'denied',ad_user_data:'denied',ad_personalization:'denied',analytics_storage:'denied',wait_for_update:500});try{var c=JSON.parse(localStorage.getItem('priinteve-consent')||'null');if(c&&c.v===1&&c.analytics===true)gtag('consent','update',{analytics_storage:'granted'})}catch(e){}";
 const CLIENT_SCRIPT =
-  "try{var t=localStorage.getItem('priinteve-theme');if(t==='dark')document.documentElement.dataset.theme='dark';if(localStorage.getItem('priinteve-intro-seen')==='true')document.documentElement.dataset.introSeen='true'}catch(e){}document.documentElement.dataset.js='true'";
+  "try{localStorage.removeItem('priinteve-theme');localStorage.removeItem('priinteve-intro-seen');if(sessionStorage.getItem('priinteve-loader-seen')==='true')document.documentElement.dataset.loaderSeen='true'}catch(e){}document.documentElement.dataset.js='true'";
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="en-IN" suppressHydrationWarning className={`${bricolage.variable} ${geist.variable} ${geistMono.variable}`}>
+    <html lang="en-IN" suppressHydrationWarning className={`${anton.variable} ${geist.variable} ${geistMono.variable}`}>
       <head>
         <script dangerouslySetInnerHTML={{ __html: CLIENT_SCRIPT }} />
         <script dangerouslySetInnerHTML={{ __html: CONSENT_SCRIPT }} />

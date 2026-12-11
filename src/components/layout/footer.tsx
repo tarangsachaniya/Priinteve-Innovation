@@ -32,7 +32,6 @@ export function Footer() {
       <div className="container-x">
         <div className="footer-cta">
           <div className="footer-cta-copy">
-            <p className="section-index">09 / Contact</p>
             <h2>Let&apos;s build something together.</h2>
             <Link href="/contact" className="footer-cta-link">
               Tell us what you have in mind <ArrowUpRight aria-hidden="true" size={18} />
